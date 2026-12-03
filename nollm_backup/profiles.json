@@ -1,0 +1,6 @@
+{
+  "nut_eczema": {"name": "Tree-nut allergy + eczema (primary user)", "conditions": ["tree_nut_allergy", "eczema"]},
+  "nut_only":   {"name": "Tree-nut allergy only", "conditions": ["tree_nut_allergy"]},
+  "eczema_only": {"name": "Eczema only", "conditions": ["eczema"]},
+  "none":       {"name": "No listed sensitivities", "conditions": []}
+}

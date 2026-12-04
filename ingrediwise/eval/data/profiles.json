@@ -1,0 +1,69 @@
+{
+ "nut_only": {
+  "allergies": [
+   "tree_nut:all"
+  ],
+  "allergy_kind": {
+   "tree_nut:all": "allergy"
+  },
+  "allergy_severity": "severe",
+  "check_skin_for_food_allergens": true,
+  "confirmed_by_user": true
+ },
+ "eczema_only": {
+  "conditions": [
+   "eczema"
+  ],
+  "sensitivities": [
+   "fragrance"
+  ],
+  "skin_type": "dry",
+  "confirmed_by_user": true
+ },
+ "both": {
+  "allergies": [
+   "tree_nut:all"
+  ],
+  "allergy_kind": {
+   "tree_nut:all": "allergy"
+  },
+  "allergy_severity": "severe",
+  "check_skin_for_food_allergens": true,
+  "conditions": [
+   "eczema"
+  ],
+  "sensitivities": [
+   "fragrance"
+  ],
+  "skin_type": "dry",
+  "looking_for": [
+   "niacinamide",
+   "group:ceramide"
+  ],
+  "confirmed_by_user": true
+ },
+ "neither": {
+  "confirmed_by_user": true
+ },
+ "nut_mild": {
+  "allergies": [
+   "tree_nut:all"
+  ],
+  "allergy_kind": {
+   "tree_nut:all": "allergy"
+  },
+  "allergy_severity": "mild",
+  "check_skin_for_food_allergens": true,
+  "confirmed_by_user": true
+ },
+ "lactose_intolerant": {
+  "allergies": [
+   "milk:lactose"
+  ],
+  "allergy_kind": {
+   "milk:lactose": "intolerance"
+  },
+  "allergy_severity": "mild",
+  "confirmed_by_user": true
+ }
+}

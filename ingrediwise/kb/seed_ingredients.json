@@ -1,0 +1,3370 @@
+{
+ "_about": "Seed KB. verified=false until a human checks the entry (see REVIEW.md). Tags drive rules; entries with no tags are known-neutral so they are not reported as unknown.",
+ "entries": [
+  {
+   "id": "almond",
+   "common_name": "almond",
+   "inci_name": null,
+   "synonyms": [
+    "almond",
+    "almonds",
+    "almond flour",
+    "almond meal",
+    "almond butter",
+    "almond milk",
+    "almond paste",
+    "almond extract",
+    "marzipan",
+    "roasted almonds",
+    "sliced almonds",
+    "amandes",
+    "prunus dulcis"
+   ],
+   "tags": [
+    "tree_nut:almond"
+   ],
+   "evidence_strength": "strong",
+   "source_url": "https://www.fda.gov/food/nutrition-food-labeling-and-critical-foods/food-allergies",
+   "verified": false
+  },
+  {
+   "id": "sweet_almond_oil",
+   "common_name": "sweet almond oil",
+   "inci_name": "Prunus Amygdalus Dulcis Oil",
+   "synonyms": [
+    "sweet almond oil",
+    "almond oil",
+    "prunus amygdalus dulcis oil",
+    "prunus amygdalus dulcis (sweet almond) oil",
+    "prunus dulcis oil",
+    "prunus amygdalus dulcis seed oil",
+    "prunus amygdalus dulcis"
+   ],
+   "tags": [
+    "tree_nut:almond"
+   ],
+   "evidence_strength": "strong",
+   "source_url": "https://www.fda.gov/cosmetics/cosmetic-ingredients/allergens-cosmetics",
+   "verified": false
+  },
+  {
+   "id": "bitter_almond_oil",
+   "common_name": "bitter almond oil",
+   "inci_name": "Prunus Amygdalus Amara Kernel Oil",
+   "synonyms": [
+    "bitter almond oil",
+    "prunus amygdalus amara kernel oil",
+    "prunus amygdalus amara"
+   ],
+   "tags": [
+    "tree_nut:almond"
+   ],
+   "evidence_strength": "strong",
+   "source_url": "https://www.fda.gov/food/nutrition-food-labeling-and-critical-foods/food-allergies",
+   "verified": false
+  },
+  {
+   "id": "almond_protein",
+   "common_name": "hydrolyzed sweet almond protein",
+   "inci_name": "Hydrolyzed Sweet Almond Protein",
+   "synonyms": [
+    "hydrolyzed sweet almond protein",
+    "hydrolyzed almond protein",
+    "almond protein"
+   ],
+   "tags": [
+    "tree_nut:almond"
+   ],
+   "evidence_strength": "strong",
+   "source_url": "https://www.fda.gov/cosmetics/cosmetic-ingredients/allergens-cosmetics",
+   "verified": false
+  },
+  {
+   "id": "cashew",
+   "common_name": "cashew",
+   "inci_name": "Anacardium Occidentale Seed Oil",
+   "synonyms": [
+    "cashew",
+    "cashews",
+    "cashew butter",
+    "cashew milk",
+    "cashew nut",
+    "anacardium occidentale",
+    "anacardium occidentale seed oil",
+    "anacardium occidentale (cashew) seed oil",
+    "anacardium occidentale nut oil",
+    "cashew oil"
+   ],
+   "tags": [
+    "tree_nut:cashew"
+   ],
+   "evidence_strength": "strong",
+   "source_url": "https://www.fda.gov/food/nutrition-food-labeling-and-critical-foods/food-allergies",
+   "verified": false
+  },
+  {
+   "id": "walnut",
+   "common_name": "walnut",
+   "inci_name": "Juglans Regia Seed Oil",
+   "synonyms": [
+    "walnut",
+    "walnuts",
+    "walnut oil",
+    "black walnut",
+    "juglans regia",
+    "juglans regia seed oil",
+    "juglans regia (walnut) seed oil",
+    "juglans regia shell powder",
+    "juglans nigra"
+   ],
+   "tags": [
+    "tree_nut:walnut"
+   ],
+   "evidence_strength": "strong",
+   "source_url": "https://www.fda.gov/food/nutrition-food-labeling-and-critical-foods/food-allergies",
+   "verified": false
+  },
+  {
+   "id": "hazelnut",
+   "common_name": "hazelnut",
+   "inci_name": "Corylus Avellana Seed Oil",
+   "synonyms": [
+    "hazelnut",
+    "hazelnuts",
+    "filbert",
+    "filberts",
+    "hazelnut oil",
+    "hazelnut paste",
+    "gianduja",
+    "corylus avellana",
+    "corylus avellana seed oil",
+    "corylus avellana (hazel) seed oil",
+    "corylus americana seed oil"
+   ],
+   "tags": [
+    "tree_nut:hazelnut"
+   ],
+   "evidence_strength": "strong",
+   "source_url": "https://www.fda.gov/food/nutrition-food-labeling-and-critical-foods/food-allergies",
+   "verified": false
+  },
+  {
+   "id": "macadamia",
+   "common_name": "macadamia nut",
+   "inci_name": "Macadamia Integrifolia Seed Oil",
+   "synonyms": [
+    "macadamia",
+    "macadamia nut",
+    "macadamia nuts",
+    "macadamia oil",
+    "macadamia integrifolia seed oil",
+    "macadamia ternifolia seed oil",
+    "macadamia tetraphylla seed oil",
+    "macadamia integrifolia",
+    "macadamia ternifolia"
+   ],
+   "tags": [
+    "tree_nut:macadamia"
+   ],
+   "evidence_strength": "strong",
+   "source_url": "https://www.fda.gov/food/nutrition-food-labeling-and-critical-foods/food-allergies",
+   "verified": false
+  },
+  {
+   "id": "pistachio",
+   "common_name": "pistachio",
+   "inci_name": "Pistacia Vera Seed Oil",
+   "synonyms": [
+    "pistachio",
+    "pistachios",
+    "pistachio nuts",
+    "pistacia vera",
+    "pistacia vera seed oil",
+    "pistachio oil"
+   ],
+   "tags": [
+    "tree_nut:pistachio"
+   ],
+   "evidence_strength": "strong",
+   "source_url": "https://www.fda.gov/food/nutrition-food-labeling-and-critical-foods/food-allergies",
+   "verified": false
+  },
+  {
+   "id": "pecan",
+   "common_name": "pecan",
+   "inci_name": "Carya Illinoinensis Seed Oil",
+   "synonyms": [
+    "pecan",
+    "pecans",
+    "pecan oil",
+    "carya illinoinensis",
+    "carya illinoinensis seed oil",
+    "carya illinoensis seed oil"
+   ],
+   "tags": [
+    "tree_nut:pecan"
+   ],
+   "evidence_strength": "strong",
+   "source_url": "https://www.fda.gov/food/nutrition-food-labeling-and-critical-foods/food-allergies",
+   "verified": false
+  },
+  {
+   "id": "brazil_nut",
+   "common_name": "Brazil nut",
+   "inci_name": "Bertholletia Excelsa Seed Oil",
+   "synonyms": [
+    "brazil nut",
+    "brazil nuts",
+    "bertholletia excelsa",
+    "bertholletia excelsa seed oil",
+    "brazil nut oil"
+   ],
+   "tags": [
+    "tree_nut:brazil_nut"
+   ],
+   "evidence_strength": "strong",
+   "source_url": "https://www.fda.gov/food/nutrition-food-labeling-and-critical-foods/food-allergies",
+   "verified": false
+  },
+  {
+   "id": "pine_nut",
+   "common_name": "pine nut",
+   "inci_name": null,
+   "synonyms": [
+    "pine nut",
+    "pine nuts",
+    "pignoli",
+    "pinon",
+    "pinus koraiensis seed oil"
+   ],
+   "tags": [
+    "tree_nut:pine_nut"
+   ],
+   "evidence_strength": "strong",
+   "source_url": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/guidance-industry-questions-and-answers-regarding-food-allergens-edition-5",
+   "verified": false
+  },
+  {
+   "id": "tree_nuts_generic",
+   "common_name": "tree nuts (unspecified)",
+   "inci_name": null,
+   "synonyms": [
+    "tree nuts",
+    "tree nut",
+    "nuts",
+    "mixed nuts",
+    "nut oil",
+    "nut butter",
+    "nut meal",
+    "praline",
+    "nougat",
+    "nut pieces"
+   ],
+   "tags": [
+    "tree_nut:unspecified"
+   ],
+   "evidence_strength": "strong",
+   "source_url": "https://www.fda.gov/food/nutrition-food-labeling-and-critical-foods/food-allergies",
+   "verified": false
+  },
+  {
+   "id": "argan_oil",
+   "common_name": "argan oil",
+   "inci_name": "Argania Spinosa Kernel Oil",
+   "synonyms": [
+    "argan oil",
+    "argania spinosa kernel oil",
+    "argania spinosa",
+    "argania spinosa (argan) kernel oil"
+   ],
+   "tags": [
+    "tree_nut:argan"
+   ],
+   "evidence_strength": "contested",
+   "source_url": "https://www.fda.gov/cosmetics/cosmetic-ingredients/allergens-cosmetics",
+   "verified": false
+  },
+  {
+   "id": "shea_butter",
+   "common_name": "shea butter",
+   "inci_name": "Butyrospermum Parkii Butter",
+   "synonyms": [
+    "shea butter",
+    "butyrospermum parkii butter",
+    "butyrospermum parkii (shea) butter",
+    "butyrospermum parkii",
+    "vitellaria paradoxa",
+    "shea oil"
+   ],
+   "tags": [
+    "tree_nut:shea"
+   ],
+   "evidence_strength": "contested",
+   "source_url": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/guidance-industry-questions-and-answers-regarding-food-allergens-edition-5",
+   "verified": false
+  },
+  {
+   "id": "coconut",
+   "common_name": "coconut",
+   "inci_name": "Cocos Nucifera Oil",
+   "synonyms": [
+    "coconut",
+    "coconut oil",
+    "coconut milk",
+    "coconut cream",
+    "desiccated coconut",
+    "shredded coconut",
+    "coconut flour",
+    "cocos nucifera oil",
+    "cocos nucifera (coconut) oil",
+    "cocos nucifera"
+   ],
+   "tags": [
+    "coconut",
+    "tree_nut:coconut"
+   ],
+   "evidence_strength": "contested",
+   "source_url": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/guidance-industry-questions-and-answers-regarding-food-allergens-edition-5",
+   "verified": false
+  },
+  {
+   "id": "kukui_oil",
+   "common_name": "kukui nut oil",
+   "inci_name": "Aleurites Moluccanus Seed Oil",
+   "synonyms": [
+    "kukui nut oil",
+    "kukui oil",
+    "aleurites moluccanus seed oil",
+    "aleurites moluccana seed oil"
+   ],
+   "tags": [
+    "tree_nut:kukui"
+   ],
+   "evidence_strength": "contested",
+   "source_url": "https://www.fda.gov/cosmetics/cosmetic-ingredients/allergens-cosmetics",
+   "verified": false
+  },
+  {
+   "id": "peanut",
+   "common_name": "peanut",
+   "inci_name": "Arachis Hypogaea Oil",
+   "synonyms": [
+    "peanut",
+    "peanuts",
+    "peanut butter",
+    "peanut flour",
+    "peanut oil",
+    "groundnut",
+    "groundnuts",
+    "arachis hypogaea oil",
+    "arachis hypogaea",
+    "arachis oil"
+   ],
+   "tags": [
+    "peanut"
+   ],
+   "evidence_strength": "strong",
+   "source_url": "https://www.fda.gov/food/nutrition-food-labeling-and-critical-foods/food-allergies",
+   "verified": false
+  },
+  {
+   "id": "sesame",
+   "common_name": "sesame",
+   "inci_name": "Sesamum Indicum Seed Oil",
+   "synonyms": [
+    "sesame",
+    "sesame seed",
+    "sesame seeds",
+    "sesame oil",
+    "tahini",
+    "benne",
+    "sesamum indicum",
+    "sesamum indicum seed oil",
+    "sesamum indicum (sesame) seed oil"
+   ],
+   "tags": [
+    "sesame"
+   ],
+   "evidence_strength": "strong",
+   "source_url": "https://www.fda.gov/food/nutrition-food-labeling-and-critical-foods/food-allergies",
+   "verified": false
+  },
+  {
+   "id": "milk",
+   "common_name": "milk",
+   "inci_name": "Lac",
+   "synonyms": [
+    "milk",
+    "whole milk",
+    "skim milk",
+    "nonfat milk",
+    "nonfat dry milk",
+    "milk powder",
+    "dry milk",
+    "milk solids",
+    "milkfat",
+    "milk fat",
+    "butter",
+    "buttermilk",
+    "cheese",
+    "yogurt",
+    "yoghurt",
+    "heavy cream",
+    "sour cream",
+    "lac",
+    "lactis proteinum",
+    "milk protein",
+    "ghee",
+    "unsalted butter",
+    "salted butter",
+    "sweet cream butter",
+    "butter oil",
+    "cultured butter"
+   ],
+   "tags": [
+    "milk:protein",
+    "milk:lactose"
+   ],
+   "evidence_strength": "strong",
+   "source_url": "https://www.fda.gov/food/nutrition-food-labeling-and-critical-foods/food-allergies",
+   "verified": false
+  },
+  {
+   "id": "whey",
+   "common_name": "whey",
+   "inci_name": "Whey Protein",
+   "synonyms": [
+    "whey",
+    "whey powder",
+    "whey protein",
+    "whey protein concentrate",
+    "whey protein isolate",
+    "sweet whey"
+   ],
+   "tags": [
+    "milk:protein",
+    "milk:lactose"
+   ],
+   "evidence_strength": "strong",
+   "source_url": "https://www.fda.gov/food/nutrition-food-labeling-and-critical-foods/food-allergies",
+   "verified": false
+  },
+  {
+   "id": "casein",
+   "common_name": "casein",
+   "inci_name": null,
+   "synonyms": [
+    "casein",
+    "caseinate",
+    "sodium caseinate",
+    "calcium caseinate",
+    "milk protein concentrate"
+   ],
+   "tags": [
+    "milk:protein"
+   ],
+   "evidence_strength": "strong",
+   "source_url": "https://www.fda.gov/food/nutrition-food-labeling-and-critical-foods/food-allergies",
+   "verified": false
+  },
+  {
+   "id": "lactose",
+   "common_name": "lactose",
+   "inci_name": "Lactose",
+   "synonyms": [
+    "lactose",
+    "milk sugar"
+   ],
+   "tags": [
+    "milk:lactose"
+   ],
+   "evidence_strength": "strong",
+   "source_url": "https://www.fda.gov/food/nutrition-food-labeling-and-critical-foods/food-allergies",
+   "verified": false
+  },
+  {
+   "id": "egg",
+   "common_name": "egg",
+   "inci_name": null,
+   "synonyms": [
+    "egg",
+    "eggs",
+    "egg white",
+    "egg whites",
+    "egg yolk",
+    "egg yolks",
+    "whole egg",
+    "dried egg",
+    "albumen",
+    "dried egg whites"
+   ],
+   "tags": [
+    "egg"
+   ],
+   "evidence_strength": "strong",
+   "source_url": "https://www.fda.gov/food/nutrition-food-labeling-and-critical-foods/food-allergies",
+   "verified": false
+  },
+  {
+   "id": "wheat",
+   "common_name": "wheat",
+   "inci_name": "Triticum Vulgare Germ Oil",
+   "synonyms": [
+    "wheat",
+    "wheat flour",
+    "enriched wheat flour",
+    "whole wheat flour",
+    "enriched flour",
+    "semolina",
+    "durum wheat",
+    "wheat gluten",
+    "vital wheat gluten",
+    "triticum vulgare germ oil",
+    "triticum vulgare (wheat) germ oil",
+    "wheat germ oil",
+    "hydrolyzed wheat protein"
+   ],
+   "tags": [
+    "wheat"
+   ],
+   "evidence_strength": "strong",
+   "source_url": "https://www.fda.gov/food/nutrition-food-labeling-and-critical-foods/food-allergies",
+   "verified": false
+  },
+  {
+   "id": "barley",
+   "common_name": "barley",
+   "inci_name": null,
+   "synonyms": [
+    "barley",
+    "barley malt",
+    "malted barley",
+    "malt extract",
+    "barley malt extract"
+   ],
+   "tags": [
+    "gluten"
+   ],
+   "evidence_strength": "strong",
+   "source_url": "https://www.fda.gov/food/nutrition-food-labeling-and-critical-foods/food-allergies",
+   "verified": false
+  },
+  {
+   "id": "soy",
+   "common_name": "soy",
+   "inci_name": "Glycine Soja Oil",
+   "synonyms": [
+    "soy",
+    "soya",
+    "soybean",
+    "soybeans",
+    "soy lecithin",
+    "soya lecithin",
+    "soybean oil",
+    "soy protein",
+    "soy protein isolate",
+    "soy flour",
+    "glycine soja oil",
+    "glycine soja (soybean) oil",
+    "soy sauce",
+    "tofu",
+    "edamame"
+   ],
+   "tags": [
+    "soy"
+   ],
+   "evidence_strength": "strong",
+   "source_url": "https://www.fda.gov/food/nutrition-food-labeling-and-critical-foods/food-allergies",
+   "verified": false
+  },
+  {
+   "id": "fish",
+   "common_name": "fish",
+   "inci_name": null,
+   "synonyms": [
+    "fish",
+    "anchovy",
+    "anchovies",
+    "cod",
+    "salmon",
+    "tuna",
+    "fish sauce",
+    "fish gelatin"
+   ],
+   "tags": [
+    "fish"
+   ],
+   "evidence_strength": "strong",
+   "source_url": "https://www.fda.gov/food/nutrition-food-labeling-and-critical-foods/food-allergies",
+   "verified": false
+  },
+  {
+   "id": "shellfish",
+   "common_name": "crustacean shellfish",
+   "inci_name": null,
+   "synonyms": [
+    "shrimp",
+    "prawn",
+    "prawns",
+    "crab",
+    "lobster",
+    "crustacean",
+    "crustaceans",
+    "shellfish"
+   ],
+   "tags": [
+    "shellfish"
+   ],
+   "evidence_strength": "strong",
+   "source_url": "https://www.fda.gov/food/nutrition-food-labeling-and-critical-foods/food-allergies",
+   "verified": false
+  },
+  {
+   "id": "carmine",
+   "common_name": "carmine (cochineal)",
+   "inci_name": "CI 75470",
+   "synonyms": [
+    "carmine",
+    "cochineal",
+    "cochineal extract",
+    "ci 75470",
+    "e120",
+    "carminic acid",
+    "natural red 4"
+   ],
+   "tags": [
+    "carmine",
+    "dye"
+   ],
+   "evidence_strength": "strong",
+   "source_url": "https://www.fda.gov/industry/color-additives/color-additive-status-list",
+   "verified": false
+  },
+  {
+   "id": "red_40",
+   "common_name": "Red 40 (Allura Red)",
+   "inci_name": "CI 16035",
+   "synonyms": [
+    "red 40",
+    "fd&c red no. 40",
+    "fd&c red 40",
+    "red 40 lake",
+    "allura red",
+    "allura red ac",
+    "e129",
+    "ci 16035"
+   ],
+   "tags": [
+    "dye"
+   ],
+   "evidence_strength": "moderate",
+   "source_url": "https://www.fda.gov/industry/color-additives/color-additive-status-list",
+   "verified": false
+  },
+  {
+   "id": "yellow_5",
+   "common_name": "Yellow 5 (tartrazine)",
+   "inci_name": "CI 19140",
+   "synonyms": [
+    "yellow 5",
+    "fd&c yellow no. 5",
+    "fd&c yellow 5",
+    "yellow 5 lake",
+    "tartrazine",
+    "e102",
+    "ci 19140"
+   ],
+   "tags": [
+    "dye"
+   ],
+   "evidence_strength": "moderate",
+   "source_url": "https://www.fda.gov/industry/color-additives/color-additive-status-list",
+   "verified": false
+  },
+  {
+   "id": "yellow_6",
+   "common_name": "Yellow 6 (Sunset Yellow)",
+   "inci_name": "CI 15985",
+   "synonyms": [
+    "yellow 6",
+    "fd&c yellow no. 6",
+    "fd&c yellow 6",
+    "yellow 6 lake",
+    "sunset yellow",
+    "e110",
+    "ci 15985"
+   ],
+   "tags": [
+    "dye"
+   ],
+   "evidence_strength": "moderate",
+   "source_url": "https://www.fda.gov/industry/color-additives/color-additive-status-list",
+   "verified": false
+  },
+  {
+   "id": "blue_1",
+   "common_name": "Blue 1 (Brilliant Blue)",
+   "inci_name": "CI 42090",
+   "synonyms": [
+    "blue 1",
+    "fd&c blue no. 1",
+    "fd&c blue 1",
+    "blue 1 lake",
+    "brilliant blue",
+    "e133",
+    "ci 42090"
+   ],
+   "tags": [
+    "dye"
+   ],
+   "evidence_strength": "moderate",
+   "source_url": "https://www.fda.gov/industry/color-additives/color-additive-status-list",
+   "verified": false
+  },
+  {
+   "id": "red_33",
+   "common_name": "Red 33",
+   "inci_name": "CI 17200",
+   "synonyms": [
+    "red 33",
+    "d&c red no. 33",
+    "d&c red 33",
+    "ci 17200"
+   ],
+   "tags": [
+    "dye"
+   ],
+   "evidence_strength": "moderate",
+   "source_url": "https://www.fda.gov/industry/color-additives/color-additive-status-list",
+   "verified": false
+  },
+  {
+   "id": "ppd",
+   "common_name": "p-phenylenediamine (hair dye)",
+   "inci_name": "p-Phenylenediamine",
+   "synonyms": [
+    "p-phenylenediamine",
+    "paraphenylenediamine",
+    "ppd",
+    "phenylenediamine"
+   ],
+   "tags": [
+    "dye",
+    "contact_allergen"
+   ],
+   "evidence_strength": "strong",
+   "source_url": "https://www.contactderm.org/",
+   "verified": false
+  },
+  {
+   "id": "fragrance",
+   "common_name": "fragrance (undisclosed mix)",
+   "inci_name": "Parfum",
+   "synonyms": [
+    "fragrance",
+    "parfum",
+    "aroma",
+    "perfume",
+    "fragrance/parfum",
+    "parfum/fragrance",
+    "fragrance (parfum)",
+    "parfum (fragrance)",
+    "natural fragrance",
+    "masking fragrance"
+   ],
+   "tags": [
+    "fragrance",
+    "fragrance:undisclosed_mix"
+   ],
+   "evidence_strength": "strong",
+   "source_url": "https://www.fda.gov/cosmetics/cosmetic-ingredients/allergens-cosmetics",
+   "verified": false
+  },
+  {
+   "id": "essential_oils_generic",
+   "common_name": "essential oils (unspecified)",
+   "inci_name": null,
+   "synonyms": [
+    "essential oil",
+    "essential oils",
+    "essential oil blend",
+    "botanical oil blend"
+   ],
+   "tags": [
+    "fragrance:essential_oil",
+    "fragrance:undisclosed_mix"
+   ],
+   "evidence_strength": "moderate",
+   "source_url": "https://nationaleczema.org/eczema/causes-and-triggers-of-eczema/",
+   "verified": false
+  },
+  {
+   "id": "lavender_oil",
+   "common_name": "lavender oil",
+   "inci_name": "Lavandula Angustifolia Oil",
+   "synonyms": [
+    "lavender oil",
+    "lavandula angustifolia oil",
+    "lavandula angustifolia (lavender) oil",
+    "lavender essential oil"
+   ],
+   "tags": [
+    "fragrance:essential_oil"
+   ],
+   "evidence_strength": "moderate",
+   "source_url": "https://nationaleczema.org/eczema/causes-and-triggers-of-eczema/",
+   "verified": false
+  },
+  {
+   "id": "tea_tree_oil",
+   "common_name": "tea tree oil",
+   "inci_name": "Melaleuca Alternifolia Leaf Oil",
+   "synonyms": [
+    "tea tree oil",
+    "melaleuca alternifolia leaf oil",
+    "melaleuca alternifolia (tea tree) leaf oil"
+   ],
+   "tags": [
+    "fragrance:essential_oil"
+   ],
+   "evidence_strength": "moderate",
+   "source_url": "https://nationaleczema.org/eczema/causes-and-triggers-of-eczema/",
+   "verified": false
+  },
+  {
+   "id": "peppermint_oil",
+   "common_name": "peppermint oil",
+   "inci_name": "Mentha Piperita Oil",
+   "synonyms": [
+    "peppermint oil",
+    "mentha piperita oil",
+    "mentha piperita (peppermint) oil"
+   ],
+   "tags": [
+    "fragrance:essential_oil"
+   ],
+   "evidence_strength": "moderate",
+   "source_url": "https://nationaleczema.org/eczema/causes-and-triggers-of-eczema/",
+   "verified": false
+  },
+  {
+   "id": "eucalyptus_oil",
+   "common_name": "eucalyptus oil",
+   "inci_name": "Eucalyptus Globulus Leaf Oil",
+   "synonyms": [
+    "eucalyptus oil",
+    "eucalyptus globulus leaf oil"
+   ],
+   "tags": [
+    "fragrance:essential_oil"
+   ],
+   "evidence_strength": "moderate",
+   "source_url": "https://nationaleczema.org/eczema/causes-and-triggers-of-eczema/",
+   "verified": false
+  },
+  {
+   "id": "rosemary_oil",
+   "common_name": "rosemary oil",
+   "inci_name": "Rosmarinus Officinalis Leaf Oil",
+   "synonyms": [
+    "rosemary oil",
+    "rosmarinus officinalis leaf oil",
+    "rosmarinus officinalis (rosemary) leaf oil"
+   ],
+   "tags": [
+    "fragrance:essential_oil"
+   ],
+   "evidence_strength": "moderate",
+   "source_url": "https://nationaleczema.org/eczema/causes-and-triggers-of-eczema/",
+   "verified": false
+  },
+  {
+   "id": "orange_peel_oil",
+   "common_name": "orange peel oil",
+   "inci_name": "Citrus Aurantium Dulcis Peel Oil",
+   "synonyms": [
+    "orange peel oil",
+    "orange oil",
+    "citrus aurantium dulcis peel oil",
+    "citrus aurantium dulcis (orange) peel oil",
+    "citrus sinensis peel oil"
+   ],
+   "tags": [
+    "fragrance:essential_oil"
+   ],
+   "evidence_strength": "moderate",
+   "source_url": "https://nationaleczema.org/eczema/causes-and-triggers-of-eczema/",
+   "verified": false
+  },
+  {
+   "id": "lemon_peel_oil",
+   "common_name": "lemon peel oil",
+   "inci_name": "Citrus Limon Peel Oil",
+   "synonyms": [
+    "lemon peel oil",
+    "lemon oil",
+    "citrus limon peel oil",
+    "citrus limon (lemon) peel oil"
+   ],
+   "tags": [
+    "fragrance:essential_oil"
+   ],
+   "evidence_strength": "moderate",
+   "source_url": "https://nationaleczema.org/eczema/causes-and-triggers-of-eczema/",
+   "verified": false
+  },
+  {
+   "id": "bergamot_oil",
+   "common_name": "bergamot oil",
+   "inci_name": "Citrus Aurantium Bergamia Peel Oil",
+   "synonyms": [
+    "bergamot oil",
+    "citrus aurantium bergamia peel oil",
+    "citrus bergamia peel oil"
+   ],
+   "tags": [
+    "fragrance:essential_oil"
+   ],
+   "evidence_strength": "moderate",
+   "source_url": "https://nationaleczema.org/eczema/causes-and-triggers-of-eczema/",
+   "verified": false
+  },
+  {
+   "id": "ylang_ylang_oil",
+   "common_name": "ylang-ylang oil",
+   "inci_name": "Cananga Odorata Flower Oil",
+   "synonyms": [
+    "ylang ylang oil",
+    "cananga odorata flower oil"
+   ],
+   "tags": [
+    "fragrance:essential_oil"
+   ],
+   "evidence_strength": "moderate",
+   "source_url": "https://nationaleczema.org/eczema/causes-and-triggers-of-eczema/",
+   "verified": false
+  },
+  {
+   "id": "rose_oil",
+   "common_name": "rose flower oil",
+   "inci_name": "Rosa Damascena Flower Oil",
+   "synonyms": [
+    "rose oil",
+    "rose flower oil",
+    "rosa damascena flower oil"
+   ],
+   "tags": [
+    "fragrance:essential_oil"
+   ],
+   "evidence_strength": "moderate",
+   "source_url": "https://nationaleczema.org/eczema/causes-and-triggers-of-eczema/",
+   "verified": false
+  },
+  {
+   "id": "clove_oil",
+   "common_name": "clove oil",
+   "inci_name": "Eugenia Caryophyllus Flower Oil",
+   "synonyms": [
+    "clove oil",
+    "eugenia caryophyllus flower oil",
+    "eugenia caryophyllus (clove) flower oil"
+   ],
+   "tags": [
+    "fragrance:essential_oil"
+   ],
+   "evidence_strength": "moderate",
+   "source_url": "https://nationaleczema.org/eczema/causes-and-triggers-of-eczema/",
+   "verified": false
+  },
+  {
+   "id": "cinnamon_oil",
+   "common_name": "cinnamon bark oil",
+   "inci_name": "Cinnamomum Zeylanicum Bark Oil",
+   "synonyms": [
+    "cinnamon oil",
+    "cinnamon bark oil",
+    "cinnamomum zeylanicum bark oil",
+    "cinnamomum cassia leaf oil"
+   ],
+   "tags": [
+    "fragrance:essential_oil"
+   ],
+   "evidence_strength": "moderate",
+   "source_url": "https://nationaleczema.org/eczema/causes-and-triggers-of-eczema/",
+   "verified": false
+  },
+  {
+   "id": "geranium_oil",
+   "common_name": "geranium oil",
+   "inci_name": "Pelargonium Graveolens Oil",
+   "synonyms": [
+    "geranium oil",
+    "pelargonium graveolens oil",
+    "pelargonium graveolens flower oil"
+   ],
+   "tags": [
+    "fragrance:essential_oil"
+   ],
+   "evidence_strength": "moderate",
+   "source_url": "https://nationaleczema.org/eczema/causes-and-triggers-of-eczema/",
+   "verified": false
+  },
+  {
+   "id": "chamomile_oil",
+   "common_name": "chamomile oil",
+   "inci_name": "Chamomilla Recutita Flower Oil",
+   "synonyms": [
+    "chamomile oil",
+    "chamomilla recutita flower oil",
+    "chamomilla recutita (matricaria) flower oil"
+   ],
+   "tags": [
+    "fragrance:essential_oil"
+   ],
+   "evidence_strength": "moderate",
+   "source_url": "https://nationaleczema.org/eczema/causes-and-triggers-of-eczema/",
+   "verified": false
+  },
+  {
+   "id": "limonene",
+   "common_name": "limonene",
+   "inci_name": "Limonene",
+   "synonyms": [
+    "limonene",
+    "d-limonene"
+   ],
+   "tags": [
+    "fragrance:allergen"
+   ],
+   "evidence_strength": "strong",
+   "source_url": "https://eur-lex.europa.eu/eli/reg/2023/1545/oj",
+   "verified": false
+  },
+  {
+   "id": "linalool",
+   "common_name": "linalool",
+   "inci_name": "Linalool",
+   "synonyms": [
+    "linalool"
+   ],
+   "tags": [
+    "fragrance:allergen"
+   ],
+   "evidence_strength": "strong",
+   "source_url": "https://eur-lex.europa.eu/eli/reg/2023/1545/oj",
+   "verified": false
+  },
+  {
+   "id": "citronellol",
+   "common_name": "citronellol",
+   "inci_name": "Citronellol",
+   "synonyms": [
+    "citronellol"
+   ],
+   "tags": [
+    "fragrance:allergen"
+   ],
+   "evidence_strength": "strong",
+   "source_url": "https://eur-lex.europa.eu/eli/reg/2023/1545/oj",
+   "verified": false
+  },
+  {
+   "id": "geraniol",
+   "common_name": "geraniol",
+   "inci_name": "Geraniol",
+   "synonyms": [
+    "geraniol"
+   ],
+   "tags": [
+    "fragrance:allergen"
+   ],
+   "evidence_strength": "strong",
+   "source_url": "https://eur-lex.europa.eu/eli/reg/2023/1545/oj",
+   "verified": false
+  },
+  {
+   "id": "cinnamal",
+   "common_name": "cinnamal",
+   "inci_name": "Cinnamal",
+   "synonyms": [
+    "cinnamal",
+    "cinnamaldehyde",
+    "cinnamic aldehyde"
+   ],
+   "tags": [
+    "fragrance:allergen"
+   ],
+   "evidence_strength": "strong",
+   "source_url": "https://eur-lex.europa.eu/eli/reg/2023/1545/oj",
+   "verified": false
+  },
+  {
+   "id": "eugenol",
+   "common_name": "eugenol",
+   "inci_name": "Eugenol",
+   "synonyms": [
+    "eugenol"
+   ],
+   "tags": [
+    "fragrance:allergen"
+   ],
+   "evidence_strength": "strong",
+   "source_url": "https://eur-lex.europa.eu/eli/reg/2023/1545/oj",
+   "verified": false
+  },
+  {
+   "id": "isoeugenol",
+   "common_name": "isoeugenol",
+   "inci_name": "Isoeugenol",
+   "synonyms": [
+    "isoeugenol"
+   ],
+   "tags": [
+    "fragrance:allergen"
+   ],
+   "evidence_strength": "strong",
+   "source_url": "https://eur-lex.europa.eu/eli/reg/2023/1545/oj",
+   "verified": false
+  },
+  {
+   "id": "citral",
+   "common_name": "citral",
+   "inci_name": "Citral",
+   "synonyms": [
+    "citral"
+   ],
+   "tags": [
+    "fragrance:allergen"
+   ],
+   "evidence_strength": "strong",
+   "source_url": "https://eur-lex.europa.eu/eli/reg/2023/1545/oj",
+   "verified": false
+  },
+  {
+   "id": "coumarin",
+   "common_name": "coumarin",
+   "inci_name": "Coumarin",
+   "synonyms": [
+    "coumarin"
+   ],
+   "tags": [
+    "fragrance:allergen"
+   ],
+   "evidence_strength": "strong",
+   "source_url": "https://eur-lex.europa.eu/eli/reg/2023/1545/oj",
+   "verified": false
+  },
+  {
+   "id": "farnesol",
+   "common_name": "farnesol",
+   "inci_name": "Farnesol",
+   "synonyms": [
+    "farnesol"
+   ],
+   "tags": [
+    "fragrance:allergen"
+   ],
+   "evidence_strength": "strong",
+   "source_url": "https://eur-lex.europa.eu/eli/reg/2023/1545/oj",
+   "verified": false
+  },
+  {
+   "id": "hexyl_cinnamal",
+   "common_name": "hexyl cinnamal",
+   "inci_name": "Hexyl Cinnamal",
+   "synonyms": [
+    "hexyl cinnamal",
+    "hexyl cinnamaldehyde"
+   ],
+   "tags": [
+    "fragrance:allergen"
+   ],
+   "evidence_strength": "strong",
+   "source_url": "https://eur-lex.europa.eu/eli/reg/2023/1545/oj",
+   "verified": false
+  },
+  {
+   "id": "amyl_cinnamal",
+   "common_name": "amyl cinnamal",
+   "inci_name": "Amyl Cinnamal",
+   "synonyms": [
+    "amyl cinnamal"
+   ],
+   "tags": [
+    "fragrance:allergen"
+   ],
+   "evidence_strength": "strong",
+   "source_url": "https://eur-lex.europa.eu/eli/reg/2023/1545/oj",
+   "verified": false
+  },
+  {
+   "id": "amylcinnamyl_alcohol",
+   "common_name": "amylcinnamyl alcohol",
+   "inci_name": "Amylcinnamyl Alcohol",
+   "synonyms": [
+    "amylcinnamyl alcohol"
+   ],
+   "tags": [
+    "fragrance:allergen"
+   ],
+   "evidence_strength": "strong",
+   "source_url": "https://eur-lex.europa.eu/eli/reg/2023/1545/oj",
+   "verified": false
+  },
+  {
+   "id": "anise_alcohol",
+   "common_name": "anise alcohol",
+   "inci_name": "Anise Alcohol",
+   "synonyms": [
+    "anise alcohol",
+    "anisyl alcohol"
+   ],
+   "tags": [
+    "fragrance:allergen"
+   ],
+   "evidence_strength": "strong",
+   "source_url": "https://eur-lex.europa.eu/eli/reg/2023/1545/oj",
+   "verified": false
+  },
+  {
+   "id": "benzyl_benzoate",
+   "common_name": "benzyl benzoate",
+   "inci_name": "Benzyl Benzoate",
+   "synonyms": [
+    "benzyl benzoate"
+   ],
+   "tags": [
+    "fragrance:allergen"
+   ],
+   "evidence_strength": "strong",
+   "source_url": "https://eur-lex.europa.eu/eli/reg/2023/1545/oj",
+   "verified": false
+  },
+  {
+   "id": "benzyl_cinnamate",
+   "common_name": "benzyl cinnamate",
+   "inci_name": "Benzyl Cinnamate",
+   "synonyms": [
+    "benzyl cinnamate"
+   ],
+   "tags": [
+    "fragrance:allergen"
+   ],
+   "evidence_strength": "strong",
+   "source_url": "https://eur-lex.europa.eu/eli/reg/2023/1545/oj",
+   "verified": false
+  },
+  {
+   "id": "benzyl_salicylate",
+   "common_name": "benzyl salicylate",
+   "inci_name": "Benzyl Salicylate",
+   "synonyms": [
+    "benzyl salicylate"
+   ],
+   "tags": [
+    "fragrance:allergen"
+   ],
+   "evidence_strength": "strong",
+   "source_url": "https://eur-lex.europa.eu/eli/reg/2023/1545/oj",
+   "verified": false
+  },
+  {
+   "id": "cinnamyl_alcohol",
+   "common_name": "cinnamyl alcohol",
+   "inci_name": "Cinnamyl Alcohol",
+   "synonyms": [
+    "cinnamyl alcohol"
+   ],
+   "tags": [
+    "fragrance:allergen"
+   ],
+   "evidence_strength": "strong",
+   "source_url": "https://eur-lex.europa.eu/eli/reg/2023/1545/oj",
+   "verified": false
+  },
+  {
+   "id": "hydroxycitronellal",
+   "common_name": "hydroxycitronellal",
+   "inci_name": "Hydroxycitronellal",
+   "synonyms": [
+    "hydroxycitronellal"
+   ],
+   "tags": [
+    "fragrance:allergen"
+   ],
+   "evidence_strength": "strong",
+   "source_url": "https://eur-lex.europa.eu/eli/reg/2023/1545/oj",
+   "verified": false
+  },
+  {
+   "id": "hicc",
+   "common_name": "hydroxyisohexyl 3-cyclohexene carboxaldehyde (Lyral)",
+   "inci_name": "Hydroxyisohexyl 3-Cyclohexene Carboxaldehyde",
+   "synonyms": [
+    "hydroxyisohexyl 3-cyclohexene carboxaldehyde",
+    "lyral"
+   ],
+   "tags": [
+    "fragrance:allergen"
+   ],
+   "evidence_strength": "strong",
+   "source_url": "https://eur-lex.europa.eu/eli/reg/2023/1545/oj",
+   "verified": false
+  },
+  {
+   "id": "lilial",
+   "common_name": "butylphenyl methylpropional (Lilial)",
+   "inci_name": "Butylphenyl Methylpropional",
+   "synonyms": [
+    "butylphenyl methylpropional",
+    "lilial"
+   ],
+   "tags": [
+    "fragrance:allergen"
+   ],
+   "evidence_strength": "strong",
+   "source_url": "https://eur-lex.europa.eu/eli/reg/2023/1545/oj",
+   "verified": false
+  },
+  {
+   "id": "methyl_octynoate",
+   "common_name": "methyl 2-octynoate",
+   "inci_name": "Methyl 2-Octynoate",
+   "synonyms": [
+    "methyl 2-octynoate",
+    "methyl heptine carbonate"
+   ],
+   "tags": [
+    "fragrance:allergen"
+   ],
+   "evidence_strength": "strong",
+   "source_url": "https://eur-lex.europa.eu/eli/reg/2023/1545/oj",
+   "verified": false
+  },
+  {
+   "id": "alpha_isomethyl_ionone",
+   "common_name": "alpha-isomethyl ionone",
+   "inci_name": "Alpha-Isomethyl Ionone",
+   "synonyms": [
+    "alpha-isomethyl ionone",
+    "alpha isomethyl ionone"
+   ],
+   "tags": [
+    "fragrance:allergen"
+   ],
+   "evidence_strength": "strong",
+   "source_url": "https://eur-lex.europa.eu/eli/reg/2023/1545/oj",
+   "verified": false
+  },
+  {
+   "id": "oakmoss",
+   "common_name": "oakmoss extract",
+   "inci_name": "Evernia Prunastri Extract",
+   "synonyms": [
+    "evernia prunastri extract",
+    "oakmoss extract",
+    "oak moss extract",
+    "evernia prunastri (oakmoss) extract"
+   ],
+   "tags": [
+    "fragrance:allergen"
+   ],
+   "evidence_strength": "strong",
+   "source_url": "https://eur-lex.europa.eu/eli/reg/2023/1545/oj",
+   "verified": false
+  },
+  {
+   "id": "treemoss",
+   "common_name": "treemoss extract",
+   "inci_name": "Evernia Furfuracea Extract",
+   "synonyms": [
+    "evernia furfuracea extract",
+    "treemoss extract",
+    "tree moss extract"
+   ],
+   "tags": [
+    "fragrance:allergen"
+   ],
+   "evidence_strength": "strong",
+   "source_url": "https://eur-lex.europa.eu/eli/reg/2023/1545/oj",
+   "verified": false
+  },
+  {
+   "id": "balsam_peru",
+   "common_name": "balsam of Peru",
+   "inci_name": "Myroxylon Pereirae Resin",
+   "synonyms": [
+    "balsam of peru",
+    "myroxylon pereirae resin",
+    "myroxylon pereirae (balsam peru) resin",
+    "peru balsam"
+   ],
+   "tags": [
+    "fragrance:allergen",
+    "contact_allergen"
+   ],
+   "evidence_strength": "strong",
+   "source_url": "https://www.contactderm.org/",
+   "verified": false
+  },
+  {
+   "id": "benzyl_alcohol",
+   "common_name": "benzyl alcohol",
+   "inci_name": "Benzyl Alcohol",
+   "synonyms": [
+    "benzyl alcohol"
+   ],
+   "tags": [
+    "fragrance:allergen",
+    "preservative:benzyl_alcohol"
+   ],
+   "evidence_strength": "moderate",
+   "source_url": "https://eur-lex.europa.eu/eli/reg/2023/1545/oj",
+   "verified": false
+  },
+  {
+   "id": "methylisothiazolinone",
+   "common_name": "methylisothiazolinone (MI)",
+   "inci_name": "Methylisothiazolinone",
+   "synonyms": [
+    "methylisothiazolinone",
+    "mit",
+    "2-methyl-4-isothiazolin-3-one",
+    "methylisothiazolinone (mi)"
+   ],
+   "tags": [
+    "preservative:methylisothiazolinone",
+    "contact_allergen"
+   ],
+   "evidence_strength": "strong",
+   "source_url": "https://www.contactderm.org/",
+   "verified": false
+  },
+  {
+   "id": "methylchloroisothiazolinone",
+   "common_name": "methylchloroisothiazolinone (MCI)",
+   "inci_name": "Methylchloroisothiazolinone",
+   "synonyms": [
+    "methylchloroisothiazolinone",
+    "mci",
+    "kathon cg",
+    "methylchloroisothiazolinone/methylisothiazolinone"
+   ],
+   "tags": [
+    "preservative:methylchloroisothiazolinone",
+    "preservative:methylisothiazolinone",
+    "contact_allergen"
+   ],
+   "evidence_strength": "strong",
+   "source_url": "https://www.contactderm.org/",
+   "verified": false
+  },
+  {
+   "id": "dmdm_hydantoin",
+   "common_name": "DMDM hydantoin (formaldehyde releaser)",
+   "inci_name": "Dmdm Hydantoin",
+   "synonyms": [
+    "dmdm hydantoin"
+   ],
+   "tags": [
+    "preservative:formaldehyde_releaser",
+    "contact_allergen"
+   ],
+   "evidence_strength": "strong",
+   "source_url": "https://www.contactderm.org/",
+   "verified": false
+  },
+  {
+   "id": "quaternium_15",
+   "common_name": "quaternium-15 (formaldehyde releaser)",
+   "inci_name": "Quaternium-15",
+   "synonyms": [
+    "quaternium-15",
+    "quaternium 15"
+   ],
+   "tags": [
+    "preservative:formaldehyde_releaser",
+    "contact_allergen"
+   ],
+   "evidence_strength": "strong",
+   "source_url": "https://www.contactderm.org/",
+   "verified": false
+  },
+  {
+   "id": "imidazolidinyl_urea",
+   "common_name": "imidazolidinyl urea (formaldehyde releaser)",
+   "inci_name": "Imidazolidinyl Urea",
+   "synonyms": [
+    "imidazolidinyl urea"
+   ],
+   "tags": [
+    "preservative:formaldehyde_releaser",
+    "contact_allergen"
+   ],
+   "evidence_strength": "strong",
+   "source_url": "https://www.contactderm.org/",
+   "verified": false
+  },
+  {
+   "id": "diazolidinyl_urea",
+   "common_name": "diazolidinyl urea (formaldehyde releaser)",
+   "inci_name": "Diazolidinyl Urea",
+   "synonyms": [
+    "diazolidinyl urea"
+   ],
+   "tags": [
+    "preservative:formaldehyde_releaser",
+    "contact_allergen"
+   ],
+   "evidence_strength": "strong",
+   "source_url": "https://www.contactderm.org/",
+   "verified": false
+  },
+  {
+   "id": "bronopol",
+   "common_name": "bronopol (formaldehyde releaser)",
+   "inci_name": "2-Bromo-2-Nitropropane-1,3-Diol",
+   "synonyms": [
+    "2-bromo-2-nitropropane-1,3-diol",
+    "bronopol"
+   ],
+   "tags": [
+    "preservative:formaldehyde_releaser",
+    "contact_allergen"
+   ],
+   "evidence_strength": "strong",
+   "source_url": "https://www.contactderm.org/",
+   "verified": false
+  },
+  {
+   "id": "sodium_hydroxymethylglycinate",
+   "common_name": "sodium hydroxymethylglycinate (formaldehyde releaser)",
+   "inci_name": "Sodium Hydroxymethylglycinate",
+   "synonyms": [
+    "sodium hydroxymethylglycinate"
+   ],
+   "tags": [
+    "preservative:formaldehyde_releaser",
+    "contact_allergen"
+   ],
+   "evidence_strength": "strong",
+   "source_url": "https://www.contactderm.org/",
+   "verified": false
+  },
+  {
+   "id": "formaldehyde",
+   "common_name": "formaldehyde",
+   "inci_name": "Formaldehyde",
+   "synonyms": [
+    "formaldehyde",
+    "formalin",
+    "methylene glycol"
+   ],
+   "tags": [
+    "preservative:formaldehyde_releaser",
+    "contact_allergen"
+   ],
+   "evidence_strength": "strong",
+   "source_url": "https://www.contactderm.org/",
+   "verified": false
+  },
+  {
+   "id": "iodopropynyl_butylcarbamate",
+   "common_name": "iodopropynyl butylcarbamate",
+   "inci_name": "Iodopropynyl Butylcarbamate",
+   "synonyms": [
+    "iodopropynyl butylcarbamate",
+    "ipbc"
+   ],
+   "tags": [
+    "preservative:iodopropynyl_butylcarbamate",
+    "contact_allergen"
+   ],
+   "evidence_strength": "moderate",
+   "source_url": "https://www.contactderm.org/",
+   "verified": false
+  },
+  {
+   "id": "methylparaben",
+   "common_name": "methylparaben",
+   "inci_name": "Methylparaben",
+   "synonyms": [
+    "methylparaben"
+   ],
+   "tags": [
+    "preservative:paraben"
+   ],
+   "evidence_strength": "weak",
+   "source_url": "https://eur-lex.europa.eu/eli/reg/2009/1223/oj",
+   "verified": false
+  },
+  {
+   "id": "ethylparaben",
+   "common_name": "ethylparaben",
+   "inci_name": "Ethylparaben",
+   "synonyms": [
+    "ethylparaben"
+   ],
+   "tags": [
+    "preservative:paraben"
+   ],
+   "evidence_strength": "weak",
+   "source_url": "https://eur-lex.europa.eu/eli/reg/2009/1223/oj",
+   "verified": false
+  },
+  {
+   "id": "propylparaben",
+   "common_name": "propylparaben",
+   "inci_name": "Propylparaben",
+   "synonyms": [
+    "propylparaben"
+   ],
+   "tags": [
+    "preservative:paraben"
+   ],
+   "evidence_strength": "weak",
+   "source_url": "https://eur-lex.europa.eu/eli/reg/2009/1223/oj",
+   "verified": false
+  },
+  {
+   "id": "butylparaben",
+   "common_name": "butylparaben",
+   "inci_name": "Butylparaben",
+   "synonyms": [
+    "butylparaben"
+   ],
+   "tags": [
+    "preservative:paraben"
+   ],
+   "evidence_strength": "weak",
+   "source_url": "https://eur-lex.europa.eu/eli/reg/2009/1223/oj",
+   "verified": false
+  },
+  {
+   "id": "phenoxyethanol",
+   "common_name": "phenoxyethanol",
+   "inci_name": "Phenoxyethanol",
+   "synonyms": [
+    "phenoxyethanol"
+   ],
+   "tags": [
+    "preservative:phenoxyethanol"
+   ],
+   "evidence_strength": "weak",
+   "source_url": "https://eur-lex.europa.eu/eli/reg/2009/1223/oj",
+   "verified": false
+  },
+  {
+   "id": "chlorphenesin",
+   "common_name": "chlorphenesin",
+   "inci_name": "Chlorphenesin",
+   "synonyms": [
+    "chlorphenesin"
+   ],
+   "tags": [
+    "preservative:chlorphenesin"
+   ],
+   "evidence_strength": "weak",
+   "source_url": "https://eur-lex.europa.eu/eli/reg/2009/1223/oj",
+   "verified": false
+  },
+  {
+   "id": "sodium_benzoate",
+   "common_name": "sodium benzoate",
+   "inci_name": "Sodium Benzoate",
+   "synonyms": [
+    "sodium benzoate",
+    "e211"
+   ],
+   "tags": [
+    "preservative:benzoate"
+   ],
+   "evidence_strength": "weak",
+   "source_url": "https://eur-lex.europa.eu/eli/reg/2009/1223/oj",
+   "verified": false
+  },
+  {
+   "id": "potassium_sorbate",
+   "common_name": "potassium sorbate",
+   "inci_name": "Potassium Sorbate",
+   "synonyms": [
+    "potassium sorbate",
+    "e202",
+    "sorbic acid"
+   ],
+   "tags": [
+    "preservative:sorbate"
+   ],
+   "evidence_strength": "weak",
+   "source_url": "https://eur-lex.europa.eu/eli/reg/2009/1223/oj",
+   "verified": false
+  },
+  {
+   "id": "sls",
+   "common_name": "sodium lauryl sulfate",
+   "inci_name": "Sodium Lauryl Sulfate",
+   "synonyms": [
+    "sodium lauryl sulfate",
+    "sodium dodecyl sulfate",
+    "sls"
+   ],
+   "tags": [
+    "irritant"
+   ],
+   "evidence_strength": "strong",
+   "source_url": "https://nationaleczema.org/eczema/causes-and-triggers-of-eczema/",
+   "verified": false
+  },
+  {
+   "id": "als",
+   "common_name": "ammonium lauryl sulfate",
+   "inci_name": "Ammonium Lauryl Sulfate",
+   "synonyms": [
+    "ammonium lauryl sulfate"
+   ],
+   "tags": [
+    "irritant"
+   ],
+   "evidence_strength": "moderate",
+   "source_url": "https://nationaleczema.org/eczema/causes-and-triggers-of-eczema/",
+   "verified": false
+  },
+  {
+   "id": "sles",
+   "common_name": "sodium laureth sulfate",
+   "inci_name": "Sodium Laureth Sulfate",
+   "synonyms": [
+    "sodium laureth sulfate",
+    "sles",
+    "sodium lauryl ether sulfate"
+   ],
+   "tags": [
+    "irritant"
+   ],
+   "evidence_strength": "moderate",
+   "source_url": "https://nationaleczema.org/eczema/causes-and-triggers-of-eczema/",
+   "verified": false
+  },
+  {
+   "id": "alcohol_denat",
+   "common_name": "denatured alcohol",
+   "inci_name": "Alcohol Denat.",
+   "synonyms": [
+    "alcohol denat",
+    "alcohol denat.",
+    "denatured alcohol",
+    "sd alcohol",
+    "sd alcohol 40",
+    "sd alcohol 40-b",
+    "ethanol",
+    "alcohol"
+   ],
+   "tags": [
+    "irritant"
+   ],
+   "evidence_strength": "moderate",
+   "source_url": "https://nationaleczema.org/eczema/causes-and-triggers-of-eczema/",
+   "verified": false
+  },
+  {
+   "id": "propylene_glycol",
+   "common_name": "propylene glycol",
+   "inci_name": "Propylene Glycol",
+   "synonyms": [
+    "propylene glycol"
+   ],
+   "tags": [
+    "contact_allergen"
+   ],
+   "evidence_strength": "moderate",
+   "source_url": "https://www.contactderm.org/",
+   "verified": false
+  },
+  {
+   "id": "lanolin",
+   "common_name": "lanolin",
+   "inci_name": "Lanolin",
+   "synonyms": [
+    "lanolin",
+    "lanolin alcohol",
+    "wool wax",
+    "wool wax alcohols",
+    "adeps lanae"
+   ],
+   "tags": [
+    "contact_allergen"
+   ],
+   "evidence_strength": "moderate",
+   "source_url": "https://www.contactderm.org/",
+   "verified": false
+  },
+  {
+   "id": "cocamidopropyl_betaine",
+   "common_name": "cocamidopropyl betaine",
+   "inci_name": "Cocamidopropyl Betaine",
+   "synonyms": [
+    "cocamidopropyl betaine",
+    "capb"
+   ],
+   "tags": [
+    "contact_allergen",
+    "coconut:derived"
+   ],
+   "evidence_strength": "moderate",
+   "source_url": "https://www.contactderm.org/",
+   "verified": false
+  },
+  {
+   "id": "cocamide_dea",
+   "common_name": "cocamide DEA",
+   "inci_name": "Cocamide DEA",
+   "synonyms": [
+    "cocamide dea",
+    "cocamide diethanolamine"
+   ],
+   "tags": [
+    "contact_allergen",
+    "coconut:derived"
+   ],
+   "evidence_strength": "moderate",
+   "source_url": "https://www.contactderm.org/",
+   "verified": false
+  },
+  {
+   "id": "decyl_glucoside",
+   "common_name": "decyl glucoside",
+   "inci_name": "Decyl Glucoside",
+   "synonyms": [
+    "decyl glucoside"
+   ],
+   "tags": [
+    "contact_allergen",
+    "coconut:derived"
+   ],
+   "evidence_strength": "moderate",
+   "source_url": "https://www.contactderm.org/",
+   "verified": false
+  },
+  {
+   "id": "lauryl_glucoside",
+   "common_name": "lauryl glucoside",
+   "inci_name": "Lauryl Glucoside",
+   "synonyms": [
+    "lauryl glucoside"
+   ],
+   "tags": [
+    "contact_allergen",
+    "coconut:derived"
+   ],
+   "evidence_strength": "moderate",
+   "source_url": "https://www.contactderm.org/",
+   "verified": false
+  },
+  {
+   "id": "coco_glucoside",
+   "common_name": "coco-glucoside",
+   "inci_name": "Coco-Glucoside",
+   "synonyms": [
+    "coco-glucoside",
+    "coco glucoside"
+   ],
+   "tags": [
+    "contact_allergen",
+    "coconut:derived"
+   ],
+   "evidence_strength": "moderate",
+   "source_url": "https://www.contactderm.org/",
+   "verified": false
+  },
+  {
+   "id": "sodium_cocoyl_isethionate",
+   "common_name": "sodium cocoyl isethionate",
+   "inci_name": "Sodium Cocoyl Isethionate",
+   "synonyms": [
+    "sodium cocoyl isethionate"
+   ],
+   "tags": [
+    "coconut:derived"
+   ],
+   "evidence_strength": "contested",
+   "source_url": "https://ec.europa.eu/growth/tools-databases/cosing/",
+   "verified": false
+  },
+  {
+   "id": "sodium_cocoamphoacetate",
+   "common_name": "sodium cocoamphoacetate",
+   "inci_name": "Sodium Cocoamphoacetate",
+   "synonyms": [
+    "sodium cocoamphoacetate"
+   ],
+   "tags": [
+    "coconut:derived"
+   ],
+   "evidence_strength": "contested",
+   "source_url": "https://ec.europa.eu/growth/tools-databases/cosing/",
+   "verified": false
+  },
+  {
+   "id": "retinol",
+   "common_name": "retinol (vitamin A)",
+   "inci_name": "Retinol",
+   "synonyms": [
+    "retinol"
+   ],
+   "tags": [
+    "irritant"
+   ],
+   "evidence_strength": "moderate",
+   "source_url": "https://nationaleczema.org/eczema/causes-and-triggers-of-eczema/",
+   "verified": false
+  },
+  {
+   "id": "glycolic_acid",
+   "common_name": "glycolic acid",
+   "inci_name": "Glycolic Acid",
+   "synonyms": [
+    "glycolic acid"
+   ],
+   "tags": [
+    "irritant"
+   ],
+   "evidence_strength": "moderate",
+   "source_url": "https://nationaleczema.org/eczema/causes-and-triggers-of-eczema/",
+   "verified": false
+  },
+  {
+   "id": "menthol",
+   "common_name": "menthol",
+   "inci_name": "Menthol",
+   "synonyms": [
+    "menthol"
+   ],
+   "tags": [
+    "irritant"
+   ],
+   "evidence_strength": "moderate",
+   "source_url": "https://nationaleczema.org/eczema/causes-and-triggers-of-eczema/",
+   "verified": false
+  },
+  {
+   "id": "propolis",
+   "common_name": "propolis",
+   "inci_name": "Propolis Extract",
+   "synonyms": [
+    "propolis",
+    "propolis extract",
+    "propolis cera"
+   ],
+   "tags": [
+    "contact_allergen"
+   ],
+   "evidence_strength": "strong",
+   "source_url": "https://www.contactderm.org/",
+   "verified": false
+  },
+  {
+   "id": "niacinamide",
+   "common_name": "niacinamide (vitamin B3)",
+   "inci_name": "Niacinamide",
+   "synonyms": [
+    "niacinamide",
+    "nicotinamide",
+    "vitamin b3"
+   ],
+   "tags": [
+    "group:vitamin_b3"
+   ],
+   "evidence_strength": "n/a",
+   "source_url": "https://ec.europa.eu/growth/tools-databases/cosing/",
+   "verified": false
+  },
+  {
+   "id": "ceramide_np",
+   "common_name": "ceramide NP",
+   "inci_name": "Ceramide NP",
+   "synonyms": [
+    "ceramide np",
+    "ceramide 3"
+   ],
+   "tags": [
+    "group:ceramide"
+   ],
+   "evidence_strength": "n/a",
+   "source_url": "https://ec.europa.eu/growth/tools-databases/cosing/",
+   "verified": false
+  },
+  {
+   "id": "ceramide_ap",
+   "common_name": "ceramide AP",
+   "inci_name": "Ceramide AP",
+   "synonyms": [
+    "ceramide ap",
+    "ceramide 6 ii"
+   ],
+   "tags": [
+    "group:ceramide"
+   ],
+   "evidence_strength": "n/a",
+   "source_url": "https://ec.europa.eu/growth/tools-databases/cosing/",
+   "verified": false
+  },
+  {
+   "id": "ceramide_eop",
+   "common_name": "ceramide EOP",
+   "inci_name": "Ceramide EOP",
+   "synonyms": [
+    "ceramide eop",
+    "ceramide 1"
+   ],
+   "tags": [
+    "group:ceramide"
+   ],
+   "evidence_strength": "n/a",
+   "source_url": "https://ec.europa.eu/growth/tools-databases/cosing/",
+   "verified": false
+  },
+  {
+   "id": "glycerin",
+   "common_name": "glycerin",
+   "inci_name": "Glycerin",
+   "synonyms": [
+    "glycerin",
+    "glycerine",
+    "glycerol",
+    "e422",
+    "vegetable glycerin"
+   ],
+   "tags": [
+    "group:humectant"
+   ],
+   "evidence_strength": "n/a",
+   "source_url": "https://ec.europa.eu/growth/tools-databases/cosing/",
+   "verified": false
+  },
+  {
+   "id": "ascorbic_acid",
+   "common_name": "vitamin C (ascorbic acid)",
+   "inci_name": "Ascorbic Acid",
+   "synonyms": [
+    "ascorbic acid",
+    "l-ascorbic acid",
+    "vitamin c",
+    "e300"
+   ],
+   "tags": [
+    "group:vitamin_c"
+   ],
+   "evidence_strength": "n/a",
+   "source_url": "https://ec.europa.eu/growth/tools-databases/cosing/",
+   "verified": false
+  },
+  {
+   "id": "sodium_ascorbyl_phosphate",
+   "common_name": "sodium ascorbyl phosphate (vitamin C derivative)",
+   "inci_name": "Sodium Ascorbyl Phosphate",
+   "synonyms": [
+    "sodium ascorbyl phosphate"
+   ],
+   "tags": [
+    "group:vitamin_c"
+   ],
+   "evidence_strength": "n/a",
+   "source_url": "https://ec.europa.eu/growth/tools-databases/cosing/",
+   "verified": false
+  },
+  {
+   "id": "magnesium_ascorbyl_phosphate",
+   "common_name": "magnesium ascorbyl phosphate (vitamin C derivative)",
+   "inci_name": "Magnesium Ascorbyl Phosphate",
+   "synonyms": [
+    "magnesium ascorbyl phosphate"
+   ],
+   "tags": [
+    "group:vitamin_c"
+   ],
+   "evidence_strength": "n/a",
+   "source_url": "https://ec.europa.eu/growth/tools-databases/cosing/",
+   "verified": false
+  },
+  {
+   "id": "ascorbyl_glucoside",
+   "common_name": "ascorbyl glucoside (vitamin C derivative)",
+   "inci_name": "Ascorbyl Glucoside",
+   "synonyms": [
+    "ascorbyl glucoside"
+   ],
+   "tags": [
+    "group:vitamin_c"
+   ],
+   "evidence_strength": "n/a",
+   "source_url": "https://ec.europa.eu/growth/tools-databases/cosing/",
+   "verified": false
+  },
+  {
+   "id": "tetrahexyldecyl_ascorbate",
+   "common_name": "tetrahexyldecyl ascorbate (vitamin C derivative)",
+   "inci_name": "Tetrahexyldecyl Ascorbate",
+   "synonyms": [
+    "tetrahexyldecyl ascorbate",
+    "thd ascorbate"
+   ],
+   "tags": [
+    "group:vitamin_c"
+   ],
+   "evidence_strength": "n/a",
+   "source_url": "https://ec.europa.eu/growth/tools-databases/cosing/",
+   "verified": false
+  },
+  {
+   "id": "ascorbyl_palmitate",
+   "common_name": "ascorbyl palmitate (vitamin C derivative)",
+   "inci_name": "Ascorbyl Palmitate",
+   "synonyms": [
+    "ascorbyl palmitate",
+    "e304"
+   ],
+   "tags": [
+    "group:vitamin_c"
+   ],
+   "evidence_strength": "n/a",
+   "source_url": "https://ec.europa.eu/growth/tools-databases/cosing/",
+   "verified": false
+  },
+  {
+   "id": "ethyl_ascorbic_acid",
+   "common_name": "3-O-ethyl ascorbic acid (vitamin C derivative)",
+   "inci_name": "3-O-Ethyl Ascorbic Acid",
+   "synonyms": [
+    "3-o-ethyl ascorbic acid",
+    "ethyl ascorbic acid"
+   ],
+   "tags": [
+    "group:vitamin_c"
+   ],
+   "evidence_strength": "n/a",
+   "source_url": "https://ec.europa.eu/growth/tools-databases/cosing/",
+   "verified": false
+  },
+  {
+   "id": "hyaluronic_acid",
+   "common_name": "hyaluronic acid",
+   "inci_name": "Sodium Hyaluronate",
+   "synonyms": [
+    "hyaluronic acid",
+    "sodium hyaluronate",
+    "hydrolyzed hyaluronic acid"
+   ],
+   "tags": [
+    "group:humectant"
+   ],
+   "evidence_strength": "n/a",
+   "source_url": "https://ec.europa.eu/growth/tools-databases/cosing/",
+   "verified": false
+  },
+  {
+   "id": "panthenol",
+   "common_name": "panthenol (vitamin B5)",
+   "inci_name": "Panthenol",
+   "synonyms": [
+    "panthenol",
+    "d-panthenol",
+    "dexpanthenol",
+    "provitamin b5"
+   ],
+   "tags": [],
+   "evidence_strength": "n/a",
+   "source_url": "https://ec.europa.eu/growth/tools-databases/cosing/",
+   "verified": false
+  },
+  {
+   "id": "colloidal_oatmeal",
+   "common_name": "colloidal oatmeal",
+   "inci_name": "Avena Sativa Kernel Flour",
+   "synonyms": [
+    "colloidal oatmeal",
+    "avena sativa kernel flour",
+    "avena sativa (oat) kernel flour",
+    "avena sativa kernel extract"
+   ],
+   "tags": [],
+   "evidence_strength": "n/a",
+   "source_url": "https://ec.europa.eu/growth/tools-databases/cosing/",
+   "verified": false
+  },
+  {
+   "id": "squalane",
+   "common_name": "squalane",
+   "inci_name": "Squalane",
+   "synonyms": [
+    "squalane"
+   ],
+   "tags": [],
+   "evidence_strength": "n/a",
+   "source_url": "https://ec.europa.eu/growth/tools-databases/cosing/",
+   "verified": false
+  },
+  {
+   "id": "allantoin",
+   "common_name": "allantoin",
+   "inci_name": "Allantoin",
+   "synonyms": [
+    "allantoin"
+   ],
+   "tags": [],
+   "evidence_strength": "n/a",
+   "source_url": "https://ec.europa.eu/growth/tools-databases/cosing/",
+   "verified": false
+  },
+  {
+   "id": "water",
+   "common_name": "water",
+   "inci_name": null,
+   "synonyms": [
+    "water",
+    "aqua",
+    "aqua/water",
+    "water/aqua",
+    "eau",
+    "purified water",
+    "deionized water",
+    "filtered water"
+   ],
+   "tags": [],
+   "evidence_strength": "n/a",
+   "source_url": "https://ec.europa.eu/growth/tools-databases/cosing/",
+   "verified": false
+  },
+  {
+   "id": "sugar",
+   "common_name": "sugar",
+   "inci_name": null,
+   "synonyms": [
+    "sugar",
+    "cane sugar",
+    "brown sugar",
+    "powdered sugar",
+    "organic cane sugar",
+    "beet sugar"
+   ],
+   "tags": [],
+   "evidence_strength": "n/a",
+   "source_url": "https://ec.europa.eu/growth/tools-databases/cosing/",
+   "verified": false
+  },
+  {
+   "id": "salt",
+   "common_name": "salt",
+   "inci_name": null,
+   "synonyms": [
+    "salt",
+    "sea salt",
+    "sodium chloride",
+    "iodized salt"
+   ],
+   "tags": [],
+   "evidence_strength": "n/a",
+   "source_url": "https://ec.europa.eu/growth/tools-databases/cosing/",
+   "verified": false
+  },
+  {
+   "id": "corn_syrup",
+   "common_name": "corn syrup",
+   "inci_name": null,
+   "synonyms": [
+    "corn syrup",
+    "high fructose corn syrup",
+    "glucose syrup",
+    "glucose-fructose syrup"
+   ],
+   "tags": [],
+   "evidence_strength": "n/a",
+   "source_url": "https://ec.europa.eu/growth/tools-databases/cosing/",
+   "verified": false
+  },
+  {
+   "id": "dextrose",
+   "common_name": "dextrose",
+   "inci_name": null,
+   "synonyms": [
+    "dextrose",
+    "glucose",
+    "fructose"
+   ],
+   "tags": [],
+   "evidence_strength": "n/a",
+   "source_url": "https://ec.europa.eu/growth/tools-databases/cosing/",
+   "verified": false
+  },
+  {
+   "id": "maltodextrin",
+   "common_name": "maltodextrin",
+   "inci_name": null,
+   "synonyms": [
+    "maltodextrin"
+   ],
+   "tags": [],
+   "evidence_strength": "n/a",
+   "source_url": "https://ec.europa.eu/growth/tools-databases/cosing/",
+   "verified": false
+  },
+  {
+   "id": "corn_starch",
+   "common_name": "corn starch",
+   "inci_name": null,
+   "synonyms": [
+    "corn starch",
+    "cornstarch",
+    "modified corn starch",
+    "modified food starch",
+    "tapioca starch",
+    "potato starch",
+    "zea mays starch"
+   ],
+   "tags": [],
+   "evidence_strength": "n/a",
+   "source_url": "https://ec.europa.eu/growth/tools-databases/cosing/",
+   "verified": false
+  },
+  {
+   "id": "rice",
+   "common_name": "rice",
+   "inci_name": null,
+   "synonyms": [
+    "rice",
+    "rice flour",
+    "brown rice",
+    "rice milk",
+    "brown rice flour",
+    "oryza sativa bran oil"
+   ],
+   "tags": [],
+   "evidence_strength": "n/a",
+   "source_url": "https://ec.europa.eu/growth/tools-databases/cosing/",
+   "verified": false
+  },
+  {
+   "id": "oats",
+   "common_name": "oats",
+   "inci_name": null,
+   "synonyms": [
+    "oats",
+    "rolled oats",
+    "whole grain oats",
+    "oat flour",
+    "oat milk",
+    "oat fiber"
+   ],
+   "tags": [],
+   "evidence_strength": "n/a",
+   "source_url": "https://ec.europa.eu/growth/tools-databases/cosing/",
+   "verified": false
+  },
+  {
+   "id": "cocoa",
+   "common_name": "cocoa",
+   "inci_name": null,
+   "synonyms": [
+    "cocoa",
+    "cocoa powder",
+    "cocoa processed with alkali",
+    "cocoa mass",
+    "chocolate liquor",
+    "unsweetened chocolate",
+    "cocoa solids"
+   ],
+   "tags": [],
+   "evidence_strength": "n/a",
+   "source_url": "https://ec.europa.eu/growth/tools-databases/cosing/",
+   "verified": false
+  },
+  {
+   "id": "cocoa_butter",
+   "common_name": "cocoa butter",
+   "inci_name": null,
+   "synonyms": [
+    "cocoa butter",
+    "theobroma cacao seed butter",
+    "theobroma cacao (cocoa) seed butter"
+   ],
+   "tags": [],
+   "evidence_strength": "n/a",
+   "source_url": "https://ec.europa.eu/growth/tools-databases/cosing/",
+   "verified": false
+  },
+  {
+   "id": "vanilla",
+   "common_name": "vanilla",
+   "inci_name": null,
+   "synonyms": [
+    "vanilla",
+    "vanilla extract",
+    "natural vanilla flavor",
+    "vanilla bean",
+    "vanillin"
+   ],
+   "tags": [],
+   "evidence_strength": "n/a",
+   "source_url": "https://ec.europa.eu/growth/tools-databases/cosing/",
+   "verified": false
+  },
+  {
+   "id": "natural_flavors",
+   "common_name": "natural flavors",
+   "inci_name": null,
+   "synonyms": [
+    "natural flavor",
+    "natural flavors",
+    "natural flavour",
+    "natural flavours",
+    "flavoring",
+    "flavouring",
+    "natural and artificial flavors"
+   ],
+   "tags": [
+    "hidden_source:possible"
+   ],
+   "evidence_strength": "n/a",
+   "source_url": "https://ec.europa.eu/growth/tools-databases/cosing/",
+   "verified": false
+  },
+  {
+   "id": "artificial_flavor",
+   "common_name": "artificial flavor",
+   "inci_name": null,
+   "synonyms": [
+    "artificial flavor",
+    "artificial flavors",
+    "artificial flavour"
+   ],
+   "tags": [],
+   "evidence_strength": "n/a",
+   "source_url": "https://ec.europa.eu/growth/tools-databases/cosing/",
+   "verified": false
+  },
+  {
+   "id": "spices",
+   "common_name": "spices",
+   "inci_name": null,
+   "synonyms": [
+    "spices",
+    "spice",
+    "spice blend"
+   ],
+   "tags": [
+    "hidden_source:possible"
+   ],
+   "evidence_strength": "n/a",
+   "source_url": "https://ec.europa.eu/growth/tools-databases/cosing/",
+   "verified": false
+  },
+  {
+   "id": "baking_soda",
+   "common_name": "baking soda",
+   "inci_name": null,
+   "synonyms": [
+    "baking soda",
+    "sodium bicarbonate",
+    "leavening",
+    "baking powder",
+    "sodium acid pyrophosphate",
+    "monocalcium phosphate",
+    "ammonium bicarbonate"
+   ],
+   "tags": [],
+   "evidence_strength": "n/a",
+   "source_url": "https://ec.europa.eu/growth/tools-databases/cosing/",
+   "verified": false
+  },
+  {
+   "id": "citric_acid",
+   "common_name": "citric acid",
+   "inci_name": null,
+   "synonyms": [
+    "citric acid",
+    "e330"
+   ],
+   "tags": [],
+   "evidence_strength": "n/a",
+   "source_url": "https://ec.europa.eu/growth/tools-databases/cosing/",
+   "verified": false
+  },
+  {
+   "id": "lactic_acid",
+   "common_name": "lactic acid (not dairy)",
+   "inci_name": null,
+   "synonyms": [
+    "lactic acid",
+    "e270"
+   ],
+   "tags": [],
+   "evidence_strength": "n/a",
+   "source_url": "https://ec.europa.eu/growth/tools-databases/cosing/",
+   "verified": false
+  },
+  {
+   "id": "palm_oil",
+   "common_name": "palm oil",
+   "inci_name": null,
+   "synonyms": [
+    "palm oil",
+    "palm kernel oil",
+    "palm fruit oil",
+    "elaeis guineensis oil"
+   ],
+   "tags": [],
+   "evidence_strength": "n/a",
+   "source_url": "https://ec.europa.eu/growth/tools-databases/cosing/",
+   "verified": false
+  },
+  {
+   "id": "sunflower_oil",
+   "common_name": "sunflower oil",
+   "inci_name": null,
+   "synonyms": [
+    "sunflower oil",
+    "high oleic sunflower oil",
+    "helianthus annuus seed oil",
+    "helianthus annuus (sunflower) seed oil",
+    "sunflower seed oil"
+   ],
+   "tags": [],
+   "evidence_strength": "n/a",
+   "source_url": "https://ec.europa.eu/growth/tools-databases/cosing/",
+   "verified": false
+  },
+  {
+   "id": "canola_oil",
+   "common_name": "canola oil",
+   "inci_name": null,
+   "synonyms": [
+    "canola oil",
+    "rapeseed oil",
+    "expeller pressed canola oil"
+   ],
+   "tags": [],
+   "evidence_strength": "n/a",
+   "source_url": "https://ec.europa.eu/growth/tools-databases/cosing/",
+   "verified": false
+  },
+  {
+   "id": "olive_oil",
+   "common_name": "olive oil",
+   "inci_name": null,
+   "synonyms": [
+    "olive oil",
+    "extra virgin olive oil",
+    "olea europaea fruit oil",
+    "olea europaea (olive) fruit oil"
+   ],
+   "tags": [],
+   "evidence_strength": "n/a",
+   "source_url": "https://ec.europa.eu/growth/tools-databases/cosing/",
+   "verified": false
+  },
+  {
+   "id": "vegetable_oil",
+   "common_name": "vegetable oil",
+   "inci_name": null,
+   "synonyms": [
+    "vegetable oil",
+    "vegetable oils",
+    "hydrogenated vegetable oil"
+   ],
+   "tags": [],
+   "evidence_strength": "n/a",
+   "source_url": "https://ec.europa.eu/growth/tools-databases/cosing/",
+   "verified": false
+  },
+  {
+   "id": "yeast",
+   "common_name": "yeast",
+   "inci_name": null,
+   "synonyms": [
+    "yeast",
+    "yeast extract",
+    "dry yeast"
+   ],
+   "tags": [],
+   "evidence_strength": "n/a",
+   "source_url": "https://ec.europa.eu/growth/tools-databases/cosing/",
+   "verified": false
+  },
+  {
+   "id": "vinegar",
+   "common_name": "vinegar",
+   "inci_name": null,
+   "synonyms": [
+    "vinegar",
+    "distilled vinegar",
+    "apple cider vinegar"
+   ],
+   "tags": [],
+   "evidence_strength": "n/a",
+   "source_url": "https://ec.europa.eu/growth/tools-databases/cosing/",
+   "verified": false
+  },
+  {
+   "id": "pectin",
+   "common_name": "pectin",
+   "inci_name": null,
+   "synonyms": [
+    "pectin",
+    "fruit pectin",
+    "e440"
+   ],
+   "tags": [],
+   "evidence_strength": "n/a",
+   "source_url": "https://ec.europa.eu/growth/tools-databases/cosing/",
+   "verified": false
+  },
+  {
+   "id": "gelatin",
+   "common_name": "gelatin",
+   "inci_name": null,
+   "synonyms": [
+    "gelatin",
+    "gelatine"
+   ],
+   "tags": [],
+   "evidence_strength": "n/a",
+   "source_url": "https://ec.europa.eu/growth/tools-databases/cosing/",
+   "verified": false
+  },
+  {
+   "id": "guar_gum",
+   "common_name": "guar gum",
+   "inci_name": null,
+   "synonyms": [
+    "guar gum",
+    "e412",
+    "locust bean gum",
+    "carob bean gum"
+   ],
+   "tags": [],
+   "evidence_strength": "n/a",
+   "source_url": "https://ec.europa.eu/growth/tools-databases/cosing/",
+   "verified": false
+  },
+  {
+   "id": "xanthan_gum",
+   "common_name": "xanthan gum",
+   "inci_name": null,
+   "synonyms": [
+    "xanthan gum",
+    "e415"
+   ],
+   "tags": [],
+   "evidence_strength": "n/a",
+   "source_url": "https://ec.europa.eu/growth/tools-databases/cosing/",
+   "verified": false
+  },
+  {
+   "id": "gum_arabic",
+   "common_name": "gum arabic",
+   "inci_name": null,
+   "synonyms": [
+    "gum arabic",
+    "acacia gum",
+    "gum acacia",
+    "e414"
+   ],
+   "tags": [],
+   "evidence_strength": "n/a",
+   "source_url": "https://ec.europa.eu/growth/tools-databases/cosing/",
+   "verified": false
+  },
+  {
+   "id": "carrageenan",
+   "common_name": "carrageenan",
+   "inci_name": null,
+   "synonyms": [
+    "carrageenan",
+    "e407"
+   ],
+   "tags": [],
+   "evidence_strength": "n/a",
+   "source_url": "https://ec.europa.eu/growth/tools-databases/cosing/",
+   "verified": false
+  },
+  {
+   "id": "honey",
+   "common_name": "honey",
+   "inci_name": null,
+   "synonyms": [
+    "honey",
+    "mel"
+   ],
+   "tags": [],
+   "evidence_strength": "n/a",
+   "source_url": "https://ec.europa.eu/growth/tools-databases/cosing/",
+   "verified": false
+  },
+  {
+   "id": "raisins",
+   "common_name": "raisins",
+   "inci_name": null,
+   "synonyms": [
+    "raisins",
+    "dried cranberries",
+    "dried fruit",
+    "dates"
+   ],
+   "tags": [],
+   "evidence_strength": "n/a",
+   "source_url": "https://ec.europa.eu/growth/tools-databases/cosing/",
+   "verified": false
+  },
+  {
+   "id": "tocopherol",
+   "common_name": "vitamin E (tocopherol)",
+   "inci_name": null,
+   "synonyms": [
+    "tocopherol",
+    "tocopherols",
+    "mixed tocopherols",
+    "vitamin e",
+    "tocopheryl acetate",
+    "e306"
+   ],
+   "tags": [],
+   "evidence_strength": "n/a",
+   "source_url": "https://ec.europa.eu/growth/tools-databases/cosing/",
+   "verified": false
+  },
+  {
+   "id": "sunflower_lecithin",
+   "common_name": "sunflower lecithin",
+   "inci_name": null,
+   "synonyms": [
+    "sunflower lecithin",
+    "lecithin",
+    "e322"
+   ],
+   "tags": [],
+   "evidence_strength": "n/a",
+   "source_url": "https://ec.europa.eu/growth/tools-databases/cosing/",
+   "verified": false
+  },
+  {
+   "id": "mono_diglycerides",
+   "common_name": "mono- and diglycerides",
+   "inci_name": null,
+   "synonyms": [
+    "mono and diglycerides",
+    "mono- and diglycerides",
+    "e471"
+   ],
+   "tags": [],
+   "evidence_strength": "n/a",
+   "source_url": "https://ec.europa.eu/growth/tools-databases/cosing/",
+   "verified": false
+  },
+  {
+   "id": "calcium_carbonate",
+   "common_name": "calcium carbonate",
+   "inci_name": null,
+   "synonyms": [
+    "calcium carbonate",
+    "e170"
+   ],
+   "tags": [],
+   "evidence_strength": "n/a",
+   "source_url": "https://ec.europa.eu/growth/tools-databases/cosing/",
+   "verified": false
+  },
+  {
+   "id": "sorbitol",
+   "common_name": "sorbitol",
+   "inci_name": null,
+   "synonyms": [
+    "sorbitol",
+    "e420"
+   ],
+   "tags": [],
+   "evidence_strength": "n/a",
+   "source_url": "https://ec.europa.eu/growth/tools-databases/cosing/",
+   "verified": false
+  },
+  {
+   "id": "nutmeg",
+   "common_name": "nutmeg (a spice, not a tree nut)",
+   "inci_name": null,
+   "synonyms": [
+    "nutmeg",
+    "ground nutmeg",
+    "myristica fragrans"
+   ],
+   "tags": [],
+   "evidence_strength": "n/a",
+   "source_url": "https://ec.europa.eu/growth/tools-databases/cosing/",
+   "verified": false
+  },
+  {
+   "id": "water_chestnut",
+   "common_name": "water chestnut (not a tree nut)",
+   "inci_name": null,
+   "synonyms": [
+    "water chestnut",
+    "water chestnuts"
+   ],
+   "tags": [],
+   "evidence_strength": "n/a",
+   "source_url": "https://ec.europa.eu/growth/tools-databases/cosing/",
+   "verified": false
+  },
+  {
+   "id": "fruit_juice",
+   "common_name": "fruit juice concentrate",
+   "inci_name": null,
+   "synonyms": [
+    "apple juice concentrate",
+    "fruit juice concentrate",
+    "lemon juice",
+    "lemon juice concentrate",
+    "orange juice"
+   ],
+   "tags": [],
+   "evidence_strength": "n/a",
+   "source_url": "https://ec.europa.eu/growth/tools-databases/cosing/",
+   "verified": false
+  },
+  {
+   "id": "chicory_root",
+   "common_name": "chicory root fiber",
+   "inci_name": null,
+   "synonyms": [
+    "chicory root fiber",
+    "inulin",
+    "chicory root extract"
+   ],
+   "tags": [],
+   "evidence_strength": "n/a",
+   "source_url": "https://ec.europa.eu/growth/tools-databases/cosing/",
+   "verified": false
+  },
+  {
+   "id": "niacin_vitamins",
+   "common_name": "added vitamins (food)",
+   "inci_name": null,
+   "synonyms": [
+    "niacin",
+    "reduced iron",
+    "thiamine mononitrate",
+    "riboflavin",
+    "folic acid",
+    "vitamin d3",
+    "vitamin a palmitate",
+    "pyridoxine hydrochloride"
+   ],
+   "tags": [],
+   "evidence_strength": "n/a",
+   "source_url": "https://ec.europa.eu/growth/tools-databases/cosing/",
+   "verified": false
+  },
+  {
+   "id": "cetearyl_alcohol",
+   "common_name": "cetearyl alcohol (fatty alcohol)",
+   "inci_name": null,
+   "synonyms": [
+    "cetearyl alcohol",
+    "cetyl alcohol",
+    "stearyl alcohol",
+    "behenyl alcohol",
+    "cetostearyl alcohol"
+   ],
+   "tags": [],
+   "evidence_strength": "n/a",
+   "source_url": "https://ec.europa.eu/growth/tools-databases/cosing/",
+   "verified": false
+  },
+  {
+   "id": "stearic_acid",
+   "common_name": "stearic acid",
+   "inci_name": null,
+   "synonyms": [
+    "stearic acid",
+    "palmitic acid",
+    "myristic acid"
+   ],
+   "tags": [],
+   "evidence_strength": "n/a",
+   "source_url": "https://ec.europa.eu/growth/tools-databases/cosing/",
+   "verified": false
+  },
+  {
+   "id": "glyceryl_stearate",
+   "common_name": "glyceryl stearate",
+   "inci_name": null,
+   "synonyms": [
+    "glyceryl stearate",
+    "glyceryl stearate se",
+    "peg-100 stearate",
+    "glyceryl stearate and peg-100 stearate"
+   ],
+   "tags": [],
+   "evidence_strength": "n/a",
+   "source_url": "https://ec.europa.eu/growth/tools-databases/cosing/",
+   "verified": false
+  },
+  {
+   "id": "dimethicone",
+   "common_name": "dimethicone (silicone)",
+   "inci_name": null,
+   "synonyms": [
+    "dimethicone",
+    "cyclopentasiloxane",
+    "cyclomethicone",
+    "dimethiconol",
+    "cyclohexasiloxane"
+   ],
+   "tags": [],
+   "evidence_strength": "n/a",
+   "source_url": "https://ec.europa.eu/growth/tools-databases/cosing/",
+   "verified": false
+  },
+  {
+   "id": "caprylic_triglyceride",
+   "common_name": "caprylic/capric triglyceride",
+   "inci_name": null,
+   "synonyms": [
+    "caprylic/capric triglyceride",
+    "caprylic capric triglyceride",
+    "medium chain triglycerides"
+   ],
+   "tags": [],
+   "evidence_strength": "n/a",
+   "source_url": "https://ec.europa.eu/growth/tools-databases/cosing/",
+   "verified": false
+  },
+  {
+   "id": "isopropyl_myristate",
+   "common_name": "isopropyl myristate",
+   "inci_name": null,
+   "synonyms": [
+    "isopropyl myristate",
+    "isopropyl palmitate"
+   ],
+   "tags": [],
+   "evidence_strength": "n/a",
+   "source_url": "https://ec.europa.eu/growth/tools-databases/cosing/",
+   "verified": false
+  },
+  {
+   "id": "petrolatum",
+   "common_name": "petrolatum",
+   "inci_name": null,
+   "synonyms": [
+    "petrolatum",
+    "petroleum jelly",
+    "mineral oil",
+    "paraffinum liquidum",
+    "paraffin",
+    "microcrystalline wax"
+   ],
+   "tags": [],
+   "evidence_strength": "n/a",
+   "source_url": "https://ec.europa.eu/growth/tools-databases/cosing/",
+   "verified": false
+  },
+  {
+   "id": "beeswax",
+   "common_name": "beeswax",
+   "inci_name": null,
+   "synonyms": [
+    "beeswax",
+    "cera alba",
+    "cera flava"
+   ],
+   "tags": [],
+   "evidence_strength": "n/a",
+   "source_url": "https://ec.europa.eu/growth/tools-databases/cosing/",
+   "verified": false
+  },
+  {
+   "id": "carbomer",
+   "common_name": "carbomer",
+   "inci_name": null,
+   "synonyms": [
+    "carbomer",
+    "acrylates/c10-30 alkyl acrylate crosspolymer",
+    "acrylates copolymer"
+   ],
+   "tags": [],
+   "evidence_strength": "n/a",
+   "source_url": "https://ec.europa.eu/growth/tools-databases/cosing/",
+   "verified": false
+  },
+  {
+   "id": "sodium_hydroxide",
+   "common_name": "sodium hydroxide (pH adjuster)",
+   "inci_name": null,
+   "synonyms": [
+    "sodium hydroxide",
+    "potassium hydroxide",
+    "triethanolamine",
+    "aminomethyl propanol"
+   ],
+   "tags": [],
+   "evidence_strength": "n/a",
+   "source_url": "https://ec.europa.eu/growth/tools-databases/cosing/",
+   "verified": false
+  },
+  {
+   "id": "ethylhexylglycerin",
+   "common_name": "ethylhexylglycerin",
+   "inci_name": null,
+   "synonyms": [
+    "ethylhexylglycerin"
+   ],
+   "tags": [],
+   "evidence_strength": "n/a",
+   "source_url": "https://ec.europa.eu/growth/tools-databases/cosing/",
+   "verified": false
+  },
+  {
+   "id": "caprylyl_glycol",
+   "common_name": "caprylyl glycol",
+   "inci_name": null,
+   "synonyms": [
+    "caprylyl glycol",
+    "1,2-hexanediol",
+    "hexylene glycol"
+   ],
+   "tags": [],
+   "evidence_strength": "n/a",
+   "source_url": "https://ec.europa.eu/growth/tools-databases/cosing/",
+   "verified": false
+  },
+  {
+   "id": "disodium_edta",
+   "common_name": "disodium EDTA",
+   "inci_name": null,
+   "synonyms": [
+    "disodium edta",
+    "tetrasodium edta",
+    "edta",
+    "trisodium ethylenediamine disuccinate",
+    "tetrasodium glutamate diacetate"
+   ],
+   "tags": [],
+   "evidence_strength": "n/a",
+   "source_url": "https://ec.europa.eu/growth/tools-databases/cosing/",
+   "verified": false
+  },
+  {
+   "id": "butylene_glycol",
+   "common_name": "butylene glycol",
+   "inci_name": null,
+   "synonyms": [
+    "butylene glycol",
+    "propanediol",
+    "pentylene glycol",
+    "dipropylene glycol"
+   ],
+   "tags": [],
+   "evidence_strength": "n/a",
+   "source_url": "https://ec.europa.eu/growth/tools-databases/cosing/",
+   "verified": false
+  },
+  {
+   "id": "aloe",
+   "common_name": "aloe vera",
+   "inci_name": null,
+   "synonyms": [
+    "aloe barbadensis leaf juice",
+    "aloe vera",
+    "aloe barbadensis leaf extract",
+    "aloe barbadensis (aloe vera) leaf juice"
+   ],
+   "tags": [],
+   "evidence_strength": "n/a",
+   "source_url": "https://ec.europa.eu/growth/tools-databases/cosing/",
+   "verified": false
+  },
+  {
+   "id": "polysorbate",
+   "common_name": "polysorbate (emulsifier)",
+   "inci_name": null,
+   "synonyms": [
+    "polysorbate 20",
+    "polysorbate 80",
+    "polysorbate 60"
+   ],
+   "tags": [],
+   "evidence_strength": "n/a",
+   "source_url": "https://ec.europa.eu/growth/tools-databases/cosing/",
+   "verified": false
+  },
+  {
+   "id": "hydroxyethylcellulose",
+   "common_name": "cellulose thickener",
+   "inci_name": null,
+   "synonyms": [
+    "hydroxyethylcellulose",
+    "cellulose gum",
+    "microcrystalline cellulose",
+    "hydroxypropyl methylcellulose"
+   ],
+   "tags": [],
+   "evidence_strength": "n/a",
+   "source_url": "https://ec.europa.eu/growth/tools-databases/cosing/",
+   "verified": false
+  },
+  {
+   "id": "kaolin",
+   "common_name": "kaolin clay",
+   "inci_name": null,
+   "synonyms": [
+    "kaolin",
+    "bentonite",
+    "talc"
+   ],
+   "tags": [],
+   "evidence_strength": "n/a",
+   "source_url": "https://ec.europa.eu/growth/tools-databases/cosing/",
+   "verified": false
+  },
+  {
+   "id": "titanium_dioxide",
+   "common_name": "titanium dioxide",
+   "inci_name": null,
+   "synonyms": [
+    "titanium dioxide",
+    "ci 77891",
+    "e171"
+   ],
+   "tags": [],
+   "evidence_strength": "n/a",
+   "source_url": "https://ec.europa.eu/growth/tools-databases/cosing/",
+   "verified": false
+  },
+  {
+   "id": "iron_oxides",
+   "common_name": "iron oxides",
+   "inci_name": null,
+   "synonyms": [
+    "iron oxides",
+    "ci 77491",
+    "ci 77492",
+    "ci 77499"
+   ],
+   "tags": [],
+   "evidence_strength": "n/a",
+   "source_url": "https://ec.europa.eu/growth/tools-databases/cosing/",
+   "verified": false
+  },
+  {
+   "id": "mica",
+   "common_name": "mica",
+   "inci_name": null,
+   "synonyms": [
+    "mica",
+    "ci 77019"
+   ],
+   "tags": [],
+   "evidence_strength": "n/a",
+   "source_url": "https://ec.europa.eu/growth/tools-databases/cosing/",
+   "verified": false
+  },
+  {
+   "id": "silica",
+   "common_name": "silica",
+   "inci_name": null,
+   "synonyms": [
+    "silica",
+    "hydrated silica",
+    "silica dimethyl silylate"
+   ],
+   "tags": [],
+   "evidence_strength": "n/a",
+   "source_url": "https://ec.europa.eu/growth/tools-databases/cosing/",
+   "verified": false
+  },
+  {
+   "id": "zinc_oxide",
+   "common_name": "zinc oxide",
+   "inci_name": null,
+   "synonyms": [
+    "zinc oxide",
+    "ci 77947"
+   ],
+   "tags": [],
+   "evidence_strength": "n/a",
+   "source_url": "https://ec.europa.eu/growth/tools-databases/cosing/",
+   "verified": false
+  },
+  {
+   "id": "sodium_citrate",
+   "common_name": "sodium citrate",
+   "inci_name": null,
+   "synonyms": [
+    "sodium citrate",
+    "trisodium citrate"
+   ],
+   "tags": [],
+   "evidence_strength": "n/a",
+   "source_url": "https://ec.europa.eu/growth/tools-databases/cosing/",
+   "verified": false
+  },
+  {
+   "id": "behentrimonium",
+   "common_name": "conditioning agent",
+   "inci_name": null,
+   "synonyms": [
+    "behentrimonium chloride",
+    "cetrimonium chloride",
+    "polyquaternium-10",
+    "guar hydroxypropyltrimonium chloride",
+    "polyquaternium-7"
+   ],
+   "tags": [],
+   "evidence_strength": "n/a",
+   "source_url": "https://ec.europa.eu/growth/tools-databases/cosing/",
+   "verified": false
+  },
+  {
+   "id": "witch_hazel",
+   "common_name": "witch hazel (not a nut)",
+   "inci_name": null,
+   "synonyms": [
+    "witch hazel",
+    "hamamelis virginiana water",
+    "hamamelis virginiana (witch hazel) water",
+    "hamamelis virginiana leaf extract"
+   ],
+   "tags": [],
+   "evidence_strength": "n/a",
+   "source_url": "https://ec.europa.eu/growth/tools-databases/cosing/",
+   "verified": false
+  },
+  {
+   "id": "mango_butter",
+   "common_name": "mango butter",
+   "inci_name": null,
+   "synonyms": [
+    "mango butter",
+    "mangifera indica seed butter",
+    "mangifera indica (mango) seed butter"
+   ],
+   "tags": [],
+   "evidence_strength": "n/a",
+   "source_url": "https://ec.europa.eu/growth/tools-databases/cosing/",
+   "verified": false
+  },
+  {
+   "id": "jojoba_oil",
+   "common_name": "jojoba oil (a seed wax, not a tree nut)",
+   "inci_name": null,
+   "synonyms": [
+    "jojoba oil",
+    "simmondsia chinensis seed oil",
+    "simmondsia chinensis (jojoba) seed oil"
+   ],
+   "tags": [],
+   "evidence_strength": "n/a",
+   "source_url": "https://ec.europa.eu/growth/tools-databases/cosing/",
+   "verified": false
+  },
+  {
+   "id": "sodium_pca",
+   "common_name": "sodium PCA",
+   "inci_name": null,
+   "synonyms": [
+    "sodium pca",
+    "urea",
+    "betaine"
+   ],
+   "tags": [],
+   "evidence_strength": "n/a",
+   "source_url": "https://ec.europa.eu/growth/tools-databases/cosing/",
+   "verified": false
+  },
+  {
+   "id": "retinyl_palmitate",
+   "common_name": "retinyl palmitate",
+   "inci_name": null,
+   "synonyms": [
+    "retinyl palmitate"
+   ],
+   "tags": [],
+   "evidence_strength": "n/a",
+   "source_url": "https://ec.europa.eu/growth/tools-databases/cosing/",
+   "verified": false
+  },
+  {
+   "id": "salicylic_acid",
+   "common_name": "salicylic acid",
+   "inci_name": null,
+   "synonyms": [
+    "salicylic acid",
+    "beta hydroxy acid"
+   ],
+   "tags": [],
+   "evidence_strength": "n/a",
+   "source_url": "https://ec.europa.eu/growth/tools-databases/cosing/",
+   "verified": false
+  },
+  {
+   "id": "cholesterol",
+   "common_name": "cholesterol",
+   "inci_name": null,
+   "synonyms": [
+    "cholesterol",
+    "phytosphingosine",
+    "sodium lauroyl lactylate"
+   ],
+   "tags": [],
+   "evidence_strength": "n/a",
+   "source_url": "https://ec.europa.eu/growth/tools-databases/cosing/",
+   "verified": false
+  },
+  {
+   "id": "dimethyl_isosorbide",
+   "common_name": "solvents",
+   "inci_name": null,
+   "synonyms": [
+    "dimethyl isosorbide",
+    "isododecane",
+    "isohexadecane"
+   ],
+   "tags": [],
+   "evidence_strength": "n/a",
+   "source_url": "https://ec.europa.eu/growth/tools-databases/cosing/",
+   "verified": false
+  },
+  {
+   "id": "glyceryl_glucoside",
+   "common_name": "humectant sugars",
+   "inci_name": null,
+   "synonyms": [
+    "sodium lactate",
+    "glyceryl glucoside",
+    "trehalose",
+    "sodium gluconate"
+   ],
+   "tags": [],
+   "evidence_strength": "n/a",
+   "source_url": "https://ec.europa.eu/growth/tools-databases/cosing/",
+   "verified": false
+  },
+  {
+   "id": "emulsifiers_misc",
+   "common_name": "emulsifiers",
+   "inci_name": null,
+   "synonyms": [
+    "cetearyl glucoside",
+    "sorbitan olivate",
+    "cetearyl olivate",
+    "ceteareth-20",
+    "steareth-21",
+    "steareth-2",
+    "polyglyceryl-3 diisostearate",
+    "sodium stearoyl glutamate"
+   ],
+   "tags": [],
+   "evidence_strength": "n/a",
+   "source_url": "https://ec.europa.eu/growth/tools-databases/cosing/",
+   "verified": false
+  }
+ ]
+}

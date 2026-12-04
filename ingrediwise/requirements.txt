@@ -1,0 +1,19 @@
+# Orchestration + free LLM providers (all LLM access goes through ingrediwise/llm.py)
+langgraph>=1.2,<2
+langchain-core>=1.9,<2
+langchain-ollama>=1.2,<2
+langchain-google-genai>=4.5,<5
+pydantic>=2.14,<3
+# Deterministic tools
+rapidfuzz>=3.14
+requests>=2.34
+pyzbar>=0.1.9          # also needs the zbar library: brew install zbar
+pillow>=13
+trafilatura>=2.4       # web lookup page text (optional step)
+# Local OCR (backup photo path): also needs tesseract: brew install tesseract
+pytesseract>=0.3.13
+opencv-python-headless>=5.1
+numpy>=2.5
+# Tests / eval
+pytest>=9.2
+pandas>=3.1

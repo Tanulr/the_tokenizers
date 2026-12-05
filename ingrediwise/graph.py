@@ -314,4 +314,4 @@ def run(profile: Profile, *, barcode: str | None = None, image: bytes | None = N
         raise InputError(out["error"])
     return ScanResult(mode="agents", profile_name=profile_name, product=out["product"], resolved=out["resolved"],
                       rules_flags=out["rules_flags"], report=out["report"], explanation=out["explanation"],
-                      verification=out["verification"], banners=banners(), log=out["log"])
+                      verification=out["verification"], banners=banners(out["report"]), log=out["log"])

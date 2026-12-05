@@ -18,7 +18,7 @@ from ingrediwise.tools.checks import check_explanation, language_violations
 from ingrediwise.tools.explain import template_explanation
 from ingrediwise.tools.normalize import normalize, normalize_all
 from ingrediwise.tools.parse import parse_ingredients
-from ingrediwise.tools.rules import detect_exposure, match_looking_for, match_profile
+from ingrediwise.tools.rules import detect_exposure, match_looking_for, match_profile, overview
 
 
 class InputError(Exception):
@@ -36,15 +36,20 @@ FOOD_HINTS = {"sugar", "salt", "corn_syrup", "dextrose", "corn_starch", "wheat",
               "whey", "egg", "soy", "pectin", "honey", "niacin_vitamins", "mono_diglycerides", "citric_acid"}
 
 
-def banners() -> list[str]:
+def banners(report: AnalysisReport | None = None) -> list[str]:
+    """A short note, only when a result actually rests on knowledge-base entries nobody has reviewed.
+    Allergens declared by Open Food Facts / Open Beauty Facts are the database's own data and need no note."""
+    if report is None:
+        return []
+    used = [f.ingredient for f in report.flags] + [h.ingredient for h in report.highlights]
+    drafted = [r for r in used if r.canonical_id and not r.verified]
+    if not drafted:
+        return []
     if config.TRUST_UNVERIFIED:
-        return [f"KB NOT YET REVIEWED: warnings below come from AI-drafted knowledge-base entries "
-                f"({unverified_count()} still unverified, see kb/REVIEW.md). Development mode only."]
-    n = unverified_count()
-    if n:
-        return [f"{n} knowledge-base entries are not human-verified yet, so ingredients that only match them "
-                "are shown as uncertain. Set IW_TRUST_UNVERIFIED=1 for development."]
-    return []
+        return [f"Note: {len(drafted)} of these results use AI-drafted ingredient rules not yet reviewed by a person "
+                "(dev mode, see kb/REVIEW.md)."]
+    return ["Some ingredients match knowledge-base entries not yet reviewed by a person, so they are shown as "
+            "uncertain. Set IW_TRUST_UNVERIFIED=1 for development."]
 
 
 def guess_category(resolved: list[ResolvedIngredient]) -> str:
@@ -70,6 +75,7 @@ def db_allergen_items(product: ProductMeta, resolved: list[ResolvedIngredient]) 
         for r in normalize(term):
             if r.canonical_id and r.canonical_id not in have:
                 r.raw = f"{term} (declared in {product.source} allergen data)"
+                r.verified = True          # the database's own allergen declaration, not an AI-drafted guess
                 out.append(r)
     return out
 
@@ -95,6 +101,7 @@ def analyze(product: ProductMeta, profile: Profile, log: list[LogEntry], *, use_
     t = time.perf_counter()
     info: list[str] = []
     flags = match_profile(resolved, profile, category, exposure, info)
+    info += overview(resolved, profile)
     complete = not product.web_data and not any("incomplete" in w for w in product.warnings)
     highlights = match_looking_for(resolved, profile, list_complete=complete,
                                    confidence=product.extraction_confidence or 1.0)
@@ -114,7 +121,7 @@ def finish(product: ProductMeta, profile: Profile, profile_name: str, resolved, 
         raise AssertionError(f"template explanation failed guardrails: {issues}")
     product.category = category if product.category == "unknown" else product.category
     return ScanResult(mode=mode, profile_name=profile_name, product=product, resolved=resolved,
-                      rules_flags=report.flags, report=report, explanation=expl, banners=banners(), log=log,
+                      rules_flags=report.flags, report=report, explanation=expl, banners=banners(report), log=log,
                       verification=VerificationReport(passed=not issues, issues=issues, action="approve"))
 
 

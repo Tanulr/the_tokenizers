@@ -1,73 +1,106 @@
-# IngrediWise (multi-agent backend, free stack)
+# IngrediWise
 
-IngrediWise checks packaged food, skincare, makeup and personal-care products against one person's allergy and skin-sensitivity profile. You can give it a barcode, a label photo or pasted ingredients.
+Checks food and skincare ingredients against **your** allergies and skin sensitivities.
+Give it a barcode, a label photo or pasted ingredients. It runs on your computer and costs $0.
 
-It has two modes, and both run in the terminal and cost $0:
+![IngrediWise in the terminal](docs/screenshot.png)
 
-| Mode | What runs | Needs |
-|---|---|---|
-| `MODE=backup` (default) | Deterministic pipeline: lookup or Tesseract OCR, then parse, normalize, rules and template text | Nothing beyond `pip install` (+ `brew install tesseract zbar` for photos) |
-| `MODE=agents` | LangGraph multi-agent graph on top of the same tools | A local LLM via Ollama, or a free Gemini key |
+> IngrediWise never says a product is "safe". It tells you what it found, shows anything it doesn't
+> recognize as *uncertain*, and doesn't give medical advice. Always check the physical label.
 
-> **Never says "safe".** IngrediWise reports what it found ("no listed tree nut ingredients found"). Unknown ingredients are always shown as *uncertain*. It does not diagnose anything or predict reactions. Always check the physical label.
-
-## Try it in 5 minutes (for teammates)
+## Setup (once)
 
 ```bash
 git clone https://github.com/Tanulr/the_tokenizers.git && cd the_tokenizers
 git checkout jg5150
 python3 -m venv ingrediwise/.venv && ingrediwise/.venv/bin/pip install -r ingrediwise/requirements.txt
-export IW_TRUST_UNVERIFIED=1                     # the KB is AI-drafted and not yet reviewed (section 6)
-
-# 1. Check pasted ingredients against every demo profile
-ingrediwise/.venv/bin/python -m ingrediwise.cli --text "Water, Glycerin, Prunus Amygdalus Dulcis Oil, Parfum" --all-profiles
-# 2. Look up a real product by barcode (needs internet)
-ingrediwise/.venv/bin/python -m ingrediwise.cli --barcode 3017620422003 --profile nut_only
-# 3. Menu-driven mode
-ingrediwise/.venv/bin/python -m ingrediwise.cli
-# 4. Run the tests
-ingrediwise/.venv/bin/python -m pytest ingrediwise/tests -q
 ```
 
-Requires Python 3.11+. Photos need `brew install tesseract zbar` (Linux: `apt install tesseract-ocr libzbar0`). To make your own profile by chatting, and to use the LLM agents, set up Ollama (section 2), then run `--onboard` and scan with `--profile <the name you chose>`. Everything runs on your machine and costs nothing.
+Needs Python 3.11+. For label photos also run `brew install tesseract zbar` (Linux: `apt install tesseract-ocr libzbar0`).
 
----
+## Use it
 
-## 1. Quick start (backup mode, no LLM)
+Run this in each new terminal, from the `the_tokenizers` folder:
 
 ```bash
-cd ingrediwise
-python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
-brew install tesseract zbar            # only for photos (OCR, barcode-in-photo)
-cd ..                                  # commands run from the repo root
-
-export IW_TRUST_UNVERIFIED=1           # see section 6: the KB is not reviewed yet
-ingrediwise/.venv/bin/python -m ingrediwise.cli --text "Water, Glycerin, Prunus Amygdalus Dulcis Oil, Parfum" --all-profiles
-ingrediwise/.venv/bin/python -m ingrediwise.cli --barcode 3017620422003 --profile nut_only
-ingrediwise/.venv/bin/python -m ingrediwise.cli --photo label.jpg -v
-ingrediwise/.venv/bin/python -m ingrediwise.cli          # interactive menu
+export IW_TRUST_UNVERIFIED=1                       # dev mode: the ingredient list isn't reviewed yet
+alias iw="ingrediwise/.venv/bin/python -m ingrediwise.cli"
 ```
 
-Useful options:
-- `--profile NAME` / `--all-profiles` / `--list-profiles`
-- `--category food|cosmetic`
-- `--name "Lip balm"`: the product name helps decide exposure (leave-on, rinse-off, eyes, lips)
-- `-v`: shows each ingredient's mapping and the per-step log with tokens and latency
+Then:
 
-## 2. Agent mode (local and free with Ollama)
+```bash
+iw --text "Sugar, Natural Flavors (contains almond), Salt" --profile nut_only   # pasted ingredients
+iw --barcode 3017620422003 --profile both                                       # a barcode (Nutella)
+iw --photo label.jpg --profile both                                             # a label photo
+iw                                                                              # menu
+```
+
+Add `-v` to see how each ingredient was matched.
+
+## Use the AI agents (optional)
+
+Uses a free local model through [Ollama](https://ollama.com). It's slower (20-60 s per scan) but reads messy
+photos better, writes friendlier explanations and double-checks itself.
 
 ```bash
 brew install ollama && brew services start ollama
-ollama pull qwen3:8b                  # text agents (~5 GB)
-ollama pull qwen3-vl:8b-instruct      # photo extraction (~6 GB)
+ollama pull qwen3:8b && ollama pull qwen3-vl:8b-instruct     # ~11 GB, one time
 
-MODE=agents IW_TRUST_UNVERIFIED=1 ingrediwise/.venv/bin/python -m ingrediwise.cli --text "..." -v
-ingrediwise/.venv/bin/python -m ingrediwise.cli --onboard   # chat with the profile agent, then save the profile
+MODE=agents iw --text "Sugar, Natural Flavors (contains almond), Salt" --profile nut_only -v
+iw --onboard                                                  # make your own profile by chatting
 ```
 
-**Gemini instead of Ollama:** get a free key at Google AI Studio (no billing), then run `export GOOGLE_API_KEY=...` and `LLM_PROVIDER=gemini`. Model IDs live in `config.py` (`GEMINI_TEXT_MODEL`, `GEMINI_VISION_MODEL`); check AI Studio for the current Flash / Flash-Lite names.
+After `--onboard`, scan with `--profile <the name you chose>`. Only the profile you confirm is saved (on your
+computer); the chat itself is never stored.
 
-**Privacy:** Gemini's free tier may use your inputs to improve Google's products, so send only synthetic profiles and product labels through it. `LLM_PROVIDER=ollama` keeps everything on your machine. Onboarding chat text is never stored; only the confirmed, structured profile is saved (in `ingrediwise/.data/`, which is gitignored).
+## Things to try
+
+**Demo profiles:** `nut_only` (severe tree-nut allergy), `nut_mild`, `eczema_only` (avoids fragrance),
+`both` (nuts + eczema, likes niacinamide/ceramides), `lactose_intolerant`, `neither` (nothing set).
+Use `--all-profiles` to compare them.
+
+| Try | Expect |
+|---|---|
+| `iw --barcode 3017620422003 --profile both` | Nutella: **CONTAINS** tree nuts |
+| `iw --barcode 3175680011480 --profile both` | Gerblé Sésame: **CAUTION** "may contain nuts" |
+| `iw --barcode 737628064502 --profile nut_only` | Peanut noodles: no tree nuts (peanuts aren't tree nuts) |
+| `iw --barcode 3600523614417 --profile eczema_only` | L'Oréal foundation: **CAUTION** fragrance + alcohol |
+| `iw --barcode 5449000000996 --profile neither` | Coca-Cola: no warnings |
+| `iw --text "Water, Glycerin, Prunus Amygdalus Dulcis Oil, Parfum" --all-profiles` | Latin almond name caught |
+| `iw --text "Aqua, Methylisothiazolinone, Parfum, Linalool" --profile eczema_only` | 3 skin cautions |
+| `iw --text "Water, Niacinamide, Ceramide NP, Glycerin" --profile both` | Green "On your list" |
+| `iw --text "Water, Xyzzolene, Glycerin" --profile both` | Unknown ingredient shown as **UNCERTAIN** |
+
+**In the profile chat** (`iw --onboard`), try: "alergic to cashws", "nut", "it's pretty serious",
+"no skin conditions, but perfume makes me itch", "I want tree oil in my skin products", "show profile",
+"remove fragrance", "skip", "quit".
+
+**Tests:** `ingrediwise/.venv/bin/python -m pytest ingrediwise/tests -q`
+
+---
+
+# Details
+
+## 1. Modes
+
+| Mode | What runs | Needs |
+|---|---|---|
+| `MODE=backup` (default) | Rules only: lookup or OCR, then parse, match to the ingredient list, rules, fixed sentences | Nothing extra |
+| `MODE=agents` | A LangGraph multi-agent graph on top of the same rules | Ollama, or a free Gemini key |
+
+Every warning comes from the rules in both modes; the AI agents can add caution but never remove a warning.
+
+## 2. Gemini instead of Ollama
+
+Get a free key at Google AI Studio (no billing), then `export GOOGLE_API_KEY=...` and `LLM_PROVIDER=gemini`.
+Model names live in `config.py` (`GEMINI_TEXT_MODEL`, `GEMINI_VISION_MODEL`).
+
+**Privacy:** Gemini's free tier may use your inputs to improve Google's products, so only send made-up
+profiles and product labels through it. Ollama keeps everything on your machine.
+
+Other options: `--category food|cosmetic`, `--name "Lip balm"` (helps tell leave-on from rinse-off),
+`--list-profiles`.
 
 ## 3. Settings (environment variables, see `config.py`)
 

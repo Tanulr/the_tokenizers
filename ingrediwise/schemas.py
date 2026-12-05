@@ -21,6 +21,7 @@ class Profile(BaseModel):
     skin_type: str | None = None
     diet_goals: list[str] = []
     looking_for: list[str] = []          # canonical IDs or group tags to highlight
+    wanted_ids: list[str] = []          # ingredients the user asked for by name; set by code only
     unmapped: list[str] = []             # user words we could not map
     confirmed_by_user: bool = False
 

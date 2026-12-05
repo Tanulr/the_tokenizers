@@ -179,7 +179,14 @@ def match_looking_for(resolved: list[ResolvedIngredient], profile: Profile, list
             continue
         # Never highlight something the user avoids (allergen / sensitivity / condition tags).
         avoid = any(t.split(":")[0] in AVOID_FAMILIES for t in r.tags)
-        hit = not avoid and (r.canonical_id in want or any(t in want for t in r.tags))
+        # what this user avoids (allergy/sensitivity families, condition triggers) always wins
+        mine = {t.split(":")[0] for t in profile.allergies + profile.sensitivities}
+        mine |= {t for c in profile.conditions for t in CONDITION_TAGS.get(c, [])}
+        conflict = any(t.split(":")[0] in mine for t in r.tags)
+        # wanted_ids (asked for by name, e.g. tea tree oil; set by code) highlight unless they conflict;
+        # looking_for never highlights avoid families (so "fragrance" can't become a good thing by accident)
+        named = r.canonical_id in getattr(profile, "wanted_ids", [])
+        hit = not conflict and (named or (not avoid and (r.canonical_id in want or any(t in want for t in r.tags))))
         if hit and r.canonical_id not in seen:
             seen.add(r.canonical_id)
             out.append(Highlight(ingredient=r, reason="on your looking-for list"))
@@ -188,4 +195,31 @@ def match_looking_for(resolved: list[ResolvedIngredient], profile: Profile, list
         if main and all(r.canonical_id for r in main) and not any(t.startswith("fragrance") for r in main for t in r.tags):
             out.append(Highlight(ingredient=ResolvedIngredient(raw="(whole ingredient list)", method="exact", confidence=1.0),
                                  reason="no listed fragrance ingredients found"))
+    return out
+
+
+def overview(resolved, profile) -> list[str]:
+    """For a profile with nothing to check: neutral notes on common allergens and skin-sensitivity
+    ingredients the label lists. Information only, never a flag or a verdict."""
+    if profile.allergies or profile.sensitivities or profile.conditions:
+        return []
+    food: dict[str, list[str]] = {}
+    skin: dict[str, list[str]] = {}
+    for r in resolved:
+        if not r.canonical_id or not (r.verified or config.TRUST_UNVERIFIED):
+            continue
+        for t in r.tags:
+            fam = t.split(":")[0]
+            bucket = food if fam in FAMILY_LABEL else skin if fam in TAG_LABEL else None
+            if bucket is not None and r.raw not in bucket.setdefault(fam, []):
+                bucket[fam].append(r.raw + (" (may contain)" if r.is_trace else ""))
+    out = []
+    if food:
+        out.append("Lists common allergens: " + "; ".join(f"{FAMILY_LABEL[f]} ({', '.join(v)})" for f, v in food.items()))
+    if skin:
+        out.append("Lists ingredients some people with sensitive skin avoid: "
+                   + "; ".join(f"{TAG_LABEL[f]} ({', '.join(v)})" for f, v in skin.items()))
+    if out:
+        out.append("Not checked against you, because your profile has no allergies or sensitivities. "
+                   "Run --onboard to set them up.")
     return out

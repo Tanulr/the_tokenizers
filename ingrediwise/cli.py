@@ -33,7 +33,7 @@ def show(result, verbose: bool = False) -> None:
     print(paint(f"\n{title}", "bold") + paint(f"  [{p.source}, {p.category}, profile: {result.profile_name}, "
                                               f"mode: {result.mode}]", "dim"))
     for b in result.banners:
-        print(paint("! " + b, "amber"))
+        print(paint(b, "dim"))
     for w in p.warnings:
         print(paint("! " + w, "amber"))
     levels = {f.level for f in result.report.flags}

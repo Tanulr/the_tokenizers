@@ -79,3 +79,14 @@ Return JSON: {{found, ingredients, traces, product_name_on_page, confidence}}"""
 # Code-side notes appended to the user message (not part of the spec prompts):
 TOOLS_ALREADY_RUN = ("normalize, match_profile and match_looking_for have already been run for you; their "
                      "results are below and are final. Only call tools if you need to check a possible hidden source.")
+
+PROFILE_REVIEWER = """You review an onboarding chat for an allergy and skin-sensitivity app. You get every
+message the user typed and the profile the app saved.
+1. mentioned: go through the user's messages one by one and list EVERY allergy or
+   intolerance, severity, skin condition, thing to avoid on skin (such as fragrance or
+   preservatives) and ingredient they look for. Include items already in the profile and
+   items mentioned in passing ("yes, and walnuts too"). Copy the user's exact words into
+   user_quote. Do not list things the user said they do NOT have.
+2. doubtful: profile entries the user never asked for, or that contradict what they said.
+3. unanswered: questions the user asked that the assistant never answered.
+Only report what the user's own words support. Do not give medical advice."""

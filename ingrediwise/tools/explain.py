@@ -33,8 +33,13 @@ def template_explanation(report: AnalysisReport, profile: Profile, category: str
         headline = "Some ingredients could not be ruled out for your profile."
     elif concerns:
         headline = f"No listed {concerns} ingredients found. Always check the physical label."
+    elif profile.allergies or profile.sensitivities or profile.conditions:
+        kind = "food" if category == "food" else "skin and personal-care products"
+        headline = (f"Nothing in your profile applies to {kind}, so there are no warnings for you. "
+                    "Always check the physical label.")
     else:
-        headline = "Your profile has no allergies or sensitivities set, so nothing was checked against it."
+        headline = ("Your profile has no allergies or sensitivities set, so there are no warnings for you."
+                    + (" Overview below." if report.info else " None of the common allergens or skin-sensitivity ingredients we track are listed."))
     if web_data and source_name:
         headline += f" Ingredients came from {source_name} and may differ from your package."
 

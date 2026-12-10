@@ -65,6 +65,10 @@
   .more { margin-top: 10px; }
   .more summary { cursor: pointer; color: var(--brand); font-weight: 600; padding: 4px 0; }
   .picked { margin-top: 12px; font-size: 14px; color: var(--muted); }
+  .custom { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--line); }
+  .custom h3 { margin: 0; }
+  .custom-msg { font-size: 14px; margin-top: 8px; color: var(--brand); }
+  .row .remove { margin-left: auto; font-size: 14px; color: var(--muted); }
   .picks-bar { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 16px; }
   .picks-bar p { font-size: 15px; }
 
@@ -175,6 +179,16 @@
         <p class="hint" style="margin-top:6px">Each is a separate choice. Picking tree nuts doesn’t include these.</p>
         <div id="more-options"></div>
       </details>
+      <div class="custom">
+        <h3><label for="custom-input">Something else?</label></h3>
+        <p class="hint">Type it in. We’ll check it if we can, and tell you if we can’t.</p>
+        <div class="ask-form">
+          <input type="text" id="custom-input" maxlength="40" placeholder="e.g. sesame">
+          <button class="btn" id="custom-add" type="button">Add</button>
+        </div>
+        <p class="custom-msg" id="custom-msg" role="status" hidden></p>
+        <div id="custom-options"></div>
+      </div>
       <p class="picked" id="picked"></p>
       <button class="btn" id="use-btn" type="button">Use these allergies for this session</button>
       <button class="btn secondary" id="skip-btn" type="button">Skip</button>
@@ -287,6 +301,25 @@
   ];
   const OPT = Object.fromEntries(OPTIONS.map(o => [o.id, o]));
 
+  // Typed words that mean one of the options above.
+  const SYNONYMS = {
+    "tree nut": "tree_nuts", "tree nuts": "tree_nuts",
+    "fragrance": "fragrance", "fragrances": "fragrance", "perfume": "fragrance", "parfum": "fragrance", "scent": "fragrance",
+    "peanut": "peanut", "peanuts": "peanut", "groundnut": "peanut",
+    "shea": "shea", "shea butter": "shea",
+    "coconut": "coconut", "coconuts": "coconut",
+    "argan": "argan", "argan oil": "argan"
+  };
+  const CUSTOM = "custom:";
+  const MAX_CUSTOM = 5;
+  function labelFor(p) {
+    if (OPT[p]) return OPT[p].label;
+    return String(p).startsWith(CUSTOM) ? p.slice(CUSTOM.length) : p;
+  }
+  function noneText(p) {
+    return OPT[p] ? OPT[p].none : "No listed " + labelFor(p).toLowerCase() + " ingredients found.";
+  }
+
   /* ---------- Examples for the demo (made-up products) ---------- */
   const EXAMPLES = [
     { name: "Almond body lotion", category: "skincare",
@@ -298,7 +331,7 @@
   ];
 
   /* ---------- State (memory only, gone when the page closes) ---------- */
-  const state = { picks: [], photo: null, history: [], current: null };
+  const state = { picks: [], custom: [], photo: null, history: [], current: null };
 
   const $ = (id) => document.getElementById(id);
   function el(tag, cls, text) {
@@ -311,7 +344,7 @@
     ["view-setup", "view-scan", "view-result"].forEach(v => $(v).hidden = v !== view);
     window.scrollTo({ top: 0 });
   }
-  function pickNames(picks) { return picks.map(p => OPT[p] ? OPT[p].label : p).join(", "); }
+  function pickNames(picks) { return picks.map(labelFor).join(", "); }
 
   /* ---------- 1. Setup ---------- */
   function buildOptions() {
@@ -331,12 +364,74 @@
     $("picked").textContent = picks.length ? "You picked: " + pickNames(picks) : "Nothing picked yet.";
     $("use-btn").disabled = picks.length === 0;
   }
-  $("use-btn").onclick = () => { state.picks = checkedPicks(); goScan(); };
+  /* Typed ("custom") allergies */
+  function customMsg(text) { $("custom-msg").textContent = text; $("custom-msg").hidden = !text; }
+
+  function renderCustom(checkedSet) {
+    const box = $("custom-options"); box.replaceChildren();
+    state.custom.forEach(name => {
+      const value = CUSTOM + name;
+      const row = el("label", "row");
+      const input = el("input"); input.type = "checkbox"; input.name = "allergy"; input.value = value;
+      input.checked = checkedSet ? checkedSet.has(value) : true;
+      input.addEventListener("change", updatePicked);
+      const remove = el("button", "link remove", "Remove"); remove.type = "button";
+      remove.onclick = (e) => {
+        e.preventDefault();
+        const keep = new Set(checkedPicks());
+        state.custom = state.custom.filter(c => c !== name);
+        renderCustom(keep); updatePicked();
+      };
+      row.append(input, el("span", null, name), remove);
+      box.append(row);
+    });
+  }
+
+  function addCustom() {
+    const raw = $("custom-input").value.replace(/\s+/g, " ").trim();
+    if (!raw) return;
+    const low = raw.toLowerCase();
+
+    if (low === "nut" || low === "nuts") {
+      customMsg("Do you mean tree nuts, peanut or one specific nut? Pick tree nuts or peanut above, or type the nut’s name.");
+      return;
+    }
+    const known = SYNONYMS[low];
+    if (known) {
+      const box = document.querySelector(`input[name="allergy"][value="${known}"]`);
+      box.checked = true;
+      if (OPT[known].more) document.querySelector(".more").open = true;
+      customMsg(OPT[known].label + " is already on the list, so we ticked it.");
+      $("custom-input").value = ""; updatePicked();
+      return;
+    }
+    if (state.custom.some(c => c.toLowerCase() === low)) {
+      customMsg(raw + " is already added.");
+      return;
+    }
+    if (state.custom.length >= MAX_CUSTOM) {
+      customMsg("You can add up to " + MAX_CUSTOM + " of your own.");
+      return;
+    }
+    const keep = new Set(checkedPicks());
+    state.custom.push(raw);
+    keep.add(CUSTOM + raw);
+    renderCustom(keep);
+    $("custom-input").value = "";
+    customMsg("");
+    updatePicked();
+  }
+  $("custom-add").onclick = addCustom;
+  $("custom-input").addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); addCustom(); } });
+
+  $("use-btn").onclick = () => { state.picks = checkedPicks(); customMsg(""); goScan(); };
   $("skip-btn").onclick = () => {
+    state.custom = []; renderCustom();
     document.querySelectorAll('input[name="allergy"]').forEach(i => i.checked = false);
-    state.picks = []; updatePicked(); goScan();
+    state.picks = []; customMsg(""); $("custom-input").value = ""; updatePicked(); goScan();
   };
   $("edit-picks").onclick = () => {
+    renderCustom(new Set(state.picks));
     document.querySelectorAll('input[name="allergy"]').forEach(i => i.checked = state.picks.includes(i.value));
     updatePicked(); show("view-setup");
   };
@@ -402,7 +497,8 @@
     if (m === "photo" && !state.photo) return formError("Take or choose a photo first.");
 
     const payload = {
-      allergies: state.picks,
+      allergies: state.picks.filter(p => !p.startsWith(CUSTOM)),
+      custom_allergies: state.picks.filter(p => p.startsWith(CUSTOM)).map(labelFor),
       category: category(),
       ingredients: m === "paste" ? ingredients : null,
       barcode: m === "barcode" ? barcode : null,
@@ -449,7 +545,7 @@
 
   function addToHistory(data, payload) {
     const name = payload.name || (data.product && data.product.name) || (payload.category === "food" ? "Food product" : "Skin care product");
-    const entry = { name, data, picks: payload.allergies.slice(), category: payload.category };
+    const entry = { name, data, picks: state.picks.slice(), category: payload.category };
     state.history.unshift(entry);
     openResult(entry, false);
   }
@@ -504,13 +600,13 @@
     (data.unsupported || []).forEach(a => {
       const box = el("div", "item none");
       box.append(el("span", "badge", "Not checked"));
-      box.append(el("p", null, "We can’t check this label for " + (OPT[a] ? OPT[a].label : a) + "."));
+      box.append(el("p", null, "We can’t check this label for " + labelFor(a) + "."));
       r.append(box);
     });
     (data.no_match || []).forEach(a => {
       const box = el("div", "item none");
       box.append(el("span", "badge", "No listed match"));
-      box.append(el("p", null, OPT[a] ? OPT[a].none : "No listed " + a + " ingredients found."));
+      box.append(el("p", null, noneText(a)));
       r.append(box);
     });
 
@@ -532,7 +628,7 @@
     const head = el(hasMore ? "summary" : "div");
     head.append(el("span", "badge", m.status === "contains" ? "Contains" : "Uncertain"));
     head.append(el("p", "ingredient", m.ingredient));
-    const what = OPT[m.allergy] ? OPT[m.allergy].label.toLowerCase() : m.allergy;
+    const what = labelFor(m.allergy).toLowerCase();
     head.append(el("p", null, "Matches: " + what + (m.source_name ? " (" + m.source_name + ")" : "")));
     if (m.note) head.append(el("p", null, m.note));
     if (hasMore) head.append(el("p", "more-line", "What is this?"));
@@ -581,7 +677,10 @@
 
     try {
       const res = await postJSON("/api/ask", {
-        question: q, allergies: state.current.picks, category: state.current.category, result: state.current.data
+        question: q,
+        allergies: state.current.picks.filter(p => !p.startsWith(CUSTOM)),
+        custom_allergies: state.current.picks.filter(p => p.startsWith(CUSTOM)).map(labelFor),
+        category: state.current.category, result: state.current.data
       }, 30000);
       if (res.emergency) openEmergency();
       bubble("a", res.answer, KIND_TAG[res.kind] || KIND_TAG.fixed);
@@ -607,7 +706,8 @@
   $("again-btn").onclick = scanAnother;
 
   function clearEverything() {
-    state.picks = []; state.history = []; state.current = null;
+    state.picks = []; state.custom = []; state.history = []; state.current = null;
+    renderCustom(); customMsg(""); $("custom-input").value = "";
     clearInputs();
     document.querySelectorAll('input[name="allergy"]').forEach(i => i.checked = false);
     document.querySelector('input[name="category"][value="skincare"]').checked = true;

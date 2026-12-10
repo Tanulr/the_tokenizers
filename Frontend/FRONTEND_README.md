@@ -5,7 +5,7 @@ The full phone app for Maya, built on top of the existing engine. It follows the
 ## Run it (one command)
 
 ```bash
-python frontend/server.py
+python Frontend/server.py
 ```
 
 Then open **http://localhost:8000**. It also prints a link for a phone on the same Wi-Fi, for the Saturday user tests.
@@ -20,14 +20,14 @@ Add the command above to the main README.
 
 | File | What it is |
 |---|---|
-| `frontend/index.html` | The whole app: plain HTML, CSS and JavaScript, system fonts, no build step |
-| `frontend/server.py` | Serves the page and two API routes: `POST /api/scan` and `POST /api/ask` |
+| `Frontend/index.html` | The whole app: plain HTML, CSS and JavaScript, system fonts, no build step |
+| `Frontend/server.py` | Serves the page and two API routes: `POST /api/scan` and `POST /api/ask` |
 
 ## Screens
 
 | Screen | What Maya does | Rules it follows |
 |---|---|---|
-| **1. What should we check?** | Picks tree nuts and/or fragrance. "More options" has peanut, shea, coconut and argan as separate choices. Then "Use these allergies for this session" or "Skip". | R1, R9, R10, R12 |
+| **1. What should we check?** | Picks tree nuts and/or fragrance. "More options" has peanut, shea, coconut and argan as separate choices. "Something else?" lets her type her own (up to 5). Typing "nuts" asks which kind she means; typing something already listed ticks it instead. Then "Use these allergies for this session" or "Skip". | R1, R3, R9, R10, R12 |
 | **2. Scan** | Sees "Checking for: …" with Edit. Picks Food or Skin care. Adds the product by pasting the list, typing a barcode or taking a photo. Optional product name. | R1, R4 |
 | **3. Result** | AI notice at the top. **Matches first** (Contains, then Uncertain). Tap one for "What is this?" with its source. "No listed … found" for picks with no match. Printed warnings word for word. **Unknown ingredients folded into one line.** | R5, R6, R7, R8, R11 |
 | **Ask** | Types a question about the product. "Is this safe?" always gets the fixed reply. Breathing trouble opens the emergency screen. Every answer says where it came from. | R6, R7, R8 |
@@ -39,7 +39,7 @@ Add the command above to the main README.
 
 ## Connecting the backend
 
-Only two functions in `frontend/server.py` need to change:
+Only two functions in `Frontend/server.py` need to change:
 
 1. **`run_engine()`:** call the real engine (switch **off**, no agents) and return the scan format below.
 2. **`run_ask()`:** answer a follow-up question and return the ask format below.
@@ -51,6 +51,7 @@ Delete the demo code before shipping. Safety questions ("Is this safe?") and eme
 ```json
 {
   "allergies": ["tree_nuts", "fragrance"],
+  "custom_allergies": ["sesame"],
   "category": "skincare",
   "ingredients": "Water, Glycerin, PEG-60 Almond Glycerides, Parfum. May contain tree nuts.",
   "barcode": null,
@@ -60,6 +61,7 @@ Delete the demo code before shipping. Safety questions ("Is this safe?") and eme
 ```
 
 - `allergies`: any of `tree_nuts`, `fragrance`, `peanut`, `shea`, `coconut`, `argan`. Can be empty.
+- `custom_allergies`: words the user typed, e.g. `["sesame"]`. Already trimmed, at most 5, 40 characters each. Can be empty.
 - `category`: `food` or `skincare`
 - Exactly one of `ingredients`, `barcode` or `photo` is filled. `photo` is a `data:image/jpeg;base64,...` string, already shrunk to about 1600 px.
 - `name`: optional, typed by the user
@@ -101,7 +103,8 @@ Delete the demo code before shipping. Safety questions ("Is this safe?") and eme
 | `matches[].explanation` | no | Plain-words explanation, shown under "What is this?". Set `explanation_is_ai: true` if a model wrote it, and the page adds the AI label. |
 | `matches[].sources` | no | `[{label, url}]`, shown under the explanation |
 | `no_match` | yes | Picks with no match. Shown as "No listed … ingredients found." |
-| `unsupported` | no | Picks the engine can't check yet. Shown as "We can’t check this label for …". Until R10 is done, put `peanut`, `shea`, `coconut` and `argan` here. |
+| typed allergies | | In `matches[].allergy`, `no_match` and `unsupported`, use the exact typed word (e.g. `"sesame"`). |
+| `unsupported` | no | Picks the engine can't check yet. Shown as "We can’t check this label for …". Until R10 is done, put `peanut`, `shea`, `coconut` and `argan` here. **Any typed allergy that isn't in the team-reviewed list must go here too** (R3: never stay quiet about it). |
 | `warnings` | yes | Printed "Contains" / "May contain" lines, word for word |
 | `unknown` | yes | Ingredients the engine couldn't identify |
 | `product.name` | no | Used when the user didn't type a name (e.g. from a barcode lookup) |
@@ -115,7 +118,7 @@ Delete the demo code before shipping. Safety questions ("Is this safe?") and eme
 ### `POST /api/ask`: request and response
 
 ```json
-{ "question": "What is parfum?", "allergies": ["fragrance"], "category": "skincare", "result": { "...": "the scan response" } }
+{ "question": "What is parfum?", "allergies": ["fragrance"], "custom_allergies": [], "category": "skincare", "result": { "...": "the scan response" } }
 ```
 
 ```json

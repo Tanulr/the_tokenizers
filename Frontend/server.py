@@ -10,10 +10,13 @@ Backend team: replace the bodies of run_engine() and run_ask() with calls to the
 real engine. Everything else can stay as it is.
 """
 
+import base64
+import binascii
 import json
 import os
 import re
 import socket
+import sys
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
@@ -53,13 +56,12 @@ def run_engine(allergies, category, ingredients, barcode, photo):
     Return a dict in the format in FRONTEND_README.md. Put any pick the engine
     can't check yet in "unsupported" (the page shows "We can't check this label for X").
 
-    Example once the real engine is ready (names are placeholders):
-      from ingrediwise.engine import scan
-      raw = scan(text=ingredients, barcode=barcode, image=photo, profile=allergies,
-                 category=category, use_agents=False)
-      return to_frontend_format(raw)
+    Runs the no-agent pipeline (ingrediwise.backup_pipeline). If the backend can't be
+    imported (wrong Python / missing packages), falls back to the demo with its banner.
     """
-    return demo_engine(allergies, category, ingredients, barcode, photo)
+    if BACKEND is None:
+        return demo_engine(allergies, category, ingredients, barcode, photo)
+    return backend_scan(allergies, category, ingredients, barcode, photo)
 
 
 def run_ask(question, allergies, category, result):
@@ -74,7 +76,103 @@ def run_ask(question, allergies, category, result):
         "label" -> "From the package label."
         "fixed" -> "Fixed reply."
     """
+    # Switch off, no agents: answer only from the scan result (our ingredient list), never an LLM.
     return demo_ask(question, result)
+
+
+# ===========================================================================
+# Real backend adapter: ingrediwise backup pipeline -> front-end format
+# ===========================================================================
+REPO = HERE.parent
+if str(REPO) not in sys.path:
+    sys.path.insert(0, str(REPO))
+try:
+    from ingrediwise import backup_pipeline as BACKEND
+    from ingrediwise.schemas import Profile
+except Exception as exc:  # noqa: BLE001 - any import problem -> demo mode, shown with a banner
+    BACKEND = None
+    print(f"[backend] not loaded ({type(exc).__name__}: {exc}). Running the DEMO matcher. "
+          "Start with ingrediwise/.venv/bin/python to use the real engine.", flush=True)
+
+# Front-end pick -> what the engine checks. Picks not listed here are "unsupported" (R10).
+PICK_TO_PROFILE = {"tree_nuts": ("allergies", "tree_nut:all"), "fragrance": ("sensitivities", "fragrance")}
+PICK_FAMILY = {"tree_nuts": "tree_nut", "fragrance": "fragrance"}
+CATEGORY_MAP = {"food": "food", "skincare": "cosmetic"}
+# Printed statements only: "Contains ..." / "May contain ..." starting a sentence, not "(contains almond)".
+WARNING_RE = re.compile(r"(?:^|(?<=[.\n]))\s*((?:may (?:also )?contain|contains)\b[^.\n]*\.?)", re.I)
+
+
+def _picks_for(tags):
+    fams = {t.split(":")[0] for t in tags}
+    return [p for p, fam in PICK_FAMILY.items() if fam in fams]
+
+
+def backend_scan(allergies, category, ingredients, barcode, photo):
+    supported = [a for a in allergies if a in PICK_TO_PROFILE]
+    unsupported = [a for a in allergies if a not in PICK_TO_PROFILE]
+    prof = {"allergies": [], "sensitivities": [], "allergy_kind": {}}
+    for a in supported:
+        field, tag = PICK_TO_PROFILE[a]
+        prof[field].append(tag)
+        if field == "allergies":
+            prof["allergy_kind"][tag] = "allergy"
+    profile = Profile(**prof, check_skin_for_food_allergens=True, confirmed_by_user=True)
+
+    image = None
+    if photo:
+        try:
+            image = base64.b64decode(photo.split(",", 1)[-1])
+        except (ValueError, binascii.Error):
+            return {"error": "cant_verify", "message": CANT_VERIFY}
+    try:
+        res = BACKEND.run(profile, barcode=(barcode or None), image=image,
+                          text=(ingredients or None), category=CATEGORY_MAP[category])
+    except BACKEND.InputError:
+        return {"error": "cant_verify", "message": CANT_VERIFY}
+    except Exception as exc:  # noqa: BLE001 - an unreadable photo is a can't-verify, not a crash
+        if image is None:
+            raise
+        print(f"[photo] {type(exc).__name__}")
+        return {"error": "cant_verify", "message": CANT_VERIFY}
+
+    matches, hit = [], set()
+    for f in res.report.flags:
+        r = f.ingredient
+        if not r.canonical_id:
+            continue  # unidentified -> goes to "unknown", not a match
+        picks = [p for p in _picks_for(r.tags) if p in supported]
+        for pick in picks:
+            vague = "fragrance:undisclosed_mix" in r.tags
+            firm = f.level in {"confirmed", "caution"} and not r.is_trace and not vague
+            if r.is_trace:
+                note = "The label says it may be present."
+            elif vague:
+                note = "Its parts aren’t listed."
+            elif not r.verified:
+                note = "Not yet checked by a person on our team."
+            else:
+                note = None
+            matches.append({
+                "status": "contains" if firm else "uncertain",
+                "ingredient": r.context or r.raw,
+                "allergy": pick,
+                "source_name": r.common_name,
+                "note": note,
+                "explanation": f.reason,
+                "explanation_is_ai": False,
+                "sources": [{"label": "Team ingredient list", "url": f.source_url}] if f.source_url else [],
+            })
+            hit.add(pick)
+
+    raw_text = res.product.ingredients_text + ("\n" + res.product.traces_text if res.product.traces_text else "")
+    return {
+        "product": {"name": res.product.name or None},
+        "matches": matches,
+        "no_match": [a for a in supported if a not in hit],
+        "unsupported": unsupported,
+        "warnings": [m.group(1).strip() for m in WARNING_RE.finditer(raw_text)],
+        "unknown": res.report.unknowns,
+    }
 
 
 # ===========================================================================

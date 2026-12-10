@@ -1,0 +1,68 @@
+{
+  "product_id": "G026",
+  "product_name": "Bin Bin Rice Crackers 105 g",
+  "category": "food",
+  "retailer": "Weee!",
+  "retailer_product_id": "42723",
+  "source_product_url": "https://www.weee.com/en/product/Bin-Bin-Rice-Crackers/42723",
+  "collected_on": "2026-12-10",
+  "barcode": {
+    "values": [],
+    "status": "visible_not_decoded"
+  },
+  "nutrition_applicable": true,
+  "label_images": {
+    "barcode": [
+      "02_barcode.jpg"
+    ],
+    "ingredients": [
+      "04_ingredients.jpg"
+    ],
+    "nutrition": [
+      "03_nutrition.jpg"
+    ]
+  },
+  "notes": [],
+  "images": [
+    {
+      "file": "01_front.jpg",
+      "views": [
+        "front"
+      ],
+      "image_type": "package_photo",
+      "source_image_url": "https://img06.weeecdn.com/item/image/852/987/283E5A296E6AFDE6.jpg",
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "file": "02_barcode.jpg",
+      "views": [
+        "barcode"
+      ],
+      "image_type": "package_photo",
+      "source_image_url": "https://img06.weeecdn.com/item/image/389/144/56D9909FFD1AD4C9.jpg",
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "file": "03_nutrition.jpg",
+      "views": [
+        "nutrition"
+      ],
+      "image_type": "retailer_label_detail_image",
+      "source_image_url": "https://img06.weeecdn.com/item/image/370/949/381F97ECBC8BF542.jpg",
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "file": "04_ingredients.jpg",
+      "views": [
+        "ingredients"
+      ],
+      "image_type": "retailer_label_detail_image",
+      "source_image_url": "https://img06.weeecdn.com/item/image/753/028/57B3248EAD0C474B.jpg",
+      "width": 1024,
+      "height": 1024
+    }
+  ]
+}

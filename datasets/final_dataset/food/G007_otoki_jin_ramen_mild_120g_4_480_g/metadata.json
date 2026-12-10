@@ -1,0 +1,61 @@
+{
+  "product_id": "G007",
+  "product_name": "Otoki Jin Ramen Mild 120g*4 480 g",
+  "category": "food",
+  "retailer": "Weee!",
+  "retailer_product_id": "23971",
+  "source_product_url": "https://www.weee.com/en/product/Otoki-Jin-Ramen-Mild-120g-4/23971",
+  "collected_on": "2026-12-10",
+  "barcode": {
+    "values": [],
+    "status": "visible_not_decoded"
+  },
+  "nutrition_applicable": true,
+  "label_images": {
+    "barcode": [
+      "02_barcode.png"
+    ],
+    "ingredients": [
+      "03_ingredients_nutrition.png"
+    ],
+    "nutrition": [
+      "03_ingredients_nutrition.png"
+    ]
+  },
+  "notes": [
+    "Gallery mixes yellow and blue packaging. Selected yellow package views 2/4 and matching 500-calorie detail 8 only; other variants excluded."
+  ],
+  "images": [
+    {
+      "file": "01_front.png",
+      "views": [
+        "front"
+      ],
+      "image_type": "package_photo",
+      "source_image_url": "https://img06.weeecdn.com/product/image/614/133/552AA5DD4AE7C8D1.png",
+      "width": 1200,
+      "height": 1200
+    },
+    {
+      "file": "02_barcode.png",
+      "views": [
+        "barcode"
+      ],
+      "image_type": "package_photo",
+      "source_image_url": "https://img06.weeecdn.com/product/image/471/207/4BE276ADB6F5E52B.png",
+      "width": 1200,
+      "height": 1200
+    },
+    {
+      "file": "03_ingredients_nutrition.png",
+      "views": [
+        "ingredients",
+        "nutrition"
+      ],
+      "image_type": "retailer_label_detail_image",
+      "source_image_url": "https://img06.weeecdn.com/product/image/531/235/5ED74A7652CAF78.png",
+      "width": 1200,
+      "height": 1200
+    }
+  ]
+}

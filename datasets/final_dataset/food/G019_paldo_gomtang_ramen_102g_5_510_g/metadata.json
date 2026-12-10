@@ -1,0 +1,70 @@
+{
+  "product_id": "G019",
+  "product_name": "Paldo Gomtang Ramen 102g*5 510 g",
+  "category": "food",
+  "retailer": "Weee!",
+  "retailer_product_id": "96337",
+  "source_product_url": "https://www.weee.com/en/product/Paldo-Gomtang-Ramen-102g-5/96337",
+  "collected_on": "2026-12-10",
+  "barcode": {
+    "values": [
+      "0648436105144"
+    ],
+    "status": "decoded_from_image"
+  },
+  "nutrition_applicable": true,
+  "label_images": {
+    "barcode": [
+      "02_barcode.png"
+    ],
+    "ingredients": [
+      "04_ingredients.png"
+    ],
+    "nutrition": [
+      "03_nutrition.png"
+    ]
+  },
+  "notes": [],
+  "images": [
+    {
+      "file": "01_front.png",
+      "views": [
+        "front"
+      ],
+      "image_type": "package_photo",
+      "source_image_url": "https://img06.weeecdn.com/product/image/048/993/4CCB2CCE157F5505.png",
+      "width": 1200,
+      "height": 1200
+    },
+    {
+      "file": "02_barcode.png",
+      "views": [
+        "barcode"
+      ],
+      "image_type": "package_photo",
+      "source_image_url": "https://img06.weeecdn.com/product/image/096/034/24051F7867D8758A.png",
+      "width": 1200,
+      "height": 1200
+    },
+    {
+      "file": "03_nutrition.png",
+      "views": [
+        "nutrition"
+      ],
+      "image_type": "retailer_label_detail_image",
+      "source_image_url": "https://img06.weeecdn.com/product/image/625/244/276C91FEF552E356.png",
+      "width": 1200,
+      "height": 1200
+    },
+    {
+      "file": "04_ingredients.png",
+      "views": [
+        "ingredients"
+      ],
+      "image_type": "retailer_label_detail_image",
+      "source_image_url": "https://img06.weeecdn.com/product/image/399/293/1B8D003ABC1DA67B.png",
+      "width": 1200,
+      "height": 1200
+    }
+  ]
+}

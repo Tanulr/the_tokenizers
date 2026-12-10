@@ -1,0 +1,70 @@
+{
+  "product_id": "G021",
+  "product_name": "Vita Lemon Tea 250 ml*6 boxes",
+  "category": "food",
+  "retailer": "Weee!",
+  "retailer_product_id": "97175",
+  "source_product_url": "https://www.weee.com/en/product/Vita-Lemon-Tea/97175",
+  "collected_on": "2026-12-10",
+  "barcode": {
+    "values": [
+      "4891028164456"
+    ],
+    "status": "decoded_from_image"
+  },
+  "nutrition_applicable": true,
+  "label_images": {
+    "barcode": [
+      "02_barcode.png"
+    ],
+    "ingredients": [
+      "04_ingredients.png"
+    ],
+    "nutrition": [
+      "03_nutrition.png"
+    ]
+  },
+  "notes": [],
+  "images": [
+    {
+      "file": "01_front.png",
+      "views": [
+        "front"
+      ],
+      "image_type": "package_photo",
+      "source_image_url": "https://img06.weeecdn.com/product/image/587/365/16925DA8BFACEDF0.png",
+      "width": 1254,
+      "height": 1254
+    },
+    {
+      "file": "02_barcode.png",
+      "views": [
+        "barcode"
+      ],
+      "image_type": "package_photo",
+      "source_image_url": "https://img06.weeecdn.com/product/image/750/731/F712B1C23119412.png",
+      "width": 1254,
+      "height": 1254
+    },
+    {
+      "file": "03_nutrition.png",
+      "views": [
+        "nutrition"
+      ],
+      "image_type": "retailer_label_detail_image",
+      "source_image_url": "https://img06.weeecdn.com/product/image/291/124/1F7129730A72ABED.png",
+      "width": 1200,
+      "height": 1200
+    },
+    {
+      "file": "04_ingredients.png",
+      "views": [
+        "ingredients"
+      ],
+      "image_type": "retailer_label_detail_image",
+      "source_image_url": "https://img06.weeecdn.com/product/image/531/263/33D693EE014C927B.png",
+      "width": 1200,
+      "height": 1200
+    }
+  ]
+}

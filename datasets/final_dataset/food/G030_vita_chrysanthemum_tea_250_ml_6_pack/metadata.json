@@ -1,0 +1,59 @@
+{
+  "product_id": "G030",
+  "product_name": "Vita Chrysanthemum Tea 250 ml*6 pack",
+  "category": "food",
+  "retailer": "Weee!",
+  "retailer_product_id": "52528",
+  "source_product_url": "https://www.weee.com/en/product/Vita-Chrysanthemum-Tea/52528",
+  "collected_on": "2026-12-10",
+  "barcode": {
+    "values": [],
+    "status": "visible_not_decoded"
+  },
+  "nutrition_applicable": true,
+  "label_images": {
+    "barcode": [
+      "02_barcode.png"
+    ],
+    "ingredients": [
+      "03_ingredients_nutrition.png"
+    ],
+    "nutrition": [
+      "03_ingredients_nutrition.png"
+    ]
+  },
+  "notes": [],
+  "images": [
+    {
+      "file": "01_front.png",
+      "views": [
+        "front"
+      ],
+      "image_type": "package_photo",
+      "source_image_url": "https://img06.weeecdn.com/product/image/426/009/56810B663F280EE5.png",
+      "width": 1254,
+      "height": 1254
+    },
+    {
+      "file": "02_barcode.png",
+      "views": [
+        "barcode"
+      ],
+      "image_type": "package_photo",
+      "source_image_url": "https://img06.weeecdn.com/product/image/347/231/31AB91EE36D98992.png",
+      "width": 1254,
+      "height": 1254
+    },
+    {
+      "file": "03_ingredients_nutrition.png",
+      "views": [
+        "ingredients",
+        "nutrition"
+      ],
+      "image_type": "retailer_label_detail_image",
+      "source_image_url": "https://img06.weeecdn.com/product/image/462/937/5254DB86825B0507.png",
+      "width": 1254,
+      "height": 1254
+    }
+  ]
+}

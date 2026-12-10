@@ -1,0 +1,52 @@
+{
+  "product_id": "G002",
+  "product_name": "Spicy Potato Chips with Peanuts & Rice Crackers 150 g",
+  "category": "food",
+  "retailer": "Weee!",
+  "retailer_product_id": "114488",
+  "source_product_url": "https://www.weee.com/en/product/Spicy-Potato-Chips-with-Peanuts-amp-Rice-Crackers/114488",
+  "collected_on": "2026-12-10",
+  "barcode": {
+    "values": [
+      "6972278416019"
+    ],
+    "status": "decoded_from_image"
+  },
+  "nutrition_applicable": true,
+  "label_images": {
+    "barcode": [
+      "02_barcode_ingredients_nutrition.jpg"
+    ],
+    "ingredients": [
+      "02_barcode_ingredients_nutrition.jpg"
+    ],
+    "nutrition": [
+      "02_barcode_ingredients_nutrition.jpg"
+    ]
+  },
+  "notes": [],
+  "images": [
+    {
+      "file": "01_front.jpg",
+      "views": [
+        "front"
+      ],
+      "image_type": "package_photo",
+      "source_image_url": "https://img06.weeecdn.com/product/image/056/385/48A891A5F560F12A.jpeg",
+      "width": 1200,
+      "height": 1200
+    },
+    {
+      "file": "02_barcode_ingredients_nutrition.jpg",
+      "views": [
+        "barcode",
+        "ingredients",
+        "nutrition"
+      ],
+      "image_type": "retailer_label_detail_image",
+      "source_image_url": "https://img06.weeecdn.com/product/image/083/541/1390CA9AF2B0A3B1.jpeg",
+      "width": 1417,
+      "height": 1417
+    }
+  ]
+}

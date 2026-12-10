@@ -1,0 +1,58 @@
+{
+  "product_id": "B008",
+  "product_name": "ROHTO Hada Labo Red Moisturizing Cream 50g 1 bottle",
+  "category": "body_care",
+  "retailer": "Weee!",
+  "retailer_product_id": "2817847",
+  "source_product_url": "https://www.weee.com/en/product/ROHTO-Hada-Labo-Red-Moisturizing-Cream-50g/2817847",
+  "collected_on": "2026-12-10",
+  "barcode": {
+    "values": [
+      "4987241171316"
+    ],
+    "status": "decoded_from_image"
+  },
+  "nutrition_applicable": false,
+  "label_images": {
+    "barcode": [
+      "02_barcode.jpg"
+    ],
+    "ingredients": [
+      "03_ingredients.jpg"
+    ],
+    "nutrition": []
+  },
+  "notes": [],
+  "images": [
+    {
+      "file": "01_front.jpg",
+      "views": [
+        "front"
+      ],
+      "image_type": "package_photo",
+      "source_image_url": "https://img06.weeecdn.com/item/image/684/019/770A4EEC907B0592.jpeg",
+      "width": 800,
+      "height": 800
+    },
+    {
+      "file": "02_barcode.jpg",
+      "views": [
+        "barcode"
+      ],
+      "image_type": "package_photo",
+      "source_image_url": "https://img06.weeecdn.com/item/image/699/064/6C0B172C9633EF62.jpeg",
+      "width": 800,
+      "height": 800
+    },
+    {
+      "file": "03_ingredients.jpg",
+      "views": [
+        "ingredients"
+      ],
+      "image_type": "retailer_label_detail_image",
+      "source_image_url": "https://img06.weeecdn.com/item/image/572/185/D6298F870A71281.png.jpeg",
+      "width": 1417,
+      "height": 1417
+    }
+  ]
+}

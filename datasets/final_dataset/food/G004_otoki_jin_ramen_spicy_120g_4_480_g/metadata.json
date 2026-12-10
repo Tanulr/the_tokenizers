@@ -1,0 +1,63 @@
+{
+  "product_id": "G004",
+  "product_name": "Otoki Jin Ramen, Spicy 120g*4 480 g",
+  "category": "food",
+  "retailer": "Weee!",
+  "retailer_product_id": "1196",
+  "source_product_url": "https://www.weee.com/en/product/Otoki-Jin-Ramen--Spicy-120g-4/1196",
+  "collected_on": "2026-12-10",
+  "barcode": {
+    "values": [
+      "0850033465822"
+    ],
+    "status": "decoded_from_image"
+  },
+  "nutrition_applicable": true,
+  "label_images": {
+    "barcode": [
+      "02_barcode.png"
+    ],
+    "ingredients": [
+      "03_ingredients_nutrition.png"
+    ],
+    "nutrition": [
+      "03_ingredients_nutrition.png"
+    ]
+  },
+  "notes": [
+    "Gallery mixes yellow and red packaging with different nutrition values. Selected red package views 1/6 and matching 500-calorie detail 9 only; other variants excluded."
+  ],
+  "images": [
+    {
+      "file": "01_front.png",
+      "views": [
+        "front"
+      ],
+      "image_type": "package_photo",
+      "source_image_url": "https://img06.weeecdn.com/product/image/066/464/3B6180C58BBCC308.png",
+      "width": 1200,
+      "height": 1200
+    },
+    {
+      "file": "02_barcode.png",
+      "views": [
+        "barcode"
+      ],
+      "image_type": "package_photo",
+      "source_image_url": "https://img06.weeecdn.com/product/image/474/944/54385AE33334DC69.png",
+      "width": 1200,
+      "height": 1200
+    },
+    {
+      "file": "03_ingredients_nutrition.png",
+      "views": [
+        "ingredients",
+        "nutrition"
+      ],
+      "image_type": "retailer_label_detail_image",
+      "source_image_url": "https://img06.weeecdn.com/product/image/699/569/3C0897F8F7E1BE18.png",
+      "width": 1200,
+      "height": 1200
+    }
+  ]
+}

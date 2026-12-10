@@ -1,0 +1,58 @@
+{
+  "product_id": "B016",
+  "product_name": "SANA Soy Milk Moisture Bubble Face Wash 200 ml",
+  "category": "body_care",
+  "retailer": "Weee!",
+  "retailer_product_id": "85627",
+  "source_product_url": "https://www.weee.com/en/product/SANA-Soy-Milk-Moisture-Bubble-Face-Wash/85627",
+  "collected_on": "2026-12-10",
+  "barcode": {
+    "values": [
+      "4964596440380"
+    ],
+    "status": "decoded_from_image"
+  },
+  "nutrition_applicable": false,
+  "label_images": {
+    "barcode": [
+      "02_barcode.jpg"
+    ],
+    "ingredients": [
+      "03_ingredients.jpg"
+    ],
+    "nutrition": []
+  },
+  "notes": [],
+  "images": [
+    {
+      "file": "01_front.jpg",
+      "views": [
+        "front"
+      ],
+      "image_type": "package_photo",
+      "source_image_url": "https://img06.weeecdn.com/product/image/660/806/C5D9B8D2363A31E.jpeg",
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "file": "02_barcode.jpg",
+      "views": [
+        "barcode"
+      ],
+      "image_type": "package_photo",
+      "source_image_url": "https://img06.weeecdn.com/item/image/850/306/F8573DF5D5AA4B.jpg",
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "file": "03_ingredients.jpg",
+      "views": [
+        "ingredients"
+      ],
+      "image_type": "retailer_label_detail_image",
+      "source_image_url": "https://img06.weeecdn.com/item/image/751/024/40A04F2718CF9682.jpg",
+      "width": 1024,
+      "height": 1024
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "product_id": "G028",
+  "product_name": "Sabritas Churrumais Chips, Con Limoncito Flavor 185 g",
+  "category": "food",
+  "retailer": "Weee!",
+  "retailer_product_id": "488",
+  "source_product_url": "https://www.weee.com/en/product/Sabritas-Churrumais-Chips--Con-Limoncito-Flavor/488",
+  "collected_on": "2026-12-10",
+  "barcode": {
+    "values": [],
+    "status": "visible_not_decoded"
+  },
+  "nutrition_applicable": true,
+  "label_images": {
+    "barcode": [
+      "02_barcode.jpg"
+    ],
+    "ingredients": [
+      "04_ingredients.jpg"
+    ],
+    "nutrition": [
+      "03_nutrition.jpg"
+    ]
+  },
+  "notes": [],
+  "images": [
+    {
+      "file": "01_front.jpg",
+      "views": [
+        "front"
+      ],
+      "image_type": "package_photo",
+      "source_image_url": "https://img06.weeecdn.com/item/image/861/494/79FBE0ECC6C11C5E.jpg",
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "file": "02_barcode.jpg",
+      "views": [
+        "barcode"
+      ],
+      "image_type": "package_photo",
+      "source_image_url": "https://img06.weeecdn.com/item/image/973/206/2F1B455E6E2B32AC.jpg",
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "file": "03_nutrition.jpg",
+      "views": [
+        "nutrition"
+      ],
+      "image_type": "retailer_label_detail_image",
+      "source_image_url": "https://img06.weeecdn.com/item/image/062/363/BCF6AC45F8B1BAD.jpg",
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "file": "04_ingredients.jpg",
+      "views": [
+        "ingredients"
+      ],
+      "image_type": "retailer_label_detail_image",
+      "source_image_url": "https://img06.weeecdn.com/item/image/050/262/3DAA280B11A6F529.jpg",
+      "width": 1024,
+      "height": 1024
+    }
+  ]
+}

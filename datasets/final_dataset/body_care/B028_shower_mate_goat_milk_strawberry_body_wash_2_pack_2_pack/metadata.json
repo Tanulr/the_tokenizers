@@ -1,0 +1,56 @@
+{
+  "product_id": "B028",
+  "product_name": "Shower Mate Goat Milk Strawberry Body Wash 2-Pack 2 pack",
+  "category": "body_care",
+  "retailer": "Weee!",
+  "retailer_product_id": "2855217",
+  "source_product_url": "https://www.weee.com/en/product/Shower-Mate-Goat-Milk-Strawberry-Body-Wash-2-Pack/2855217",
+  "collected_on": "2026-12-10",
+  "barcode": {
+    "values": [],
+    "status": "visible_not_decoded"
+  },
+  "nutrition_applicable": false,
+  "label_images": {
+    "barcode": [
+      "02_barcode.jpg"
+    ],
+    "ingredients": [
+      "03_ingredients.jpg"
+    ],
+    "nutrition": []
+  },
+  "notes": [],
+  "images": [
+    {
+      "file": "01_front.jpg",
+      "views": [
+        "front"
+      ],
+      "image_type": "package_photo",
+      "source_image_url": "https://img06.weeecdn.com/item/image/467/856/7A015706C28DBAF8.png.jpeg",
+      "width": 1000,
+      "height": 1000
+    },
+    {
+      "file": "02_barcode.jpg",
+      "views": [
+        "barcode"
+      ],
+      "image_type": "package_photo",
+      "source_image_url": "https://img06.weeecdn.com/item/image/601/186/7A82E3780B4B5B3A.jpeg",
+      "width": 1920,
+      "height": 1920
+    },
+    {
+      "file": "03_ingredients.jpg",
+      "views": [
+        "ingredients"
+      ],
+      "image_type": "retailer_label_detail_image",
+      "source_image_url": "https://img06.weeecdn.com/item/image/798/136/7D419421095BBF0.jpeg",
+      "width": 1000,
+      "height": 1000
+    }
+  ]
+}

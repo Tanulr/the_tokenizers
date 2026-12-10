@@ -1,0 +1,135 @@
+# IngrediWise front end
+
+The full phone app for Maya, built on top of the existing engine. It follows the user journey: pick allergies, scan, see the result, ask about it, scan more, clear.
+
+## Run it (one command)
+
+```bash
+python frontend/server.py
+```
+
+Then open **http://localhost:8000**. It also prints a link for a phone on the same Wi-Fi, for the Saturday user tests.
+
+- No installs: only the Python standard library.
+- Works on Python 3.11 and 3.12.
+- Until the backend is connected, it runs on a small **demo** matcher and shows a "Demo data" banner.
+
+Add the command above to the main README.
+
+## Files
+
+| File | What it is |
+|---|---|
+| `frontend/index.html` | The whole app: plain HTML, CSS and JavaScript, system fonts, no build step |
+| `frontend/server.py` | Serves the page and two API routes: `POST /api/scan` and `POST /api/ask` |
+
+## Screens
+
+| Screen | What Maya does | Rules it follows |
+|---|---|---|
+| **1. What should we check?** | Picks tree nuts and/or fragrance. "More options" has peanut, shea, coconut and argan as separate choices. Then "Use these allergies for this session" or "Skip". | R1, R9, R10, R12 |
+| **2. Scan** | Sees "Checking for: …" with Edit. Picks Food or Skin care. Adds the product by pasting the list, typing a barcode or taking a photo. Optional product name. | R1, R4 |
+| **3. Result** | AI notice at the top. **Matches first** (Contains, then Uncertain). Tap one for "What is this?" with its source. "No listed … found" for picks with no match. Printed warnings word for word. **Unknown ingredients folded into one line.** | R5, R6, R7, R8, R11 |
+| **Ask** | Types a question about the product. "Is this safe?" always gets the fixed reply. Breathing trouble opens the emergency screen. Every answer says where it came from. | R6, R7, R8 |
+| **Scanned this visit** | A list of this visit's scans. Tap one to reopen it. | R7 |
+| **Emergency** | "Having a reaction?" at the top opens a full-screen "Call 911 now." with a call button. | R8 |
+| **Clear everything** | Wipes allergies, scans and answers. Nothing is ever saved. | R2 |
+
+**Demo helpers:** "Try an example" buttons fill in three made-up products (almond body lotion, fragrance-free face cream, granola bar). They're handy for the live demo.
+
+## Connecting the backend
+
+Only two functions in `frontend/server.py` need to change:
+
+1. **`run_engine()`:** call the real engine (switch **off**, no agents) and return the scan format below.
+2. **`run_ask()`:** answer a follow-up question and return the ask format below.
+
+Delete the demo code before shipping. Safety questions ("Is this safe?") and emergency questions are already handled before `run_ask()` is called.
+
+### `POST /api/scan`: request
+
+```json
+{
+  "allergies": ["tree_nuts", "fragrance"],
+  "category": "skincare",
+  "ingredients": "Water, Glycerin, PEG-60 Almond Glycerides, Parfum. May contain tree nuts.",
+  "barcode": null,
+  "photo": null,
+  "name": "Almond body lotion"
+}
+```
+
+- `allergies`: any of `tree_nuts`, `fragrance`, `peanut`, `shea`, `coconut`, `argan`. Can be empty.
+- `category`: `food` or `skincare`
+- Exactly one of `ingredients`, `barcode` or `photo` is filled. `photo` is a `data:image/jpeg;base64,...` string, already shrunk to about 1600 px.
+- `name`: optional, typed by the user
+
+### `POST /api/scan`: response
+
+```json
+{
+  "product": { "name": "Body lotion" },
+  "matches": [
+    {
+      "status": "contains",
+      "ingredient": "PEG-60 Almond Glycerides",
+      "allergy": "tree_nuts",
+      "source_name": "almond",
+      "explanation": "Made from almonds. Almond is a tree nut.",
+      "explanation_is_ai": false,
+      "sources": [{ "label": "Team ingredient list", "url": null }]
+    },
+    {
+      "status": "uncertain",
+      "ingredient": "Parfum",
+      "allergy": "fragrance",
+      "note": "Its parts aren’t listed."
+    }
+  ],
+  "no_match": [],
+  "unsupported": [],
+  "warnings": ["May contain tree nuts."],
+  "unknown": ["Cocamide MEA"]
+}
+```
+
+| Field | Required | Meaning |
+|---|---|---|
+| `matches` | yes | One entry per match. `status` is `contains` or `uncertain`. `ingredient` is the text exactly as on the label. `allergy` is which pick it matched. |
+| `matches[].source_name` | no | What it comes from, e.g. `almond` |
+| `matches[].note` | no | One short line, e.g. "The label does not identify which nuts may be present." |
+| `matches[].explanation` | no | Plain-words explanation, shown under "What is this?". Set `explanation_is_ai: true` if a model wrote it, and the page adds the AI label. |
+| `matches[].sources` | no | `[{label, url}]`, shown under the explanation |
+| `no_match` | yes | Picks with no match. Shown as "No listed … ingredients found." |
+| `unsupported` | no | Picks the engine can't check yet. Shown as "We can’t check this label for …". Until R10 is done, put `peanut`, `shea`, `coconut` and `argan` here. |
+| `warnings` | yes | Printed "Contains" / "May contain" lines, word for word |
+| `unknown` | yes | Ingredients the engine couldn't identify |
+| `product.name` | no | Used when the user didn't type a name (e.g. from a barcode lookup) |
+
+**When the product or label can't be verified** (barcode not found, blurry photo, wrong version), return:
+
+```json
+{ "error": "cant_verify", "message": "I can’t verify the complete label for this exact product. Check your package or ask the manufacturer." }
+```
+
+### `POST /api/ask`: request and response
+
+```json
+{ "question": "What is parfum?", "allergies": ["fragrance"], "category": "skincare", "result": { "...": "the scan response" } }
+```
+
+```json
+{ "answer": "“Parfum” means fragrance. The label doesn’t list which fragrance ingredients are inside.", "kind": "list" }
+```
+
+`kind` sets the label under the answer: `ai` → "AI-generated ingredient explanation. For information only.", `list` → "From our ingredient list.", `label` → "From the package label.", `fixed` → "Fixed reply."
+
+## Built-in protections
+
+- Never shows "safe", a green check or a score
+- AI notice on every result, including reopened ones
+- Printed warnings shown word for word
+- "Is this safe?" always gets the fixed reply, in the page and on the server
+- Breathing trouble always shows "Call 911 now."
+- If the engine crashes or takes over 60 seconds, the page shows a short message instead of breaking
+- Allergy picks live only in the open page. Nothing is saved, and the server never logs request bodies.

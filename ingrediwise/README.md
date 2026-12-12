@@ -99,6 +99,9 @@ Model names live in `config.py` (`GEMINI_TEXT_MODEL`, `GEMINI_VISION_MODEL`).
 **Privacy:** Gemini's free tier may use your inputs to improve Google's products, so only send made-up
 profiles and product labels through it. Ollama keeps everything on your machine.
 
+**OpenAI** also works (paid API): `export OPENAI_API_KEY=...` and `LLM_PROVIDER=openai`. Models are set by
+`OPENAI_TEXT_MODEL` and `OPENAI_VISION_MODEL`. The same privacy rule applies. Never commit a key.
+
 Other options: `--category food|cosmetic`, `--name "Lip balm"` (helps tell leave-on from rinse-off),
 `--list-profiles`.
 
@@ -107,8 +110,10 @@ Other options: `--category food|cosmetic`, `--name "Lip balm"` (helps tell leave
 | Variable | Default | Meaning |
 |---|---|---|
 | `MODE` | `backup` | `backup` or `agents` |
-| `LLM_PROVIDER` | `ollama` | `ollama` or `gemini` |
+| `LLM_PROVIDER` | `ollama` | `ollama`, `gemini` or `openai` |
+| `OPENAI_TEXT_MODEL` / `OPENAI_VISION_MODEL` | `gpt-5.4-mini` / `gpt-5.4-mini` | |
 | `OLLAMA_TEXT_MODEL` / `OLLAMA_VISION_MODEL` | `qwen3:8b` / `qwen3-vl:8b-instruct` | |
+| `IW_PHOTO_READERS` | `tesseract` | Photo readers in backup mode, tried in order: `openai`, `gemini`, `tesseract`, `ollama`. The web app uses `openai,tesseract,ollama` |
 | `IW_TRUST_UNVERIFIED` | off | Development switch: lets unreviewed KB entries drive rules (section 6) |
 | `FUZZY_THRESHOLD` | `92` | RapidFuzz `token_sort_ratio` cutoff |
 | `USDA_API_KEY` | `DEMO_KEY` | Free key from api.data.gov (DEMO_KEY is heavily rate-limited) |
@@ -188,7 +193,7 @@ The guardrails are tested offline in `tests/test_web.py`. A live search hasn't b
 ## 8. Tests and evaluation
 
 ```bash
-ingrediwise/.venv/bin/python -m pytest ingrediwise/tests -q            # 48 tests
+ingrediwise/.venv/bin/python -m pytest ingrediwise/tests -q            # 129 tests
 export IW_TRUST_UNVERIFIED=1
 ingrediwise/.venv/bin/python -m ingrediwise.eval.make_synthetic        # synthetic cases + rendered label photos
 ingrediwise/.venv/bin/python -m ingrediwise.eval.run_eval --split dev --mode backup
@@ -214,6 +219,39 @@ It also reports on the synthetic sets:
 `--baseline` adds a single LLM call that judges the label and profile directly. `--ablation` steps through exact → +fuzzy → +LLM pick → +resolver → +verifier. CSVs are written to `eval/results/` (gitignored).
 
 `dev.jsonl` and `test.jsonl` contain 5 example records each so the format is clear; **the team should add more real products.** Scores on these records are optimistic because the same people wrote the KB and the gold labels.
+
+### Golden dataset results (OpenAI, Dec 12, 2026)
+
+60 real products, 90 checks against the team's human-checked answers. "Recall" is the share of the 39 checks that needed
+a warning ("Contains" or "Uncertain") and got one. One run each, with `gpt-5.4-mini`.
+
+| Method | Food (30) | Skincare (60) | Accuracy | Recall | Precision |
+|---|---|---|---|---|---|
+| OpenAI, label photo | 29 | 54 | **92.2%** | **89.7%** | 97.2% |
+| **The app:** OpenAI reads the photo, our rules decide | 28 | 50 | 86.7% | 89.7% | 85.4% |
+| The app, not counting coconut, shea and argan as tree nuts (team rule R10, not built yet) | 29 | 55 | 93.3% | 89.7% | 100% |
+| OpenAI, golden text | 29 | 58 | 96.7% | 97.4% | 95.0% |
+
+- **Incomplete photos:** B009 and B027 show no ingredient list and B017's is cut off. Without these three, OpenAI from
+  photos gets 97.6% accuracy and 97.2% recall.
+- **Tree nuts only (13 cases needing a warning):** recall is 84.6% for both OpenAI from photos and the app.
+- **The app was fixed using this dataset** (the words "treenuts" and "macadamiate", the label now beats a barcode
+  lookup, and one-line ingredient lists), so its score is slightly optimistic. Before the fixes, recall was 84.6%.
+- **The app was scored with `IW_TRUST_UNVERIFIED=1`.** Without it, unreviewed ingredients show as "uncertain" instead of
+  "contains", which lowers accuracy but not recall. For fragrance, any match counts as "Contains".
+- **To recheck:** G023's golden answer is "Contains", but its label names no tree nut.
+- **Only tree-nut and fragrance matches are scored.** The app also lists ingredients it doesn't recognize.
+- **Targets not met yet:** 99% recall, and 95% accuracy from photos.
+- **OpenAI in full agent mode over-warns:** on the dev split, flag precision was 46%, because the verifier agent isn't
+  told the user's allergies and adds "uncertain" flags. Fix this before using OpenAI with `MODE=agents`.
+
+Reproduce the food half of the OpenAI rows. The golden CSVs aren't in the repo, and the skincare and app scores came from
+one-off scripts:
+
+```bash
+LLM_PROVIDER=openai ingrediwise/.venv/bin/python -m ingrediwise.eval.run_golden \
+    --golden "Golden Dataset - Food.csv" --images datasets/final_dataset
+```
 
 ### Results snapshot (dev split, `qwen3:8b` on a 16 GB Mac, `IW_TRUST_UNVERIFIED=1`, Dec 2026)
 

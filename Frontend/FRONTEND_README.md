@@ -16,6 +16,20 @@ Then open **http://localhost:8000**. It also prints a link for a phone on the sa
 
 Add the command above to the main README.
 
+### With the real engine and OpenAI photo reading
+
+From the repo root, after the setup in `ingrediwise/README.md`:
+
+```bash
+export OPENAI_API_KEY=...        # optional; never commit it
+export IW_TRUST_UNVERIFIED=1     # dev mode: the ingredient list isn't reviewed yet
+ingrediwise/.venv/bin/python Frontend/server.py
+```
+
+Photos are read by OpenAI first. If that fails (no key, offline, timeout), Tesseract reads them, then Ollama. Our rules
+decide every match. Only the label photo is sent to OpenAI, never the allergies. To keep photos on your computer, set
+`IW_PHOTO_READERS=tesseract,ollama`. Anyone on the same Wi-Fi can open the app, and their photos use your OpenAI credit.
+
 ## Files
 
 | File | What it is |

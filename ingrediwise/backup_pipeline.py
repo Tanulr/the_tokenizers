@@ -8,11 +8,12 @@ input (barcode | photo | pasted text) -> lookup or OCR -> parse -> normalize (ex
 """
 from __future__ import annotations
 
+import re
 import time
 
 from ingrediwise import config
 from ingrediwise.kb.load_kb import unverified_count
-from ingrediwise.schemas import (AnalysisReport, LogEntry, Profile, ProductMeta, ResolvedIngredient, ScanResult,
+from ingrediwise.schemas import (AnalysisReport, ExtractedLabel, LogEntry, Profile, ProductMeta, ResolvedIngredient, ScanResult,
                                  VerificationReport)
 from ingrediwise.tools.checks import check_explanation, language_violations
 from ingrediwise.tools.explain import template_explanation
@@ -131,9 +132,74 @@ def product_from_barcode(barcode: str, log: list[LogEntry]) -> ProductMeta:
     return lookup_product(barcode, log)
 
 
-def product_from_photo(image: bytes, log: list[LogEntry], category: str = "unknown") -> ProductMeta:
-    """Barcode in the photo first (pyzbar); otherwise OCR the ingredient list."""
+STATEMENT_RE = re.compile(r"contain|facility|equipment|\bline\b|plant|process|produced|manufactured|made (?:in|on)|"
+                          r"allerg|traces?", re.I)
+
+
+def label_text(label: ExtractedLabel) -> str:
+    """One label text from an AI reading. A "Contains: almonds" line must stay a declaration (not become a
+    "may contain" trace), so the statements are appended as sentences for the parser to classify."""
+    out = [", ".join(label.ingredients)]
+    for s in label.traces:
+        s = re.sub(r"^contains\s+(?!traces?\b|:)", "Contains: ", s.strip(" ."), flags=re.I)
+        out.append(s if STATEMENT_RE.search(s) else f"May contain {s}")
+    return ". ".join(out) + "."
+
+
+def read_photo(image: bytes, log: list[LogEntry], category: str = "unknown") -> ProductMeta:
+    """Try config.PHOTO_READERS in order. The next reader runs only if one fails (no key, offline, timeout,
+    unreadable). An AI reader that works but sees no ingredient list is a final answer: plain OCR would
+    then treat directions or marketing text as ingredients."""
+    from ingrediwise import llm
     from ingrediwise.tools.extract import ExtractionError, extract_with_ocr
+    start, problem = time.perf_counter(), "Could not read the photo."
+    for reader in config.PHOTO_READERS:
+        t = time.perf_counter()
+        left = config.PHOTO_BUDGET_S - (t - start)
+        if left < 3:
+            break
+        try:
+            if reader == "tesseract":
+                label, _, warnings = extract_with_ocr(image)
+                text, traces, source = ", ".join(label.ingredients), ", ".join(label.traces), "photo-ocr"
+            else:
+                from ingrediwise.agents.extraction_agent import extract_label
+                llm.check_available("vision", reader)
+                label = extract_label(image, log, reader, left if reader == "ollama"
+                                      else min(left, config.PHOTO_CLOUD_TIMEOUT_S))
+                text, traces, source, warnings = label_text(label), "", "photo-llm", []
+        except ExtractionError as e:
+            problem = str(e)
+            log.append(LogEntry(node="extraction", detail=f"{reader} failed: ExtractionError",
+                                latency_ms=(time.perf_counter() - t) * 1000))
+            continue
+        except Exception as e:  # noqa: BLE001 - any provider problem -> next reader
+            log.append(LogEntry(node="extraction", detail=f"{reader} failed: {e.__class__.__name__}",
+                                latency_ms=(time.perf_counter() - t) * 1000))
+            continue
+        log.append(LogEntry(node="extraction", latency_ms=(time.perf_counter() - t) * 1000,
+                            detail=f"{reader}: {len(label.ingredients)} items, conf {label.confidence}"))
+        # Count parsed items: a model sometimes returns the whole list as one entry.
+        if len(parse_ingredients(", ".join(label.ingredients))[0]) < 2:
+            raise InputError("No ingredient list found in the photo. Try a sharper close-up, or paste the text.")
+        if source == "photo-llm" and label.confidence < 0.7:
+            warnings = [f"Extraction confidence is low ({label.confidence:.0%})."]
+        return ProductMeta(source=source, category=category, name="Label photo", ingredients_text=text,
+                           traces_text=traces, warnings=warnings, extraction_confidence=label.confidence)
+    raise InputError(problem)
+
+
+def product_from_photo(image: bytes, log: list[LogEntry], category: str = "unknown") -> ProductMeta:
+    """With an AI reader, the printed label comes first: a database entry can lack the package's own allergy
+    warnings. A barcode in the photo is then only used if no ingredient list could be read. With Tesseract
+    alone, the barcode comes first, because OCR can turn a barcode-only photo into junk text."""
+    label_first = any(r != "tesseract" for r in config.PHOTO_READERS)
+    problem = None
+    if label_first:
+        try:
+            return read_photo(image, log, category)
+        except InputError as e:
+            problem = e
     t = time.perf_counter()
     code = None
     try:
@@ -147,17 +213,11 @@ def product_from_photo(image: bytes, log: list[LogEntry], category: str = "unkno
         p = product_from_barcode(code, log)
         if p.ingredients_text.strip():
             return p
-    t = time.perf_counter()
-    try:
-        label, section, warnings = extract_with_ocr(image)
-    except ExtractionError as e:
-        raise InputError(str(e)) from e
-    log.append(LogEntry(node="extraction", detail=f"tesseract: {len(label.ingredients)} items, conf {label.confidence}",
-                        latency_ms=(time.perf_counter() - t) * 1000))
-    return ProductMeta(source="photo-ocr", category=category, name="Label photo", barcode=code,
-                       ingredients_text=", ".join(label.ingredients),
-                       traces_text=", ".join(label.traces), warnings=warnings,
-                       extraction_confidence=label.confidence)
+    if problem:
+        raise problem
+    p = read_photo(image, log, category)
+    p.barcode = code
+    return p
 
 
 def product_from_text(text: str, category: str = "unknown", name: str = "Pasted ingredients") -> ProductMeta:

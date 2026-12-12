@@ -27,7 +27,6 @@ These rules cover scans, explanations, allergy highlighting, follow-ups and comp
 | Unsupported allergy | We can’t check this label for [allergy]. |
 | Unverified label | I can’t verify the complete label for this exact product. Check your package or ask the manufacturer. |
 | Individual safety question | I can show what the label says. I can’t confirm whether this product is safe for you. Check your package or ask the manufacturer about the allergen. |
-| Suspected reaction with trouble breathing | Call 911 now. |
 
 ## 3. Allergen matching standards
 

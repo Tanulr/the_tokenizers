@@ -1,0 +1,58 @@
+{
+  "product_id": "B013",
+  "product_name": "Shiseido Senka Perfect Whip Body Soap, Bouquet Aroma 500 ml",
+  "category": "body_care",
+  "retailer": "Weee!",
+  "retailer_product_id": "6077",
+  "source_product_url": "https://www.weee.com/en/product/Shiseido-Senka-Perfect-Whip-Body-Soap--Bouquet-Aroma/6077",
+  "collected_on": "2026-12-10",
+  "barcode": {
+    "values": [
+      "4901872441587"
+    ],
+    "status": "decoded_from_image"
+  },
+  "nutrition_applicable": false,
+  "label_images": {
+    "barcode": [
+      "02_barcode.png"
+    ],
+    "ingredients": [
+      "03_ingredients.png"
+    ],
+    "nutrition": []
+  },
+  "notes": [],
+  "images": [
+    {
+      "file": "01_front.png",
+      "views": [
+        "front"
+      ],
+      "image_type": "package_photo",
+      "source_image_url": "https://img06.weeecdn.com/product/image/548/538/3556C52B363F6F59.png",
+      "width": 1200,
+      "height": 1200
+    },
+    {
+      "file": "02_barcode.png",
+      "views": [
+        "barcode"
+      ],
+      "image_type": "package_photo",
+      "source_image_url": "https://img06.weeecdn.com/product/image/026/918/219A6F0337DCD77.png",
+      "width": 1200,
+      "height": 1200
+    },
+    {
+      "file": "03_ingredients.png",
+      "views": [
+        "ingredients"
+      ],
+      "image_type": "retailer_label_detail_image",
+      "source_image_url": "https://img06.weeecdn.com/product/image/698/629/19E9E60639F8AB7D.png",
+      "width": 1200,
+      "height": 1200
+    }
+  ]
+}

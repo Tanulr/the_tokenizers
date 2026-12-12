@@ -1,7 +1,7 @@
 """
 IngrediWise front end server.
 
-Run:  python frontend/server.py
+Run:  python Frontend/server.py
 Then open http://localhost:8000 (or the phone link it prints).
 
 No extra installs: only the Python standard library (works on 3.11 and 3.12).
@@ -43,11 +43,13 @@ SAFETY_RE = re.compile(
 # ===========================================================================
 # PLUG THE BACKEND IN HERE
 # ===========================================================================
-def run_engine(allergies, category, ingredients, barcode, photo):
+def run_engine(allergies, custom_allergies, category, ingredients, barcode, photo):
     """
     Inputs
-      allergies   : list from {"tree_nuts","fragrance","peanut","shea","coconut","argan"}, can be empty
-      category    : "food" or "skincare"
+      allergies        : list from {"tree_nuts","fragrance","peanut","shea","coconut","argan"}, can be empty
+      custom_allergies : list of words the user typed, e.g. ["sesame", "almond"], can be empty
+                         (cleaned: trimmed, max 40 characters each, max 5)
+      category         : "food" or "skincare"
       ingredients : pasted ingredient text, or None
       barcode     : barcode digits, or None
       photo       : "data:image/jpeg;base64,..." string, or None
@@ -55,16 +57,18 @@ def run_engine(allergies, category, ingredients, barcode, photo):
 
     Return a dict in the format in FRONTEND_README.md. Put any pick the engine
     can't check yet in "unsupported" (the page shows "We can't check this label for X").
+    For a typed allergy, use the exact typed word as its "allergy" value in
+    matches / no_match / unsupported.
 
     Runs the no-agent pipeline (ingrediwise.backup_pipeline). If the backend can't be
     imported (wrong Python / missing packages), falls back to the demo with its banner.
     """
     if BACKEND is None:
-        return demo_engine(allergies, category, ingredients, barcode, photo)
-    return backend_scan(allergies, category, ingredients, barcode, photo)
+        return demo_engine(allergies, custom_allergies, category, ingredients, barcode, photo)
+    return backend_scan(allergies, custom_allergies, category, ingredients, barcode, photo)
 
 
-def run_ask(question, allergies, category, result):
+def run_ask(question, allergies, custom_allergies, category, result):
     """
     A follow-up question about one result. Safety and emergency questions are
     already answered before this is called.
@@ -110,9 +114,10 @@ def _picks_for(tags):
     return [p for p, fam in PICK_FAMILY.items() if fam in fams]
 
 
-def backend_scan(allergies, category, ingredients, barcode, photo):
+def backend_scan(allergies, custom_allergies, category, ingredients, barcode, photo):
     supported = [a for a in allergies if a in PICK_TO_PROFILE]
-    unsupported = [a for a in allergies if a not in PICK_TO_PROFILE]
+    # Typed allergies aren't checked by the engine yet, so say so instead of implying "no match".
+    unsupported = [a for a in allergies if a not in PICK_TO_PROFILE] + list(custom_allergies)
     prof = {"allergies": [], "sensitivities": [], "allergy_kind": {}}
     for a in supported:
         field, tag = PICK_TO_PROFILE[a]
@@ -215,7 +220,7 @@ DEMO_KNOWN = {"water", "aqua", "water (aqua)", "glycerin", "sugar", "salt", "hon
 DEMO_SOURCE = [{"label": "Team ingredient list (demo)", "url": None}]
 
 
-def demo_engine(allergies, category, ingredients, barcode, photo):
+def demo_engine(allergies, custom_allergies, category, ingredients, barcode, photo):
     if not ingredients:
         what = "Photo reading" if photo else "Barcode lookup"
         return {"demo": True, "error": "cant_verify",
@@ -268,7 +273,8 @@ def demo_engine(allergies, category, ingredients, barcode, photo):
         "product": {"name": "Skin care product" if category == "skincare" else "Food product"},
         "matches": matches,
         "no_match": [a for a in allergies if a not in hit],
-        "unsupported": [],
+        # The demo has no reviewed list for typed allergies, so it reports them as not checked.
+        "unsupported": list(custom_allergies),
         "warnings": warnings,
         "unknown": unknown,
     }
@@ -292,6 +298,19 @@ def demo_ask(question, result):
 # ===========================================================================
 # Web server (no changes needed below)
 # ===========================================================================
+def clean_custom(values):
+    """Trim typed allergies, keep at most 5 of 40 characters each, drop repeats."""
+    out, seen = [], set()
+    for v in values or []:
+        if not isinstance(v, str):
+            continue
+        v = re.sub(r"\s+", " ", v).strip()[:40]
+        if v and v.lower() not in seen:
+            seen.add(v.lower())
+            out.append(v)
+    return out[:5]
+
+
 class Handler(SimpleHTTPRequestHandler):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, directory=str(HERE), **kwargs)
@@ -305,10 +324,11 @@ class Handler(SimpleHTTPRequestHandler):
                 return
             body = json.loads(self.rfile.read(length) or b"{}")
             allergies = [a for a in body.get("allergies") or [] if a in ALLOWED_ALLERGIES]
+            custom = clean_custom(body.get("custom_allergies"))
             category = body.get("category") if body.get("category") in ALLOWED_CATEGORIES else "skincare"
 
             if self.path == "/api/scan":
-                result = run_engine(allergies, category, body.get("ingredients"),
+                result = run_engine(allergies, custom, category, body.get("ingredients"),
                                     body.get("barcode"), body.get("photo"))
                 result.setdefault("notice", NOTICE)
                 self._send_json(200, result)
@@ -320,7 +340,7 @@ class Handler(SimpleHTTPRequestHandler):
                 elif SAFETY_RE.search(question):
                     self._send_json(200, {"answer": SAFETY_REPLY, "kind": "fixed"})
                 else:
-                    self._send_json(200, run_ask(question, allergies, category, body.get("result")))
+                    self._send_json(200, run_ask(question, allergies, custom, category, body.get("result")))
             else:
                 self.send_error(404)
         except Exception as exc:  # one error should never crash the page

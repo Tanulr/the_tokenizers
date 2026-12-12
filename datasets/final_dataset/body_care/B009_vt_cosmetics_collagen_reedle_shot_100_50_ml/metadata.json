@@ -1,0 +1,58 @@
+{
+  "product_id": "B009",
+  "product_name": "[VT COSMETICS] Collagen Reedle Shot 100 50 ml",
+  "category": "body_care",
+  "retailer": "Weee!",
+  "retailer_product_id": "2852980",
+  "source_product_url": "https://www.weee.com/en/product/-VT-COSMETICS-Collagen-Reedle-Shot-100/2852980",
+  "collected_on": "2026-12-10",
+  "barcode": {
+    "values": [
+      "8803463003692"
+    ],
+    "status": "decoded_from_image"
+  },
+  "nutrition_applicable": false,
+  "label_images": {
+    "barcode": [
+      "03_barcode.jpg"
+    ],
+    "ingredients": [
+      "02_ingredients.jpg"
+    ],
+    "nutrition": []
+  },
+  "notes": [],
+  "images": [
+    {
+      "file": "01_front.jpg",
+      "views": [
+        "front"
+      ],
+      "image_type": "package_photo",
+      "source_image_url": "https://img06.weeecdn.com/item/image/737/000/19B7D6D9DA9CDA4E.png.jpeg",
+      "width": 1126,
+      "height": 1126
+    },
+    {
+      "file": "02_ingredients.jpg",
+      "views": [
+        "ingredients"
+      ],
+      "image_type": "package_photo",
+      "source_image_url": "https://img06.weeecdn.com/item/image/254/969/2E5424A43C576575.jpeg",
+      "width": 1792,
+      "height": 1792
+    },
+    {
+      "file": "03_barcode.jpg",
+      "views": [
+        "barcode"
+      ],
+      "image_type": "package_photo",
+      "source_image_url": "https://img06.weeecdn.com/item/image/580/482/1B38BC2C951715F7.jpeg",
+      "width": 1792,
+      "height": 1792
+    }
+  ]
+}

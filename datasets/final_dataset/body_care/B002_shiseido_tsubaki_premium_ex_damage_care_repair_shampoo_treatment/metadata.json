@@ -1,0 +1,60 @@
+{
+  "product_id": "B002",
+  "product_name": "Shiseido - Tsubaki Premium EX Damage Care & Repair Shampoo & Treatment Set 400ml + 400ml 1 box",
+  "category": "body_care",
+  "retailer": "Weee!",
+  "retailer_product_id": "101348",
+  "source_product_url": "https://www.weee.com/en/product/Shiseido-Tsubaki-Premium-EX-Damage-Care-Repair-Shampoo-Treatment-Set-400ml-400ml/101348",
+  "collected_on": "2026-12-10",
+  "barcode": {
+    "values": [
+      "4550516495556"
+    ],
+    "status": "decoded_from_image"
+  },
+  "nutrition_applicable": false,
+  "label_images": {
+    "barcode": [
+      "02_barcode.png"
+    ],
+    "ingredients": [
+      "03_ingredients.png"
+    ],
+    "nutrition": []
+  },
+  "notes": [
+    "Retail set containing shampoo and treatment. The barcode identifies the set; the ingredient image includes separate lists for both products."
+  ],
+  "images": [
+    {
+      "file": "01_front.png",
+      "views": [
+        "front"
+      ],
+      "image_type": "package_photo",
+      "source_image_url": "https://img06.weeecdn.com/product/image/250/370/5A54EA636C019DB7.png",
+      "width": 1200,
+      "height": 1200
+    },
+    {
+      "file": "02_barcode.png",
+      "views": [
+        "barcode"
+      ],
+      "image_type": "package_photo",
+      "source_image_url": "https://img06.weeecdn.com/product/image/865/680/66CFCDE64AEAAFBE.png",
+      "width": 1200,
+      "height": 1200
+    },
+    {
+      "file": "03_ingredients.png",
+      "views": [
+        "ingredients"
+      ],
+      "image_type": "retailer_label_detail_image",
+      "source_image_url": "https://img06.weeecdn.com/product/image/758/215/5522E466786AE7C2.png",
+      "width": 1200,
+      "height": 1200
+    }
+  ]
+}

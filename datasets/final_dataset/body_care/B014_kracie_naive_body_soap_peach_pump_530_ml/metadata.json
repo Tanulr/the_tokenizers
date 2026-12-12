@@ -1,0 +1,58 @@
+{
+  "product_id": "B014",
+  "product_name": "Kracie Naive Body Soap Peach Pump 530 ml",
+  "category": "body_care",
+  "retailer": "Weee!",
+  "retailer_product_id": "74874",
+  "source_product_url": "https://www.weee.com/en/product/Kracie-Naive-Body-Soap-Peach-Pump/74874",
+  "collected_on": "2026-12-10",
+  "barcode": {
+    "values": [
+      "4901417169518"
+    ],
+    "status": "decoded_from_image"
+  },
+  "nutrition_applicable": false,
+  "label_images": {
+    "barcode": [
+      "02_barcode.jpg"
+    ],
+    "ingredients": [
+      "03_ingredients.jpg"
+    ],
+    "nutrition": []
+  },
+  "notes": [],
+  "images": [
+    {
+      "file": "01_front.jpg",
+      "views": [
+        "front"
+      ],
+      "image_type": "package_photo",
+      "source_image_url": "https://img06.weeecdn.com/item/image/343/671/365D5C976FE1C45B.jpg",
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "file": "02_barcode.jpg",
+      "views": [
+        "barcode"
+      ],
+      "image_type": "package_photo",
+      "source_image_url": "https://img06.weeecdn.com/item/image/098/695/68EC156233E8408A.jpg",
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "file": "03_ingredients.jpg",
+      "views": [
+        "ingredients"
+      ],
+      "image_type": "retailer_label_detail_image",
+      "source_image_url": "https://img06.weeecdn.com/item/image/215/550/15FB467CDCBE164E.jpg",
+      "width": 1024,
+      "height": 1024
+    }
+  ]
+}

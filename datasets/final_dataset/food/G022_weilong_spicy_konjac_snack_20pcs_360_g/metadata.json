@@ -1,0 +1,61 @@
+{
+  "product_id": "G022",
+  "product_name": "Weilong Spicy Konjac Snack 20pcs 360 g",
+  "category": "food",
+  "retailer": "Weee!",
+  "retailer_product_id": "97596",
+  "source_product_url": "https://www.weee.com/en/product/Weilong-Spicy-Konjac-Snack-20pcs/97596",
+  "collected_on": "2026-12-10",
+  "barcode": {
+    "values": [
+      "6971258743695"
+    ],
+    "status": "decoded_from_image"
+  },
+  "nutrition_applicable": true,
+  "label_images": {
+    "barcode": [
+      "02_barcode.png"
+    ],
+    "ingredients": [
+      "03_ingredients_nutrition.png"
+    ],
+    "nutrition": [
+      "03_ingredients_nutrition.png"
+    ]
+  },
+  "notes": [],
+  "images": [
+    {
+      "file": "01_front.png",
+      "views": [
+        "front"
+      ],
+      "image_type": "package_photo",
+      "source_image_url": "https://img06.weeecdn.com/product/image/309/815/5C77EEE58824741.png",
+      "width": 1254,
+      "height": 1254
+    },
+    {
+      "file": "02_barcode.png",
+      "views": [
+        "barcode"
+      ],
+      "image_type": "package_photo",
+      "source_image_url": "https://img06.weeecdn.com/product/image/258/699/857847DEEC15252.png",
+      "width": 1254,
+      "height": 1254
+    },
+    {
+      "file": "03_ingredients_nutrition.png",
+      "views": [
+        "ingredients",
+        "nutrition"
+      ],
+      "image_type": "retailer_label_detail_image",
+      "source_image_url": "https://img06.weeecdn.com/product/image/989/399/364573FFF7D57110.png",
+      "width": 1254,
+      "height": 1254
+    }
+  ]
+}

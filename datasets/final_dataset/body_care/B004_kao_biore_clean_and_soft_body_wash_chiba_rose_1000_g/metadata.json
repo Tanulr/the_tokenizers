@@ -1,0 +1,58 @@
+{
+  "product_id": "B004",
+  "product_name": "KAO Biore Clean and Soft Body Wash, Chiba Rose 1000 g",
+  "category": "body_care",
+  "retailer": "Weee!",
+  "retailer_product_id": "106009",
+  "source_product_url": "https://www.weee.com/en/product/KAO-Biore-Clean-and-Soft-Body-Wash-Chiba-Rose/106009",
+  "collected_on": "2026-12-10",
+  "barcode": {
+    "values": [
+      "4710363521284"
+    ],
+    "status": "decoded_from_image"
+  },
+  "nutrition_applicable": false,
+  "label_images": {
+    "barcode": [
+      "02_barcode.png"
+    ],
+    "ingredients": [
+      "03_ingredients.png"
+    ],
+    "nutrition": []
+  },
+  "notes": [],
+  "images": [
+    {
+      "file": "01_front.png",
+      "views": [
+        "front"
+      ],
+      "image_type": "package_photo",
+      "source_image_url": "https://img06.weeecdn.com/product/image/693/130/47963BF5CD5154CA.png",
+      "width": 1200,
+      "height": 1200
+    },
+    {
+      "file": "02_barcode.png",
+      "views": [
+        "barcode"
+      ],
+      "image_type": "package_photo",
+      "source_image_url": "https://img06.weeecdn.com/product/image/783/604/2FE7E97169CDBB56.png",
+      "width": 1200,
+      "height": 1200
+    },
+    {
+      "file": "03_ingredients.png",
+      "views": [
+        "ingredients"
+      ],
+      "image_type": "retailer_label_detail_image",
+      "source_image_url": "https://img06.weeecdn.com/product/image/452/504/E622A72521BDF5F.png",
+      "width": 1200,
+      "height": 1200
+    }
+  ]
+}

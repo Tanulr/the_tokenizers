@@ -86,6 +86,9 @@ def run_ask(question, allergies, category, result):
 REPO = HERE.parent
 if str(REPO) not in sys.path:
     sys.path.insert(0, str(REPO))
+# Photos: OpenAI reads the label if OPENAI_API_KEY is set, then Tesseract, then Ollama if a reader fails.
+# Only the label photo is sent, never the allergies. Set IW_PHOTO_READERS=tesseract to stay fully local.
+os.environ.setdefault("IW_PHOTO_READERS", "openai,tesseract,ollama")
 try:
     from ingrediwise import backup_pipeline as BACKEND
     from ingrediwise.schemas import Profile
@@ -134,6 +137,9 @@ def backend_scan(allergies, category, ingredients, barcode, photo):
             raise
         print(f"[photo] {type(exc).__name__}")
         return {"error": "cant_verify", "message": CANT_VERIFY}
+
+    if image is not None:  # which reader ran, and why others didn't; never the label or the allergies
+        print("[photo] " + "; ".join(e.detail for e in res.log if e.node == "extraction" and e.detail), flush=True)
 
     matches, hit = [], set()
     for f in res.report.flags:

@@ -22,14 +22,15 @@ def _data_uri(image: bytes) -> str:
     return "data:image/jpeg;base64," + base64.b64encode(buf.getvalue()).decode()
 
 
-def extract_label(image: bytes, log: list[LogEntry]) -> ExtractedLabel:
+def extract_label(image: bytes, log: list[LogEntry], prov: str | None = None,
+                  timeout: float | None = None) -> ExtractedLabel:
     from langchain_core.messages import HumanMessage, SystemMessage
     msg = HumanMessage(content=[
         {"type": "text", "text": "Extract the ingredient list from this product label."},
         {"type": "image_url", "image_url": {"url": _data_uri(image)}},
     ])
-    label = llm.structured(llm.get_vision_llm(), ExtractedLabel, [SystemMessage(prompts.EXTRACTION), msg], log,
-                           "extraction", kind="vision")
+    label = llm.structured(llm.get_vision_llm(prov, timeout), ExtractedLabel, [SystemMessage(prompts.EXTRACTION), msg], log,
+                           "extraction", kind="vision", prov=prov)
     label.ingredients = [i.strip() for i in label.ingredients if i and i.strip()]
     label.traces = [t.strip() for t in label.traces if t and t.strip()]
     if any("[unreadable]" in i for i in label.ingredients):

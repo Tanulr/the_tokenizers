@@ -21,6 +21,7 @@ import pandas as pd
 
 warnings.filterwarnings("ignore")
 
+from ingrediwise import config  # noqa: E402
 from ingrediwise.kb.load_kb import KB, get_kb, norm  # noqa: E402
 from ingrediwise.profile_store import demo_profiles  # noqa: E402
 from ingrediwise.schemas import LEVEL_RANK, Explanation, ScanResult  # noqa: E402
@@ -360,6 +361,9 @@ def main(argv=None) -> int:
     RESULTS.mkdir(exist_ok=True)
     cases, profiles = load(args.split), demo_profiles()
     tag = f"{args.split}_{args.mode}{'_photos' if args.photos else ''}"
+    uses_llm = args.mode == "agents" or args.baseline or args.ablation or args.profile_mapping
+    if uses_llm and config.LLM_PROVIDER != "ollama":   # keep each provider's CSVs apart
+        tag += f"_{config.LLM_PROVIDER}"
     print(f"IngrediWise eval: split={args.split} mode={args.mode} cases={len(cases)} "
           f"photos={'yes' if args.photos else 'no'}")
 

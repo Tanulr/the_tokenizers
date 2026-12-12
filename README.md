@@ -17,3 +17,19 @@
 Three products (B009, B017, B027) have photos that don't show the full ingredient list. Without them, OpenAI from
 photos scores 97.6% accuracy (82/84) and 97.2% recall (35/36). The app's lower accuracy comes mostly
 from coconut, shea and argan, which it still shows as "uncertain" for tree nuts. Details and limits: [`ingrediwise/README.md`](ingrediwise/README.md#golden-dataset-results-openai-dec-12-2026).
+
+### Model comparison on the golden text
+
+The same 90 checks, answered from the human-checked label text:
+
+| | OpenAI API (`gpt-5.4-mini`) | Claude Chat | GPT 5.6 |
+|---|---|---|---|
+| **Accuracy** | **96.7%** (87/90) | 93.3% (84/90) | 91.1% (82/90) |
+| **Precision** | **95.0%** (38/40) | 90.2% (37/41) | 86.4% (38/44) |
+| **Recall** | **97.4%** (38/39) | 94.9% (37/39) | **97.4%** (38/39) |
+| Food: tree nuts (30) | 29 | 29 | 27 |
+| Skincare: tree nuts (30) | 28 | 25 | 25 |
+| Skincare: fragrance (30) | 30 | 30 | 30 |
+
+The Claude and GPT 5.6 answers come from the team's golden files and may have used a different prompt. The test set is
+small: OpenAI and Claude are 3 answers apart.

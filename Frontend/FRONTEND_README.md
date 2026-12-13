@@ -5,16 +5,17 @@ The full phone app for Maya, built on top of the existing engine. It follows the
 ## Run it (one command)
 
 ```bash
-python Frontend/server.py
+.venv\Scripts\python.exe Frontend/server.py
 ```
 
-Then open **http://localhost:8000**. It also prints a link for a phone on the same Wi-Fi, for the Saturday user tests.
+Then open **http://localhost:8000**. For Windows setup, dataset images and model-provider commands, follow [RUNNING.md](../RUNNING.md).
 
-- No installs: only the Python standard library.
-- Works on Python 3.11 and 3.12.
-- Until the backend is connected, it runs on a small **demo** matcher and shows a "Demo data" banner.
+- Install `ingrediwise/requirements.txt` into the project `.venv` first; tested with Python 3.14 on Windows.
+- The real backend runs by default. `MODE=backup` uses local rules and OCR; `MODE=agents` uses the configured model provider. Restart after changing settings.
+- `IW_FRONTEND_DEMO=1` explicitly enables the old demo matcher and its "Demo data" banner.
+- Default host is `127.0.0.1`. Set `HOST=0.0.0.0` explicitly for a phone on the same Wi-Fi.
 
-Add the command above to the main README.
+Cloud mode shows a notice before scanning that labels and selected allergies are sent to the configured provider. Use synthetic profiles for experiments.
 
 ### With the real engine and OpenAI photo reading
 
@@ -36,6 +37,7 @@ decide every match. Only the label photo is sent to OpenAI, never the allergies.
 |---|---|
 | `Frontend/index.html` | The whole app: plain HTML, CSS and JavaScript, system fonts, no build step |
 | `Frontend/server.py` | Serves the page and two API routes: `POST /api/scan` and `POST /api/ask` |
+| `Frontend/engine_adapter.py` | Maps browser picks and photos to the actual engine, then maps its results back to the UI. |
 
 ## Screens
 
@@ -51,14 +53,13 @@ decide every match. Only the label photo is sent to OpenAI, never the allergies.
 
 **Demo helpers:** "Try an example" buttons fill in three made-up products (almond body lotion, fragrance-free face cream, granola bar). They're handy for the live demo.
 
-## Connecting the backend
+## Backend connection
 
-Only two functions in `Frontend/server.py` need to change:
+`run_engine()` now calls `Frontend.engine_adapter.scan()`. It supports text, barcode and photo input and maps `skincare` to the engine's `cosmetic` category. Photo scans read the label directly rather than substituting database ingredients. Warnings about unreviewed knowledge-base entries and OCR are displayed in the result.
 
-1. **`run_engine()`:** call the real engine (switch **off**, no agents) and return the scan format below.
-2. **`run_ask()`:** answer a follow-up question and return the ask format below.
+`run_ask()` answers from existing ingredient matches. Safety and emergency questions are still intercepted first. Arbitrary custom allergies remain explicitly unsupported instead of being guessed. No browser profile is saved by the adapter.
 
-Delete the demo code before shipping. Safety questions ("Is this safe?") and emergency questions are already handled before `run_ask()` is called.
+`GET /api/config` reports runtime mode, provider, cloud status and browser timeout without exposing credentials. This server remains a development server, not a production deployment.
 
 ### `POST /api/scan`: request
 
@@ -148,5 +149,5 @@ Delete the demo code before shipping. Safety questions ("Is this safe?") and eme
 - Printed warnings shown word for word
 - "Is this safe?" always gets the fixed reply, in the page and on the server
 - Breathing trouble always shows "Call 911 now."
-- If the engine crashes or takes over 60 seconds, the page shows a short message instead of breaking
+- If the engine crashes or exceeds the browser timeout (60 seconds locally, 5 minutes in agent mode), the page shows a short message instead of breaking
 - Allergy picks live only in the open page. Nothing is saved, and the server never logs request bodies.

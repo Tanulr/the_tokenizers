@@ -1,0 +1,9 @@
+include README.md RUNNING.md CONTRIBUTING.md .env.example
+include ingrediwise/requirements.txt
+recursive-include ingrediwise/kb *.json *.md
+recursive-include ingrediwise/tools *.ps1
+recursive-include ingrediwise/eval/data *.json *.jsonl *.jpg
+recursive-include Frontend *.html
+recursive-include ingrediwise/tests *.py
+recursive-include docs *.md
+recursive-include scripts *.py

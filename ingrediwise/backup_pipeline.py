@@ -189,10 +189,12 @@ def read_photo(image: bytes, log: list[LogEntry], category: str = "unknown") -> 
     raise InputError(problem)
 
 
-def product_from_photo(image: bytes, log: list[LogEntry], category: str = "unknown") -> ProductMeta:
+def product_from_photo(image: bytes, log: list[LogEntry], category: str = "unknown", *, photo_only: bool = False) -> ProductMeta:
     """With an AI reader, the printed label comes first: a database entry can lack the package's own allergy
     warnings. A barcode in the photo is then only used if no ingredient list could be read. With Tesseract
     alone, the barcode comes first, because OCR can turn a barcode-only photo into junk text."""
+    if photo_only:
+        return read_photo(image, log, category)
     label_first = any(r != "tesseract" for r in config.PHOTO_READERS)
     problem = None
     if label_first:
@@ -204,7 +206,7 @@ def product_from_photo(image: bytes, log: list[LogEntry], category: str = "unkno
     code = None
     try:
         from ingrediwise.tools.barcode import decode_barcode
-        code = decode_barcode(image)
+        code = None if photo_only else decode_barcode(image)
     except RuntimeError as e:
         log.append(LogEntry(node="barcode", detail=str(e)))
     log.append(LogEntry(node="barcode", detail=f"decoded {code}" if code else "no barcode in photo",
@@ -225,18 +227,20 @@ def product_from_text(text: str, category: str = "unknown", name: str = "Pasted 
 
 
 def run(profile: Profile, *, barcode: str | None = None, image: bytes | None = None, text: str | None = None,
-        category: str = "unknown", name: str | None = None, profile_name: str = "") -> ScanResult:
+        category: str = "unknown", name: str | None = None, profile_name: str = "", photo_only: bool = False) -> ScanResult:
     log: list[LogEntry] = []
     if barcode:
         product = product_from_barcode(barcode, log)
         if category != "unknown":
             product.category = category
     elif image is not None:
-        product = product_from_photo(image, log, category)
+        product = product_from_photo(image, log, category, photo_only=photo_only)
     elif text:
         product = product_from_text(text, category, name or "Pasted ingredients")
     else:
         raise InputError("Give a barcode, a photo, or ingredient text.")
+    if name:
+        product.name = name
     if product.needs_photo and not product.ingredients_text.strip():
         raise InputError(" ".join(product.warnings) or "No ingredients found. Take a photo of the label.")
     resolved, report, cat = analyze(product, profile, log)

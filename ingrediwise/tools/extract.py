@@ -3,6 +3,8 @@ from __future__ import annotations
 
 import io
 import re
+import shutil
+import sys
 
 from ingrediwise.kb.load_kb import get_kb, norm
 from ingrediwise.schemas import ExtractedLabel
@@ -39,6 +41,8 @@ def _score(text: str, conf: float) -> float:
 
 def extract_with_ocr(image_bytes: bytes) -> tuple[ExtractedLabel, str, list[str]]:
     """Returns (label, raw section text, warnings). Raises ExtractionError with a user-facing hint."""
+    if sys.platform == 'win32' and not shutil.which('tesseract'):
+        return _extract_windows(image_bytes)
     try:
         from ingrediwise.tools import ocr
     except ImportError as e:
@@ -67,4 +71,22 @@ def extract_with_ocr(image_bytes: bytes) -> tuple[ExtractedLabel, str, list[str]
     if r.conf < 70:
         warnings.append(f"OCR confidence is low ({r.conf:.0f}%); some ingredients may be misread or missing.")
     label = ExtractedLabel(ingredients=items, traces=traces, confidence=round(min(1.0, r.conf / 100), 2))
+    return label, section, warnings
+
+
+def _extract_windows(image_bytes: bytes) -> tuple[ExtractedLabel, str, list[str]]:
+    from ingrediwise.tools.windows_ocr import read_text
+    try:
+        raw = read_text(image_bytes)
+    except Exception as exc:
+        raise ExtractionError('Could not read the photo with Windows OCR. Use a clear ingredient close-up or paste the ingredients.') from exc
+    section, heading = ocr_section(raw)
+    items, traces = parse_ingredients(section)
+    if len(items) < 2:
+        raise ExtractionError('No ingredient list found. Use a clear ingredient close-up or paste the ingredients.')
+    warnings = ['Read with Windows OCR, which does not provide confidence scores. Check the extracted ingredients against the image.']
+    if not heading:
+        warnings.append("No 'Ingredients' heading found, so all text in the photo was analyzed.")
+    # Conservative sentinel, not a measured OCR accuracy or confidence score.
+    label = ExtractedLabel(ingredients=items,traces=traces,confidence=0.5)
     return label, section, warnings

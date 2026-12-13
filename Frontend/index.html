@@ -167,6 +167,7 @@
     </div>
     <button class="link danger" id="reaction-btn" type="button">Having a reaction?</button>
   </header>
+  <p id="cloud-notice" class="notice" hidden>This session uses a cloud model. Uploaded labels and selected allergies are sent to the configured model provider. Use synthetic profiles for experiments.</p>
 
   <!-- 1. Allergy setup -->
   <section id="view-setup">
@@ -230,7 +231,7 @@
           <input type="file" id="photo" accept="image/*" capture="environment">
           <span id="photo-label">Take or choose a photo of the ingredient list</span>
         </label>
-        <p class="hint">Your photo may be sent to OpenAI to read the label. Your allergies are not sent.</p>
+        <p class="hint" id="photo-privacy">Photo readers depend on this session's settings.</p>
         <img id="preview" class="preview" alt="Photo of the ingredient list" hidden>
       </div>
     </div>
@@ -511,7 +512,7 @@
     btn.disabled = true; btn.textContent = "Checking…";
     let data;
     try {
-      data = await postJSON("/api/scan", payload, 60000);
+      data = await postJSON("/api/scan", payload, scanTimeoutMs);
     } catch (err) {
       data = { error: "server", message: err.name === "AbortError"
         ? "This is taking longer than expected. Try again, or paste the ingredients instead."
@@ -721,8 +722,21 @@
   $("clear-btn").onclick = clearEverything;
   $("clear-btn-2").onclick = clearEverything;
 
+  let scanTimeoutMs = 60000;
   buildOptions();
   updatePicked();
+  fetch('/api/config').then(r => r.json()).then(c => {
+    $("cloud-notice").hidden = !c.cloud || c.demo;
+    if (c.cloud_scope === 'label_only') {
+      $("cloud-notice").textContent = "Label photos may be sent to the configured cloud reader. Allergy matching runs locally; selected allergies are not sent to that reader.";
+      $("photo-privacy").textContent = "Your photo may be sent to a cloud reader. Allergy matching runs locally.";
+    } else if (c.cloud_scope === 'label_and_profile') {
+      $("photo-privacy").textContent = "Agent mode sends this label and your selected profile to the configured provider.";
+    } else {
+      $("photo-privacy").textContent = "This session uses local photo readers.";
+    }
+    scanTimeoutMs = c.scan_timeout_ms || 60000;
+  }).catch(() => {});
 </script>
 </body>
 </html>

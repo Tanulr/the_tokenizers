@@ -4,14 +4,10 @@ IngrediWise front end server.
 Run:  python Frontend/server.py
 Then open http://localhost:8000 (or the phone link it prints).
 
-No extra installs: only the Python standard library (works on 3.11 and 3.12).
-
-Backend team: replace the bodies of run_engine() and run_ask() with calls to the
-real engine. Everything else can stay as it is.
+Install ingrediwise/requirements.txt in the project virtual environment first.
+The real backend runs by default; IW_FRONTEND_DEMO=1 enables the old demo.
 """
 
-import base64
-import binascii
 import json
 import os
 import re
@@ -21,6 +17,8 @@ from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
+sys.path.insert(0,str(HERE.parent))
+from ingrediwise import config as _runtime_config  # Load local .env before reading server settings.
 PORT = int(os.environ.get("PORT", "8000"))
 MAX_BODY = 12 * 1024 * 1024  # photos are shrunk to ~1600px in the browser
 
@@ -41,31 +39,14 @@ SAFETY_RE = re.compile(
 
 
 # ===========================================================================
-# PLUG THE BACKEND IN HERE
+# Backend entry points
 # ===========================================================================
-def run_engine(allergies, custom_allergies, category, ingredients, barcode, photo):
-    """
-    Inputs
-      allergies        : list from {"tree_nuts","fragrance","peanut","shea","coconut","argan"}, can be empty
-      custom_allergies : list of words the user typed, e.g. ["sesame", "almond"], can be empty
-                         (cleaned: trimmed, max 40 characters each, max 5)
-      category         : "food" or "skincare"
-      ingredients : pasted ingredient text, or None
-      barcode     : barcode digits, or None
-      photo       : "data:image/jpeg;base64,..." string, or None
-    Exactly one of ingredients / barcode / photo is filled.
-
-    Return a dict in the format in FRONTEND_README.md. Put any pick the engine
-    can't check yet in "unsupported" (the page shows "We can't check this label for X").
-    For a typed allergy, use the exact typed word as its "allergy" value in
-    matches / no_match / unsupported.
-
-    Runs the no-agent pipeline (ingrediwise.backup_pipeline). If the backend can't be
-    imported (wrong Python / missing packages), falls back to the demo with its banner.
-    """
-    if BACKEND is None:
+def run_engine(allergies, custom_allergies, category, ingredients, barcode, photo, name=None):
+    """Dispatch one browser scan to the real backend (or explicitly enabled demo)."""
+    if os.environ.get('IW_FRONTEND_DEMO')=='1':
         return demo_engine(allergies, custom_allergies, category, ingredients, barcode, photo)
-    return backend_scan(allergies, custom_allergies, category, ingredients, barcode, photo)
+    from Frontend.engine_adapter import scan
+    return scan(allergies,custom_allergies,category,ingredients,barcode,photo,name)
 
 
 def run_ask(question, allergies, custom_allergies, category, result):
@@ -80,110 +61,10 @@ def run_ask(question, allergies, custom_allergies, category, result):
         "label" -> "From the package label."
         "fixed" -> "Fixed reply."
     """
-    # Switch off, no agents: answer only from the scan result (our ingredient list), never an LLM.
-    return demo_ask(question, result)
-
-
-# ===========================================================================
-# Real backend adapter: ingrediwise backup pipeline -> front-end format
-# ===========================================================================
-REPO = HERE.parent
-if str(REPO) not in sys.path:
-    sys.path.insert(0, str(REPO))
-# Photos: OpenAI reads the label if OPENAI_API_KEY is set, then Tesseract, then Ollama if a reader fails.
-# Only the label photo is sent, never the allergies. Set IW_PHOTO_READERS=tesseract to stay fully local.
-os.environ.setdefault("IW_PHOTO_READERS", "openai,tesseract,ollama")
-try:
-    from ingrediwise import backup_pipeline as BACKEND
-    from ingrediwise.schemas import Profile
-except Exception as exc:  # noqa: BLE001 - any import problem -> demo mode, shown with a banner
-    BACKEND = None
-    print(f"[backend] not loaded ({type(exc).__name__}: {exc}). Running the DEMO matcher. "
-          "Start with ingrediwise/.venv/bin/python to use the real engine.", flush=True)
-
-# Front-end pick -> what the engine checks. Picks not listed here are "unsupported" (R10).
-PICK_TO_PROFILE = {"tree_nuts": ("allergies", "tree_nut:all"), "fragrance": ("sensitivities", "fragrance")}
-PICK_FAMILY = {"tree_nuts": "tree_nut", "fragrance": "fragrance"}
-CATEGORY_MAP = {"food": "food", "skincare": "cosmetic"}
-# Printed statements only: "Contains ..." / "May contain ..." starting a sentence, not "(contains almond)".
-WARNING_RE = re.compile(r"(?:^|(?<=[.\n]))\s*((?:may (?:also )?contain|contains)\b[^.\n]*\.?)", re.I)
-
-
-def _picks_for(tags):
-    fams = {t.split(":")[0] for t in tags}
-    return [p for p, fam in PICK_FAMILY.items() if fam in fams]
-
-
-def backend_scan(allergies, custom_allergies, category, ingredients, barcode, photo):
-    supported = [a for a in allergies if a in PICK_TO_PROFILE]
-    # Typed allergies aren't checked by the engine yet, so say so instead of implying "no match".
-    unsupported = [a for a in allergies if a not in PICK_TO_PROFILE] + list(custom_allergies)
-    prof = {"allergies": [], "sensitivities": [], "allergy_kind": {}}
-    for a in supported:
-        field, tag = PICK_TO_PROFILE[a]
-        prof[field].append(tag)
-        if field == "allergies":
-            prof["allergy_kind"][tag] = "allergy"
-    profile = Profile(**prof, check_skin_for_food_allergens=True, confirmed_by_user=True)
-
-    image = None
-    if photo:
-        try:
-            image = base64.b64decode(photo.split(",", 1)[-1])
-        except (ValueError, binascii.Error):
-            return {"error": "cant_verify", "message": CANT_VERIFY}
-    try:
-        res = BACKEND.run(profile, barcode=(barcode or None), image=image,
-                          text=(ingredients or None), category=CATEGORY_MAP[category])
-    except BACKEND.InputError:
-        return {"error": "cant_verify", "message": CANT_VERIFY}
-    except Exception as exc:  # noqa: BLE001 - an unreadable photo is a can't-verify, not a crash
-        if image is None:
-            raise
-        print(f"[photo] {type(exc).__name__}")
-        return {"error": "cant_verify", "message": CANT_VERIFY}
-
-    if image is not None:  # which reader ran, and why others didn't; never the label or the allergies
-        print("[photo] " + "; ".join(e.detail for e in res.log if e.node == "extraction" and e.detail), flush=True)
-
-    matches, hit = [], set()
-    for f in res.report.flags:
-        r = f.ingredient
-        if not r.canonical_id:
-            continue  # unidentified -> goes to "unknown", not a match
-        picks = [p for p in _picks_for(r.tags) if p in supported]
-        for pick in picks:
-            vague = "fragrance:undisclosed_mix" in r.tags
-            firm = f.level in {"confirmed", "caution"} and not r.is_trace and not vague
-            if r.is_trace:
-                note = "The label says it may be present."
-            elif vague:
-                note = "Its parts aren’t listed."
-            elif not r.verified:
-                note = "Not yet checked by a person on our team."
-            else:
-                note = None
-            matches.append({
-                "status": "contains" if firm else "uncertain",
-                "ingredient": r.context or r.raw,
-                "allergy": pick,
-                "source_name": r.common_name,
-                "note": note,
-                "explanation": f.reason,
-                "explanation_is_ai": False,
-                "sources": [{"label": "Team ingredient list", "url": f.source_url}] if f.source_url else [],
-            })
-            hit.add(pick)
-
-    raw_text = res.product.ingredients_text + ("\n" + res.product.traces_text if res.product.traces_text else "")
-    return {
-        "product": {"name": res.product.name or None},
-        "matches": matches,
-        "no_match": [a for a in supported if a not in hit],
-        "unsupported": unsupported,
-        "warnings": [m.group(1).strip() for m in WARNING_RE.finditer(raw_text)],
-        "unknown": res.report.unknowns,
-    }
+    if os.environ.get('IW_FRONTEND_DEMO')=='1':
+        return demo_ask(question,result)
+    from Frontend.engine_adapter import ask
+    return ask(question,result)
 
 
 # ===========================================================================
@@ -315,6 +196,19 @@ class Handler(SimpleHTTPRequestHandler):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, directory=str(HERE), **kwargs)
 
+    def do_GET(self):
+        if self.path=='/api/config':
+            from ingrediwise import config
+            agents_cloud=config.MODE=='agents' and config.LLM_PROVIDER!='ollama'
+            photo_cloud=config.MODE=='backup' and any(r in {'openai','gemini','anthropic','vertex'} for r in config.PHOTO_READERS)
+            scope='label_and_profile' if agents_cloud else 'label_only' if photo_cloud else 'local'
+            self._send_json(200,{'mode':config.MODE,'provider':config.LLM_PROVIDER if config.MODE=='agents' else None,
+                                 'photo_readers':config.PHOTO_READERS,'cloud_scope':scope,
+                                 'cloud':agents_cloud or photo_cloud,'scan_timeout_ms':300000 if config.MODE=='agents' else 60000,
+                                 'demo':os.environ.get('IW_FRONTEND_DEMO')=='1'})
+            return
+        super().do_GET()
+
     def do_POST(self):
         try:
             length = int(self.headers.get("Content-Length", 0))
@@ -329,7 +223,7 @@ class Handler(SimpleHTTPRequestHandler):
 
             if self.path == "/api/scan":
                 result = run_engine(allergies, custom, category, body.get("ingredients"),
-                                    body.get("barcode"), body.get("photo"))
+                                    body.get("barcode"), body.get("photo"), body.get('name'))
                 result.setdefault("notice", NOTICE)
                 self._send_json(200, result)
 
@@ -373,14 +267,22 @@ def lan_ip():
         return None
 
 
-if __name__ == "__main__":
-    server = ThreadingHTTPServer(("0.0.0.0", PORT), Handler)
+def main():
+    host=os.environ.get('HOST','127.0.0.1')
+    server = ThreadingHTTPServer((host, PORT), Handler)
     print(f"IngrediWise running at http://localhost:{PORT}")
+    print(f"Engine: mode={os.environ.get('MODE','backup')}, provider={os.environ.get('LLM_PROVIDER','ollama')}; restart after changing settings.")
     ip = lan_ip()
-    if ip:
+    if ip and host=='0.0.0.0':
         print(f"On a phone on the same Wi-Fi: http://{ip}:{PORT}")
     print("Press Ctrl+C to stop.")
     try:
         server.serve_forever()
     except KeyboardInterrupt:
         print("\nStopped.")
+    finally:
+        server.server_close()
+
+
+if __name__ == "__main__":
+    main()

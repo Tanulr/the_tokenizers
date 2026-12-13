@@ -25,6 +25,8 @@ DEFAULT_OPTIONS = {"use_fuzzy": True, "llm_pick": True, "resolver": True, "verif
 
 
 class State(TypedDict, total=False):
+    photo_only: bool
+    input_name: str | None
     profile: Profile
     profile_name: str
     barcode: str | None
@@ -89,7 +91,7 @@ def after_lookup(state: State) -> str:
 
 def extraction(state: State) -> State:
     log, image = state["log"], state["image"]
-    if not state.get("barcode"):
+    if not state.get("barcode") and not state.get("photo_only"):
         try:
             from ingrediwise.tools.barcode import decode_barcode
             code = decode_barcode(image)
@@ -106,7 +108,7 @@ def extraction(state: State) -> State:
         label = extract_label(image, log)
         source = "photo-llm"
     except Exception as e:  # model missing/failed -> local OCR fallback
-        log.append(LogEntry(node="extraction", detail=f"vision LLM failed ({e.__class__.__name__}); using Tesseract"))
+        log.append(LogEntry(node="extraction", detail=f"vision LLM failed ({e.__class__.__name__}); using local OCR"))
         from ingrediwise.tools.extract import ExtractionError, extract_with_ocr
         try:
             label, _, warns = extract_with_ocr(image)
@@ -119,11 +121,11 @@ def extraction(state: State) -> State:
         return state
     state["raw_ingredients"], state["traces"] = label.ingredients, label.traces
     state["product"] = ProductMeta(
-        source=source, category=state.get("category", "unknown"), name=(known.name if known else "") or "Label photo",
+        source=source, category=state.get("category", "unknown"), name=state.get('input_name') or (known.name if known else "") or "Label photo",
         brand=known.brand if known else "", barcode=state.get("barcode"),
         ingredients_text=", ".join(label.ingredients), traces_text=", ".join(label.traces),
         extraction_confidence=label.confidence,
-        warnings=[] if label.confidence >= 0.7 else [f"Extraction confidence is low ({label.confidence:.0%})."])
+        warnings=(warns if source == 'photo-ocr' else ([] if label.confidence >= 0.7 else [f"Extraction confidence is low ({label.confidence:.0%})."])))
     return state
 
 
@@ -298,7 +300,7 @@ _GRAPH = None
 
 def run(profile: Profile, *, barcode: str | None = None, image: bytes | None = None, text: str | None = None,
         category: str = "unknown", name: str | None = None, profile_name: str = "",
-        options: dict[str, Any] | None = None) -> ScanResult:
+        options: dict[str, Any] | None = None, photo_only: bool = False) -> ScanResult:
     global _GRAPH
     opts = {**DEFAULT_OPTIONS, **(options or {})}
     if opts["agents"]:
@@ -306,6 +308,7 @@ def run(profile: Profile, *, barcode: str | None = None, image: bytes | None = N
     _GRAPH = _GRAPH or build_graph()
     product = product_from_text(text, category, name or "Pasted ingredients") if text else None
     state: State = {"profile": profile, "profile_name": profile_name, "barcode": barcode, "image": image,
+                    'photo_only': photo_only, 'input_name': name,
                     "category": category, "raw_text": text, "product": product, "options": opts,
                     "rewrite_count": 0, "log": [], "error": None, "verification": None, "resolver_done": False,
                     "resolver_changed": 0}

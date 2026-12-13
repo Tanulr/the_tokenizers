@@ -1,20 +1,21 @@
-# Orchestration + free LLM providers (all LLM access goes through ingrediwise/llm.py)
+# Orchestration + local/cloud providers (all LLM access goes through ingrediwise/llm.py)
 langgraph>=1.2,<2
 langchain-core>=1.9,<2
 langchain-ollama>=1.2,<2
 langchain-google-genai>=4.5,<5
 langchain-openai>=1,<2
+langchain-anthropic>=1.9,<2
 pydantic>=2.14,<3
+python-dotenv>=1,<2
 # Deterministic tools
-rapidfuzz>=3.14
-requests>=2.34
-pyzbar>=0.1.9          # also needs the zbar library: brew install zbar
-pillow>=13
-trafilatura>=2.4       # web lookup page text (optional step)
+rapidfuzz>=3.14,<4
+requests>=2.34,<3
+pyzbar>=0.1.9,<0.2     # optional fallback; also needs the system zbar library
+zxing-cpp>=3.2,<4      # primary barcode reader, including Windows wheels
+pillow>=13,<14
+trafilatura>=2.4,<3    # web lookup page text (optional step)
 # Local OCR (backup photo path): also needs tesseract: brew install tesseract
-pytesseract>=0.3.13
-opencv-python-headless>=5.1
-numpy>=2.5
-# Tests / eval
-pytest>=9.2
-pandas>=3.1
+pytesseract>=0.3.13,<0.4
+opencv-python-headless>=5.1,<6
+numpy>=2.5,<3
+# Development and benchmark dependencies: pip install -e ".[dev]"

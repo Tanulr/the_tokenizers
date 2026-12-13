@@ -1,0 +1,51 @@
+name: Checks
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: checks-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            python: "3.12"
+          - os: ubuntu-latest
+            python: "3.14"
+          - os: windows-latest
+            python: "3.14"
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+          cache: pip
+          cache-dependency-path: |
+            pyproject.toml
+            ingrediwise/requirements.txt
+      - name: Install project and development tools
+        run: python -m pip install -e ".[dev]"
+      - name: Check dependencies
+        run: python -m pip check
+      - name: Check repository content
+        run: python scripts/check_repository.py
+      - name: Run offline tests
+        run: python -m pytest -q
+      - name: Check command entry points
+        run: |
+          ingrediwise --help
+          python -m ingrediwise.eval.benchmark_golden --help
+      - name: Build installable artifacts
+        run: python -m build
+      - name: Exercise installed wheel and frontend
+        run: python scripts/smoke_package.py

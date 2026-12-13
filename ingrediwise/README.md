@@ -1,7 +1,9 @@
 # IngrediWise
 
 Checks food and skincare ingredients against **your** allergies and skin sensitivities.
-Give it a barcode, a label photo or pasted ingredients. It runs on your computer and costs $0.
+Give it a barcode, a label photo or pasted ingredients. Local rules and Ollama do not call paid model APIs; cloud providers have their own billing.
+
+**Windows/frontend/dataset setup:** [Complete running guide](../RUNNING.md). The browser now uses the real engine; providers include `gemini`, `anthropic`, `vertex` and `ollama`.
 
 ![IngrediWise in the terminal](docs/screenshot.png)
 
@@ -12,11 +14,11 @@ Give it a barcode, a label photo or pasted ingredients. It runs on your computer
 
 ```bash
 git clone https://github.com/Tanulr/the_tokenizers.git && cd the_tokenizers
-git checkout jg5150
-python3 -m venv ingrediwise/.venv && ingrediwise/.venv/bin/pip install -r ingrediwise/requirements.txt
+python3 -m venv .venv
+.venv/bin/python -m pip install -e ".[dev]"
 ```
 
-Needs Python 3.11+. For label photos also run `brew install tesseract zbar` (Linux: `apt install tesseract-ocr libzbar0`).
+Needs Python 3.12+. For label photos use Tesseract or the supported Windows OCR helper. macOS system prerequisites: `brew install tesseract zbar`; Debian/Ubuntu: `tesseract-ocr libzbar0`. ZBar is only needed for the optional pyzbar fallback.
 
 ## Use it
 
@@ -24,7 +26,7 @@ Run this in each new terminal, from the `the_tokenizers` folder:
 
 ```bash
 export IW_TRUST_UNVERIFIED=1                       # dev mode: the ingredient list isn't reviewed yet
-alias iw="ingrediwise/.venv/bin/python -m ingrediwise.cli"
+alias iw=".venv/bin/python -m ingrediwise.cli"
 ```
 
 Then:
@@ -40,8 +42,8 @@ Add `-v` to see how each ingredient was matched.
 
 ## Use the AI agents (optional)
 
-Uses a free local model through [Ollama](https://ollama.com). It's slower (20-60 s per scan) but reads messy
-photos better, writes friendlier explanations and double-checks itself.
+Optional local inference is available through [Ollama](https://ollama.com). Agent mode adds vision extraction,
+resolution, explanations and verification. Accuracy and latency must be measured for the selected model and labels.
 
 ```bash
 brew install ollama && brew services start ollama
@@ -76,7 +78,7 @@ Use `--all-profiles` to compare them.
 "no skin conditions, but perfume makes me itch", "I want tree oil in my skin products", "show profile",
 "remove fragrance", "skip", "quit".
 
-**Tests:** `ingrediwise/.venv/bin/python -m pytest ingrediwise/tests -q`
+**Tests:** `.venv/bin/python -m pytest -q`
 
 ---
 
@@ -93,7 +95,7 @@ Every warning comes from the rules in both modes; the AI agents can add caution 
 
 ## 2. Gemini instead of Ollama
 
-Get a free key at Google AI Studio (no billing), then `export GOOGLE_API_KEY=...` and `LLM_PROVIDER=gemini`.
+Get an API key at Google AI Studio, then set `GOOGLE_API_KEY` and `LLM_PROVIDER=gemini` in the shell or ignored `.env`. Quotas and billing depend on the account.
 Model names live in `config.py` (`GEMINI_TEXT_MODEL`, `GEMINI_VISION_MODEL`).
 
 **Privacy:** Gemini's free tier may use your inputs to improve Google's products, so only send made-up
@@ -110,7 +112,7 @@ Other options: `--category food|cosmetic`, `--name "Lip balm"` (helps tell leave
 | Variable | Default | Meaning |
 |---|---|---|
 | `MODE` | `backup` | `backup` or `agents` |
-| `LLM_PROVIDER` | `ollama` | `ollama`, `gemini` or `openai` |
+| `LLM_PROVIDER` | `ollama` | `ollama`, `gemini`, `anthropic` or `vertex` or `openai` |
 | `OPENAI_TEXT_MODEL` / `OPENAI_VISION_MODEL` | `gpt-5.4-mini` / `gpt-5.4-mini` | |
 | `OLLAMA_TEXT_MODEL` / `OLLAMA_VISION_MODEL` | `qwen3:8b` / `qwen3-vl:8b-instruct` | |
 | `IW_PHOTO_READERS` | `tesseract` | Photo readers in backup mode, tried in order: `openai`, `gemini`, `tesseract`, `ollama`. The web app uses `openai,tesseract,ollama` |
@@ -144,7 +146,7 @@ parse (commas outside parentheses, % and *, traces) ─► normalize: exact ─�
 | `agents/` | `prompts.py` (the spec prompts, verbatim) plus the profile, coordinator, extraction, resolver, food/skin, explanation and verifier agents |
 | `graph.py` | LangGraph wiring for `MODE=agents` |
 | `backup_pipeline.py` | The no-agent pipeline; its `analyze()` is also the deterministic core the graph reuses |
-| `cli.py` | Terminal interface (a Streamlit app is not built yet) |
+| `cli.py` | Terminal interface (browser frontend is in `../Frontend/`) |
 | `eval/` | `data/` (dev/test jsonl, profiles, synthetic, photos), `make_synthetic.py`, `run_eval.py` |
 | `tests/` | pytest: parser, normalize, rules, safety invariants, web guardrails |
 
@@ -158,7 +160,7 @@ parse (commas outside parentheses, % and *, traces) ─► normalize: exact ─�
 4. Output text never contains "safe", diagnoses, reaction predictions or absence guarantees. It must also explain every flag, keep the headline firm when an allergen is confirmed, cite only KB sources and use only numbers from the data. A violation gets one rewrite, then the template fallback.
 5. Highlights ("on your list") are rendered after the warnings and never change them.
 6. Only `verified: true` KB entries drive rules (see section 6).
-7. Each agent is limited to 4 tool calls, the graph has a recursion limit, and there is at most one rewrite. **An LLM never decides a firm flag:** ingredients mapped by the LLM pick or the resolver can produce at most an *uncertain* flag.
+7. Each inner ReAct graph has a recursion budget derived from the 4-tool setting; this is not a global four-API-call limit. Resolver invocations repeat per ingredient. There is at most one explanation rewrite. **An LLM never decides a firm flag:** AI-mapped ingredients can produce at most an *uncertain* flag.
 8. A profile is saved only after the user confirms it. Onboarding messages are not stored.
 
 ## 6. The knowledge base needs a human review
@@ -185,7 +187,7 @@ This step is off by default. It runs only after every database misses:
 
 ```bash
 # needs a SearXNG instance with JSON output enabled (e.g. docker run -p 8888:8080 searxng/searxng)
-SEARXNG_URL=http://localhost:8888 ingrediwise/.venv/bin/python -m ingrediwise.cli --barcode 0123456789012 --web
+SEARXNG_URL=http://localhost:8888 .venv/bin/python -m ingrediwise.cli --barcode 0123456789012 --web
 ```
 
 The guardrails are tested offline in `tests/test_web.py`. A live search hasn't been tested yet because this machine has no Docker or SearXNG.
@@ -193,12 +195,12 @@ The guardrails are tested offline in `tests/test_web.py`. A live search hasn't b
 ## 8. Tests and evaluation
 
 ```bash
-ingrediwise/.venv/bin/python -m pytest ingrediwise/tests -q            # 129 tests
+.venv/bin/python -m pytest -q
 export IW_TRUST_UNVERIFIED=1
-ingrediwise/.venv/bin/python -m ingrediwise.eval.make_synthetic        # synthetic cases + rendered label photos
-ingrediwise/.venv/bin/python -m ingrediwise.eval.run_eval --split dev --mode backup
-ingrediwise/.venv/bin/python -m ingrediwise.eval.run_eval --split dev --mode backup --photos   # Tesseract on the photos
-ingrediwise/.venv/bin/python -m ingrediwise.eval.run_eval --split dev --mode agents --baseline --ablation --profile-mapping
+.venv/bin/python -m ingrediwise.eval.make_synthetic
+.venv/bin/python -m ingrediwise.eval.run_eval --split dev --mode backup
+.venv/bin/python -m ingrediwise.eval.run_eval --split dev --mode backup --photos
+.venv/bin/python -m ingrediwise.eval.run_eval --split dev --mode agents --baseline --ablation --profile-mapping
 ```
 
 `run_eval.py` runs every case with every profile, with the category set to *unknown*, so routing is tested too. It prints per-category tables:
@@ -255,6 +257,8 @@ LLM_PROVIDER=openai ingrediwise/.venv/bin/python -m ingrediwise.eval.run_golden 
 
 ### Results snapshot (dev split, `qwen3:8b` on a 16 GB Mac, `IW_TRUST_UNVERIFIED=1`, Dec 2026)
 
+These are historical author-recorded synthetic-fixture results, not a reproduction of the retailer-image benchmark. Legacy call counts below count model-bearing log stages, not individual model/HTTP invocations. For measured golden-set results and current limitations, see [docs/BENCHMARKS.md](../docs/BENCHMARKS.md).
+
 | What | Result |
 |---|---|
 | Backup mode, pasted text and Tesseract on the rendered photos (22 runs) | 100% allergen recall, 100% flag precision, 0 hallucination-check failures; ~1 ms per scan (text), ~0.3 s (photo) |
@@ -279,7 +283,7 @@ The ablation steps (exact → +fuzzy → +LLM pick → +resolver) score the same
 - **Normalization has extra steps.** There is a whole-phrase step between exact and fuzzy matching (it catches "almonds and cashews" and "natural flavors (contains almond)"). A strong whole-name fuzzy match beats a short phrase found inside a misspelled name. A top candidate that is clearly ahead of the runner-up is accepted from score 85.
 - **Profile agent:** the `update_profile` tool accepts loose argument shapes and normalizes them in code (the 8B model sent dicts for lists and retried until it ran out of steps). Allergies must be KB *tags* (an ingredient ID is converted to its tags). `kb_search` also offers family tags such as `tree_nut:all`. Code always shows the summary for confirmation, even if the agent forgets to.
 - **`create_react_agent` is deprecated in LangGraph 1.x.** It still works but will be removed in 2.0.
-- **Latency:** a full agent scan takes roughly 20–60 s on `qwen3:8b` on a laptop. The 10 s target is realistic only with Gemini.
+- **Latency:** measure it for the model, graph configuration and quota policy in use. The historical synthetic-fixture timings do not predict full golden-benchmark scan latency.
 
 ## 10. Limitations
 

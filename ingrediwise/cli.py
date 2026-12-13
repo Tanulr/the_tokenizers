@@ -51,8 +51,10 @@ def show(result, verbose: bool = False) -> None:
     if result.report.unknowns:
         print(paint(f"  Not recognized ({len(result.report.unknowns)}): {', '.join(result.report.unknowns)}", "dim"))
     t = result.totals()
+    cloud = any(l.model and l.provider in {'gemini','anthropic','vertex'} for l in result.log)
+    cost_note = 'API cost not estimated; provider billing applies' if cloud else 'no paid model API calls'
     print(paint(f"  {t['llm_calls']} LLM calls, {t['input_tokens']}+{t['output_tokens']} tokens, "
-                f"{t['latency_ms'] / 1000:.1f}s, cost $0", "dim"))
+                f"{t['latency_ms'] / 1000:.1f}s, {cost_note}", "dim"))
     if verbose:
         print(paint("  ingredients:", "dim"))
         for r in result.resolved:
@@ -93,6 +95,10 @@ def scan(args, profile_names: list[str], **inp) -> int:
                 print("OK. Take a photo of the ingredient list, or paste it, for an accurate result.")
                 return 1
         show(result, args.verbose)
+        if args.json_out:
+            args.json_out.parent.mkdir(parents=True, exist_ok=True)
+            args.json_out.write_text(result.model_dump_json(indent=2), encoding='utf-8')
+            print(f'Result saved to {args.json_out}')
     return 0
 
 
@@ -145,12 +151,18 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--profile", default="both")
     ap.add_argument("--all-profiles", action="store_true", help="run every demo profile")
     ap.add_argument("--mode", choices=["backup", "agents"], help="default: $MODE or backup")
-    ap.add_argument("--provider", choices=["ollama", "gemini"], help="default: $LLM_PROVIDER or ollama")
+    ap.add_argument("--provider", choices=["ollama", "gemini", "anthropic", "vertex", "openai"], help="default: $LLM_PROVIDER or ollama")
+    ap.add_argument('--photo-only', action='store_true', help='Read the photo directly; skip barcode/database lookup for image comparisons')
+    ap.add_argument('--json-out', type=Path, help='Save full result, extraction source, per-node logs and token usage as JSON')
     ap.add_argument("--web", action="store_true", help="allow the manufacturer-site web lookup (needs SEARXNG_URL)")
     ap.add_argument("--list-profiles", action="store_true")
     ap.add_argument("--onboard", action="store_true", help="chat to build your own profile (needs an LLM)")
     ap.add_argument("-v", "--verbose", action="store_true")
     args = ap.parse_args(argv)
+    if args.json_out and args.all_profiles:
+        ap.error('--json-out requires a single --profile')
+    if args.photo_only and not args.photo:
+        ap.error('--photo-only requires --photo')
 
     if args.provider:
         os.environ["LLM_PROVIDER"] = args.provider
@@ -176,7 +188,7 @@ def main(argv: list[str] | None = None) -> int:
         if not args.photo.exists():
             print(paint(f"No such file: {args.photo}", "red"))
             return 2
-        return scan(args, names, image=args.photo.read_bytes())
+        return scan(args, names, image=args.photo.read_bytes(), name=args.name, photo_only=args.photo_only)
     if args.text:
         return scan(args, names, text=args.text, name=args.name)
     return interactive(args)

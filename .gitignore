@@ -2,3 +2,21 @@
 __pycache__/
 *.pyc
 .env
+.env.*
+!.env.example
+.cache/
+.runs/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+build/
+dist/
+*.egg-info/
+outputs/
+*.log
+.DS_Store
+Thumbs.db
+~$*
+# Local drafting notes; this file contains prose, not executable Python.
+/dataset.py

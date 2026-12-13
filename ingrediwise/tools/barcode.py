@@ -25,13 +25,22 @@ def _help_find_homebrew_zbar() -> None:
 
 def decode_barcode(image: bytes | Image.Image) -> str | None:
     """Return the first retail barcode found (EAN-13, UPC-A, EAN-8, UPC-E), or None."""
+    img = image if isinstance(image, Image.Image) else Image.open(io.BytesIO(image))
+    img = ImageOps.exif_transpose(img).convert("L")
+    try:
+        import zxingcpp
+    except ImportError:
+        pass
+    else:
+        for code in zxingcpp.read_barcodes(img, try_rotate=True, try_invert=True):
+            if code.valid and str(code.format) in {"EAN-13", "EAN-8", "UPC-A", "UPC-E"}:
+                return code.text
+        return None
     _help_find_homebrew_zbar()
     try:
         from pyzbar import pyzbar
-    except ImportError as e:  # pyzbar missing, or the zbar shared library is not installed
+    except (ImportError, OSError) as e:  # pyzbar missing, or shared library cannot load
         raise RuntimeError(_HINT) from e
-    img = image if isinstance(image, Image.Image) else Image.open(io.BytesIO(image))
-    img = ImageOps.exif_transpose(img).convert("L")
     tries = [img]
     if max(img.size) > 2000:
         s = 2000 / max(img.size)
